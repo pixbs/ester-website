@@ -1,6 +1,6 @@
 import type { Page, Request } from '@playwright/test'
 
-import { expect, test } from './test'
+import { edge, expect, test } from './test'
 
 const host = process.env.NEXT_PUBLIC_POSTHOG_HOST
 
@@ -62,7 +62,10 @@ test.describe('Statistics', () => {
 
     await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie settings' }).click()
     const reloaded = page.waitForEvent('load')
-    await page.getByRole('switch', { name: 'Visitor statistics' }).click()
+    const statistics = page.getByRole('switch', { name: 'Visitor statistics' })
+    expect(await edge(statistics)).toBeGreaterThanOrEqual(3)
+    await statistics.click()
+    expect(await edge(statistics)).toBeGreaterThanOrEqual(3)
     await page.getByRole('button', { name: 'Save my choice' }).click()
     await reloaded
     await page.waitForLoadState('networkidle')

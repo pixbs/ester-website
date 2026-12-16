@@ -172,7 +172,8 @@
   flex: none;
   width: var(--switch-w);
   height: var(--switch-h);
-  padding: var(--switch-gap);
+  padding: calc(var(--switch-gap) - var(--border-edge));
+  border: var(--border-edge) solid var(--ink);
   background: var(--paper);
   transition: background-color var(--d-2) var(--ease-arrive);
 }
@@ -200,8 +201,10 @@
   background: var(--accent);
 }
 
-/* A field fills with a deeper blue once it holds something. */
+/* A field stands on a line, and fills with a deeper blue once it holds something. */
 .field {
+  --row: var(--field);
+
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -234,8 +237,23 @@
   outline-width: var(--border-focus);
 }
 
-.field:has([aria-invalid]) {
-  outline: var(--border-focus) solid var(--accent);
+/* What is at fault ends in a mark, so it is seen without its colour. */
+:is(.field, .check):has([aria-invalid])::after {
+  content: '!';
+  content: '!' / '';
+  display: grid;
+  grid-auto-rows: var(--row, 100%);
+  place-items: center;
+  width: var(--mark);
+  min-height: var(--mark);
+  background: var(--ink);
+  color: var(--accent);
+  font: var(--f-name);
+}
+
+.field::after {
+  position: absolute;
+  inset: 0 0 0 auto;
 }
 
 .field label {
@@ -263,6 +281,7 @@
   height: var(--field);
   padding: var(--field-top) var(--s-3) 0;
   border: var(--border);
+  border-bottom: var(--border-edge) solid;
   border-radius: var(--radius);
   background: transparent;
   color: inherit;
@@ -271,10 +290,21 @@
   outline: 0;
 }
 
+.field [aria-invalid] {
+  width: calc(100% - var(--mark));
+}
+
 .field textarea {
   height: var(--field-text);
   padding-bottom: var(--s-2);
   resize: none;
+}
+
+/* Without the arrow of the browser, a list starts where the other fields do. */
+.field select {
+  appearance: none;
+  background: conic-gradient(from -45deg at bottom, currentColor 90deg, transparent 0) no-repeat
+    calc(100% - var(--s-3)) 50% / var(--arrow) calc(var(--arrow) / 2);
 }
 
 .check {
@@ -288,5 +318,38 @@
   width: var(--tick);
   height: var(--tick);
   margin: 0;
-  accent-color: var(--ink);
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: var(--border-edge) solid;
+  border-radius: var(--radius);
+  color: inherit;
+}
+
+.check input:checked {
+  background: var(--ink);
+}
+
+.check input:checked::before {
+  content: '';
+  width: calc(var(--tick) * 0.3);
+  height: calc(var(--tick) * 0.6);
+  border: solid var(--accent);
+  border-width: 0 var(--border-focus) var(--border-focus) 0;
+  translate: 0 -10%;
+  rotate: 45deg;
+}
+
+/* A forced palette takes away what is drawn as a ground: the knob and the arrow. */
+@media (forced-colors: active) {
+  .switch > span {
+    --ink: ButtonText;
+    --accent: ButtonText;
+
+    forced-color-adjust: none;
+  }
+
+  .field select {
+    appearance: auto;
+  }
 }
