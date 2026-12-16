@@ -453,7 +453,7 @@ export async function fill(payload: Payload) {
   await update('pages', titled, 'en', { title: `${content.en.title}.` })
   await update('pages', titled, 'en', { title: content.en.title })
 
-  // Site: its lists of links share their rows between the languages, so the other languages send each row's id.
+  // Site: the menu and the foot in each language lead where the English ones do.
   await must('updateGlobal', {
     slug: 'site',
     locale: 'en',
@@ -466,18 +466,20 @@ export async function fill(payload: Payload) {
       mascot: { figure: picture, crumb: second, clouds: picture },
     },
   })
+  type Links = { menu: { id: string; url: string }[]; foot: { id: string; url: string }[] }
+  const english = await read<Links>('findGlobal', { slug: 'site', locale: 'en', depth: 0 })
   for (const locale of ['de', 'zh'] as const) {
-    const site = await read<{
-      menu: { id: string; url: string }[]
-      foot: { id: string; url: string }[]
-    }>('findGlobal', { slug: 'site', locale, depth: 0 })
+    // Where the languages share these rows, each keeps its id; where each has its own, there is none yet.
+    const own = await read<Links>('findGlobal', { slug: 'site', locale, depth: 0 })
+    const words = (list: 'menu' | 'foot', label: string) =>
+      english[list].map(({ url }, at) => ({ id: own[list]?.[at]?.id, url, label }))
     await must('updateGlobal', {
       slug: 'site',
       locale,
       data: {
         name: content[locale].name,
-        menu: site.menu.map(({ id, url }) => ({ id, url, label: content[locale].link })),
-        foot: site.foot.map(({ id, url }) => ({ id, url, label: content[locale].note })),
+        menu: words('menu', content[locale].link),
+        foot: words('foot', content[locale].note),
       },
     })
   }
