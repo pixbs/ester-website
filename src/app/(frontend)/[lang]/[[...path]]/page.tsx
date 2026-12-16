@@ -110,8 +110,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   )
 }
 
-// Next.js draws a not-found file only in the browser, so the page itself is drawn here, and the 404 is thrown inside
-// a boundary in noscript: the server answers with the status, and the browser, which skips noscript, never throws it.
+// Next.js draws a not-found file only in the browser, so the page draws it, and a 404 thrown where the browser never renders sets the status.
 async function Gone({ lang }: { lang: string }) {
   const language = hasLanguage(lang) ? lang : languages[0]
   const [{ lost }, { mascot, name }] = await Promise.all([

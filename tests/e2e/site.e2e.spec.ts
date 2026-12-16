@@ -8,15 +8,17 @@ const homes = [
   { path: '/zh', lang: 'zh-Hant', title: '第一頁', body: '中性文字。' },
 ]
 
+const english = {
+  path: '/nothing',
+  lang: 'en',
+  home: '/',
+  title: 'This page has flown away',
+  text: 'The address may be wrong, or the page has moved.',
+  back: 'Back to the website',
+}
+
 const lost = [
-  {
-    path: '/nothing',
-    lang: 'en',
-    home: '/',
-    title: 'This page has flown away',
-    text: 'The address may be wrong, or the page has moved.',
-    back: 'Back to the website',
-  },
+  english,
   {
     path: '/de/nothing',
     lang: 'de',
@@ -33,6 +35,8 @@ const lost = [
     text: '網址可能有誤，或是頁面已經移動。',
     back: '回到網站',
   },
+  // A file's address, the first page under its own slug, and English with a prefix have nothing either.
+  ...['/nothing.txt', '/home', '/en'].map((path) => ({ ...english, path })),
 ]
 
 test.describe('The site', () => {
