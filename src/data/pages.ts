@@ -9,6 +9,7 @@ import { cache } from 'react'
 import type { Upload } from '@/ds/molecules/Picture'
 import type { Media } from '@/payload-types'
 import { HOME, type Language, languages } from '@/i18n/address'
+import { wordsOf } from '@/i18n/words'
 
 // One tag covers every page, because each one shows what Site holds.
 const TAG = 'pages'
@@ -136,6 +137,18 @@ export const getSite = unstable_cache(
   [...key, 'site'],
   { tags: [TAG] },
 )
+
+// Every language at once, since the version of the cookie question is made from all of them.
+const getWords = unstable_cache(
+  async () => {
+    const payload = await getPayload({ config })
+    return payload.findGlobal({ slug: 'words', depth: 0, locale: 'all', ...site })
+  },
+  [...key, 'words'],
+  { tags: [TAG] },
+)
+
+export const getSpoken = async (language: Language) => wordsOf(await getWords(), language)
 
 // Only what is published in that language: the sitemap names no more.
 export async function getWrittenSlugs(language: Language) {

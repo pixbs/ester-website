@@ -3,11 +3,12 @@ import type { Language } from '@/i18n/address'
 type Words = Record<Language, string>
 
 // What needs a yes: its purpose, the company behind it, where its data is stored, and what it keeps on the device.
-export type Entry = {
+// A visitor reads it in one language, as Entry<string>.
+export type Entry<W = Words> = {
   id: string
-  title: Words
-  purpose: Words
-  details: Words
+  title: W
+  purpose: W
+  details: W
 }
 
 export const registry: Entry[] = [
@@ -27,9 +28,13 @@ export const registry: Entry[] = [
   },
 ]
 
-// The version of the consent is the registry itself: any change to an entry is a new version, which asks again.
-export const version = (() => {
+// The version of the consent is what it says: any change to an entry, in the code or in the admin, is a new version,
+// which asks again.
+export const versionOf = (entries: Entry[]) => {
   let hash = 5381
-  for (const char of JSON.stringify(registry)) hash = (hash * 33) ^ char.charCodeAt(0)
+  for (const char of JSON.stringify(entries)) hash = (hash * 33) ^ char.charCodeAt(0)
   return (hash >>> 0).toString(36)
-})()
+}
+
+// The version while the admin holds no words of its own.
+export const version = versionOf(registry)

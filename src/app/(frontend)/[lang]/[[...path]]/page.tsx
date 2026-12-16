@@ -3,7 +3,7 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
-import { forSharing, getPage, getSite, getSlugs } from '@/data/pages'
+import { forSharing, getPage, getSite, getSlugs, getSpoken } from '@/data/pages'
 import { Footer } from '@/ds/templates/Footer'
 import { Header } from '@/ds/templates/Header'
 import { Lost } from '@/ds/templates/Lost'
@@ -18,7 +18,6 @@ import {
   tags,
   toAddress,
 } from '@/i18n/address'
-import { getDictionary } from '@/i18n/dictionaries'
 
 import { asScript, structuredData } from './structured'
 
@@ -49,8 +48,8 @@ export async function generateMetadata({
   const shown = await show(lang, path)
   if (!shown) {
     const language = hasLanguage(lang) ? lang : languages[0]
-    const [{ lost }, { name }] = await Promise.all([getDictionary(language), getSite(language)])
-    return { title: `${lost.title} · ${name}`, robots: { index: false } }
+    const [{ dictionary }, { name }] = await Promise.all([getSpoken(language), getSite(language)])
+    return { title: `${dictionary.lost.title} · ${name}`, robots: { index: false } }
   }
   const { language, page, slug } = shown
   // A page not written in this language shows the English one, which is also the one to share.
@@ -91,7 +90,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   const shown = await show(lang, path)
   if (!shown) return <Gone lang={lang} />
   const { language, page, slug } = shown
-  const [t, site] = await Promise.all([getDictionary(language), getSite(language)])
+  const [{ dictionary: t }, site] = await Promise.all([getSpoken(language), getSite(language)])
   const title = page?.title ?? site.name
   const lead = firstPictured(page?.sections ?? [])
   const sections = (page?.sections ?? []).map((section, at) => (
@@ -147,8 +146,8 @@ async function Gone({ lang }: { lang: string }) {
   // A page made at each request, in draft mode or in development, sends its status before the boundary below fails.
   if (process.env.NODE_ENV === 'development' || (await draftMode()).isEnabled) notFound()
   const language = hasLanguage(lang) ? lang : languages[0]
-  const [{ lost }, { mascot, name }] = await Promise.all([
-    getDictionary(language),
+  const [{ dictionary }, { mascot, name }] = await Promise.all([
+    getSpoken(language),
     getSite(language),
   ])
   return (
@@ -159,7 +158,7 @@ async function Gone({ lang }: { lang: string }) {
         figure={mascot.figure}
         home={toAddress(language, '/')}
         name={name}
-        words={lost}
+        words={dictionary.lost}
       />
       <noscript>
         <Suspense>

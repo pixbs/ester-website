@@ -186,8 +186,8 @@ const globalOff = {
 const off = { tools: collectionOff }
 const content = { tools: { delete: false } } as const
 
-// Payload 4 exposes every collection and global by default: these three lose delete, Site stays whole, and every
-// other one is switched off by name.
+// Payload 4 exposes every collection and global by default: these three lose delete, Site and Words stay whole, and
+// every other one is switched off by name.
 export const mcp: MCPPluginConfig = {
   collections: {
     pages: content,

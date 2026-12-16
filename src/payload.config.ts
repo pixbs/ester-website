@@ -16,6 +16,7 @@ import { Senders } from './collections/Senders'
 import { Users } from './collections/Users'
 import { mcp } from './mcp'
 import { Site } from './globals/Site'
+import { Words } from './globals/Words'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -39,7 +40,7 @@ export default buildConfig({
         defaultFromName: process.env.RESEND_FROM_NAME || '',
       })
     : undefined,
-  globals: [Site],
+  globals: [Site, Words],
   graphQL: { disable: true },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

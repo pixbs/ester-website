@@ -41,8 +41,8 @@ const allowed = (choice: Choice | null | undefined) =>
 
 // Analytics as the registry declares it: counts of visits and clicks, a cookie for a year, and nothing else it can
 // do. It loads after a yes alone, and a no taken back clears it and starts the page afresh, so nothing of it runs on.
-export function Analytics() {
-  const choice = useChoice()
+export function Analytics({ asked }: { asked: string }) {
+  const choice = useChoice(asked)
   const yes = allowed(choice)
   const version = choice?.version
   const at = choice?.at
@@ -52,7 +52,7 @@ export function Analytics() {
       // What an earlier yes left goes with any answer that is not one now, as the device holds it, not as a page
       // that is still hydrating renders it.
       if (!loaded) {
-        if (!allowed(chosen())) forget()
+        if (!allowed(chosen(asked))) forget()
         return
       }
       void import('posthog-js').then(({ default: posthog }) => {
@@ -94,7 +94,7 @@ export function Analytics() {
           },
       }),
     )
-  }, [yes, version, at])
+  }, [yes, version, at, asked])
 
   return null
 }

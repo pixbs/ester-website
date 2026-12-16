@@ -6,12 +6,11 @@ import { CookieBanner } from '@/ds/templates/CookieBanner'
 import { CookieSettings } from '@/ds/templates/CookieSettings'
 import { Mascot } from '@/ds/organisms/Mascot'
 import type { Upload } from '@/ds/molecules/Picture'
-import type { Language } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 
 import { Analytics, isSetUp } from './Analytics'
 import { decide, useChoice } from './choice'
-import { registry } from './registry'
+import { type Entry, registry } from './registry'
 import { onSettings, openSettings } from './Settings'
 
 const all = registry.map(({ id }) => id)
@@ -21,11 +20,12 @@ const all = registry.map(({ id }) => id)
 export function Consent(props: {
   crumb: Upload
   figure: Upload
-  language: Language
+  entries: Entry<string>[]
+  version: string
   words: Dictionary['consent']
 }) {
-  const { crumb, figure, language, words } = props
-  const choice = useChoice()
+  const { crumb, entries, figure, version, words } = props
+  const choice = useChoice(version)
   const [open, setOpen] = useState(false)
   // Each opening starts from the saved answer, not from switches left unsaved.
   const [opened, setOpened] = useState(0)
@@ -40,33 +40,28 @@ export function Consent(props: {
   if (!isSetUp || choice === undefined) return null
 
   const answer = (on: string[]) => {
-    decide(on)
+    decide(on, version)
     setOpen(false)
   }
   const mascot = <Mascot crumb={crumb} figure={figure} />
-  const [first] = registry
+  const [first] = entries
   return (
     <>
-      <Analytics />
+      <Analytics asked={version} />
       <CookieBanner
         label={words.settings}
         onAccept={() => answer(all)}
         onDecline={() => answer([])}
         onSettings={openSettings}
         open={!choice && !open}
-        text={first.purpose[language]}
-        title={first.title[language]}
+        text={first.purpose}
+        title={first.title}
         words={words}
       >
         {mascot}
       </CookieBanner>
       <CookieSettings
-        entries={registry.map(({ id, details, purpose, title }) => ({
-          id,
-          details: details[language],
-          purpose: purpose[language],
-          title: title[language],
-        }))}
+        entries={entries}
         key={opened}
         on={choice?.on ?? []}
         onClose={() => setOpen(false)}

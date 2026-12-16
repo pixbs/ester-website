@@ -16,6 +16,14 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: /words\.e2e/,
+      use: { ...devices['Desktop Chrome'], channel: 'chromium' },
+    },
+    // What every page reads is changed only once every other test has read it.
+    {
+      name: 'words',
+      testMatch: /words\.e2e/,
+      dependencies: ['chromium'],
       use: { ...devices['Desktop Chrome'], channel: 'chromium' },
     },
   ],
