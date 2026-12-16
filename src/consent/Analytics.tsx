@@ -22,8 +22,13 @@ function forget() {
     document.cookie = `${name}=; Max-Age=0; path=/`
     for (const domain of domains) document.cookie = `${name}=; Max-Age=0; path=/; domain=${domain}`
   }
-  for (const store of [localStorage, sessionStorage])
-    for (const name of Object.keys(store)) if (ours.test(name)) store.removeItem(name)
+  for (const store of ['localStorage', 'sessionStorage'] as const)
+    try {
+      for (const name of Object.keys(window[store]))
+        if (ours.test(name)) window[store].removeItem(name)
+    } catch {
+      // A browser that blocks storage has kept nothing there.
+    }
 }
 
 let loaded = false

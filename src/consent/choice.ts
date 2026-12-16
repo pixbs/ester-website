@@ -10,7 +10,11 @@ const KEPT = 183 * 24 * 60 * 60 * 1000
 
 export type Choice = { version: string; at: string; on: string[] }
 
+// An answer the device would not keep holds until the page is left.
+let unkept: string | null = null
+
 const stored = () => {
+  if (unkept !== null) return unkept
   try {
     return localStorage.getItem(KEY)
   } catch {
@@ -43,7 +47,7 @@ export function decide(on: string[]) {
   try {
     localStorage.setItem(KEY, JSON.stringify(choice))
   } catch {
-    // A tab without storage asks again next time.
+    unkept = JSON.stringify(choice)
   }
   listeners.forEach((listener) => listener())
 }

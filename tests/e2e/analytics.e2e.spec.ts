@@ -76,3 +76,42 @@ test.describe('Statistics', () => {
     expect(sent).toHaveLength(before)
   })
 })
+
+// As a browser that blocks all site data: every touch of the two stores throws.
+const block = (page: Page) =>
+  page.addInitScript(() => {
+    for (const store of ['localStorage', 'sessionStorage'])
+      Object.defineProperty(window, store, {
+        get: () => {
+          throw new DOMException('The operation is insecure.', 'SecurityError')
+        },
+      })
+  })
+
+test.describe('A browser that blocks storage', () => {
+  test.skip(!host || !process.env.NEXT_PUBLIC_POSTHOG_KEY, 'Not set up for this build.')
+
+  test('shows the page, closes the question after a no, and sends nothing', async ({ page }) => {
+    await block(page)
+    const sent = await intercept(page)
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await page.getByRole('button', { name: 'Decline' }).click()
+    await expect(page.getByRole('button', { name: 'Accept' })).toBeHidden()
+    await page.locator('h1').click()
+    await page.waitForTimeout(1000)
+    expect(sent).toHaveLength(0)
+    expect(await cookies(page)).toHaveLength(0)
+  })
+
+  test('shows the page, and closes the question after a yes', async ({ page }) => {
+    await block(page)
+    await intercept(page)
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Accept' }).click()
+    await expect(page.getByRole('button', { name: 'Accept' })).toBeHidden()
+    await page.locator('h1').click()
+    await page.waitForTimeout(1000)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  })
+})
