@@ -54,6 +54,8 @@ test('A word written in the admin stands in its language alone, and a new questi
 
     await guest.goto('/zh', { waitUntil: 'networkidle' })
     await expect(guest.getByRole('link', { name: written.skip })).toHaveCount(1)
+    // A form sent sooner than a person can type is taken for a machine's.
+    await guest.waitForTimeout(3100)
     await guest.getByRole('button', { name: '送出' }).click()
     await expect(guest.getByText(/^一個新的錯誤：/)).toBeVisible()
     await guest.goto('/zh/nothing')
@@ -61,6 +63,7 @@ test('A word written in the admin stands in its language alone, and a new questi
 
     await guest.goto('/', { waitUntil: 'networkidle' })
     await expect(guest.getByRole('link', { name: 'Skip to content' })).toHaveCount(1)
+    await guest.waitForTimeout(3100)
     await guest.getByRole('button', { name: 'Send' }).click()
     await expect(guest.getByText(/^Fill in:/)).toBeVisible()
     await guest.goto('/de/nothing')
