@@ -1,54 +1,288 @@
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-6);
+/* A link, and a button that is as quiet as one. */
+.link {
+  position: relative;
+  display: inline-block;
 }
 
-.bar [aria-current] {
-  color: inherit;
-  text-decoration: none;
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--underline);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.link:is(:hover, :focus-visible)::after {
+  transform: none;
+  transform-origin: 0 50%;
+}
+
+/* A link within running text shows itself. */
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--border-focus);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
 }
 
 .button {
-  min-height: var(--touch);
-  padding: var(--s-2) var(--s-6);
-  border: var(--b-1) solid var(--blue);
-  border-radius: var(--r-1);
-  background: var(--blue);
-  color: var(--paper);
-  font: inherit;
-  cursor: pointer;
+  --ground: var(--accent);
+  --sweep: var(--ink);
+  --text-over: var(--paper);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--f-link);
+  font-weight: bold;
+  transition:
+    color var(--d-2) ease,
+    transform var(--d-1) var(--ease-arrive);
 }
 
-.button[data-quiet] {
-  background: transparent;
-  color: var(--blue);
+.button[data-pale] {
+  --ground: var(--sky-1);
+  --sweep: var(--accent);
+  --text-over: var(--ink);
 }
 
-.field {
-  display: grid;
-  gap: var(--s-1);
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep);
+  transform: translateY(101%);
+  transition: transform var(--d-3) var(--ease-arrive);
 }
 
-.input {
+.button > span {
+  position: relative;
+  display: block;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.button > span::after {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+  transform: translateY(240%);
+}
+
+.button:hover {
+  color: var(--text-over);
+}
+
+.button:hover::before {
+  transform: none;
+}
+
+.button:hover > span {
+  transform: translateY(-240%);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  padding: var(--word-top) var(--word-side) var(--word-foot);
+  margin: calc(var(--word-top) * -1) calc(var(--word-side) * -1) calc(var(--word-foot) * -1);
+}
+
+.word > span {
+  display: inline-block;
+}
+
+.figure {
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  height: var(--cap);
+  margin-left: calc(var(--pull) / 2);
+  padding-right: var(--word-side);
+  font: var(--f-display);
+  font-size: min(var(--size, var(--t-figure)), (100cqi - 2 * var(--edge)) / var(--fit));
+  line-height: var(--lh-figure);
+  letter-spacing: var(--ls-title);
+  white-space: nowrap;
+}
+
+.figure > span {
+  height: var(--cap);
+}
+
+.figure[data-deep],
+.figure[data-deep] > span {
+  height: auto;
+  line-height: var(--lh-deep);
+}
+
+.picture {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--sky-3);
+}
+
+.picture > span {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--d-5) var(--ease-arrive);
+}
+
+.picture img {
+  position: absolute;
+  inset: -6% auto auto 0;
   width: 100%;
-  min-height: var(--touch);
-  padding: var(--s-2);
-  border: var(--b-1) solid var(--ink-soft);
-  border-radius: var(--r-1);
+  height: var(--picture-over);
+  object-fit: cover;
+}
+
+.picture:hover > span {
+  transform: scale(1.055);
+}
+
+.switch {
+  flex: none;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  padding: var(--switch-gap);
+  background: var(--paper);
+  transition: background-color var(--d-2) var(--ease-arrive);
+}
+
+.switch > span {
+  display: block;
+  aspect-ratio: 1;
+  height: 100%;
+  background: var(--ink);
+  transition:
+    translate var(--d-3) var(--ease-arrive),
+    background-color var(--d-2) ease;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--ink);
+}
+
+.switch[aria-checked='true'] > span {
+  background: var(--accent);
+  translate: calc(var(--switch-w) - 2 * var(--switch-gap) - 100%) 0;
+}
+
+.switch:hover > span {
+  background: var(--accent);
+}
+
+/* A field fills with a deeper blue once it holds something. */
+.field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sky-1);
+  outline: 0 solid var(--ink);
+  transition: outline-width var(--d-1) var(--ease-arrive);
+}
+
+.field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sky-2);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.field:hover::before {
+  transform: scaleX(0.034);
+}
+
+.field:has(:is(input, textarea):not(:placeholder-shown), option:checked:not([value='']))::before {
+  transform: none;
+}
+
+.field:focus-within {
+  outline-width: var(--border-focus);
+}
+
+.field:has([aria-invalid]) {
+  outline: var(--border-focus) solid var(--accent);
+}
+
+.field label {
+  position: absolute;
+  top: var(--label-rest);
+  left: var(--s-3);
+  font: var(--f-link);
+  line-height: var(--lh-flat);
+  transform-origin: 0 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition:
+    top var(--d-2) var(--ease-arrive),
+    scale var(--d-2) var(--ease-arrive);
+}
+
+.field :is(:focus, :not(:placeholder-shown), select) + label {
+  top: var(--label-up);
+  scale: 0.762;
+}
+
+.field :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  height: var(--field);
+  padding: var(--field-top) var(--s-3) 0;
+  border: var(--border);
+  border-radius: var(--radius);
   background: transparent;
   color: inherit;
-  font: inherit;
+  font: var(--f-link);
+  font-weight: var(--fw-typed);
+  outline: 0;
 }
 
-.input[aria-invalid] {
-  border-color: var(--alert);
+.field textarea {
+  height: var(--field-text);
+  padding-bottom: var(--s-2);
+  resize: none;
 }
 
 .check {
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  min-height: var(--touch);
+  min-height: var(--control);
+}
+
+.check input {
+  width: var(--tick);
+  height: var(--tick);
+  margin: 0;
+  accent-color: var(--ink);
 }
