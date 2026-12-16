@@ -45,11 +45,22 @@ export function toRoute(language: Language, path: string): string {
   return `/${language}${path === '/' ? '' : path}`
 }
 
-// Where the site answers, as Vercel names the deployment, so that a shared link and the sitemap are absolute.
+// The address named in SITE_URL, which must be a bare http or https address so that no link comes out wrong.
+function named(value: string): URL {
+  try {
+    const url = new URL(value)
+    if (/^https?:$/.test(url.protocol) && url.pathname === '/' && !url.search && !url.hash)
+      return url
+  } catch {}
+  throw new Error(`SITE_URL must be an address like https://example.com, not "${value}".`)
+}
+
+// Where the site answers: SITE_URL in production, else as Vercel names the deployment, so that a shared link and the sitemap are absolute.
 export function origin(): URL {
-  const host =
-    process.env.VERCEL_ENV === 'production'
-      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
-      : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL
+  const production = process.env.VERCEL_ENV === 'production'
+  if (production && process.env.SITE_URL) return named(process.env.SITE_URL)
+  const host = production
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : process.env.VERCEL_BRANCH_URL || process.env.VERCEL_URL
   return new URL(host ? `https://${host}` : `http://localhost:${process.env.PORT || 3000}`)
 }
