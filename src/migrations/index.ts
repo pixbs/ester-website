@@ -5,6 +5,7 @@ import * as migration_20261216_203000_drop_shared_menu from './20261216_203000_d
 import * as migration_20261216_203916_page_head from './20261216_203916_page_head';
 import * as migration_20261216_210054_person from './20261216_210054_person';
 import * as migration_20261216_224221_words from './20261216_224221_words';
+import * as migration_20261216_230908_privacy from './20261216_230908_privacy';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261216_224221_words.up,
     down: migration_20261216_224221_words.down,
-    name: '20261216_224221_words'
+    name: '20261216_224221_words',
+  },
+  {
+    up: migration_20261216_230908_privacy.up,
+    down: migration_20261216_230908_privacy.down,
+    name: '20261216_230908_privacy'
   },
 ];

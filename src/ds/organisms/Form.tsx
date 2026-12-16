@@ -22,6 +22,7 @@ export function Form(props: {
   submit: string | null
   language: Language
   words: FormWords
+  privacy?: ReactNode
   children?: ReactNode
 }) {
   const { fields, words } = props
@@ -118,6 +119,7 @@ export function Form(props: {
             <Button aria-disabled={sending} type="submit">
               {props.submit || words.send}
             </Button>
+            {props.privacy}
             {props.children}
           </div>
         </form>

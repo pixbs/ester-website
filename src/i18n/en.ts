@@ -6,6 +6,7 @@ const en = {
   menu: 'Menu',
   skip: 'Skip to content',
   contents: 'On this page',
+  privacy: 'What happens to your data',
   top: 'Back to top',
   form: {
     send: 'Send',

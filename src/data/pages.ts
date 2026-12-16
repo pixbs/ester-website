@@ -102,7 +102,7 @@ export const forSharing = (upload: null | number | Media | undefined) => {
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { name, jobTitle, knowsLanguage, links, menu, foot, share, mascot } =
+    const { name, jobTitle, knowsLanguage, links, menu, foot, privacy, share, mascot } =
       await payload.findGlobal({
         slug: 'site',
         depth: 1,
@@ -114,9 +114,11 @@ export const getSite = unstable_cache(
           links: true,
           menu: true,
           foot: true,
+          privacy: true,
           share: true,
           mascot: true,
         },
+        populate: { pages: { slug: true } },
         ...site,
       })
     return {
@@ -126,6 +128,13 @@ export const getSite = unstable_cache(
       links: links ?? [],
       menu: menu ?? [],
       foot: foot ?? [],
+      // A page that is not published is read as its id, and leads nowhere.
+      privacy:
+        typeof privacy === 'object' && privacy
+          ? privacy.slug === HOME
+            ? '/'
+            : `/${privacy.slug}`
+          : null,
       share: forSharing(share),
       mascot: {
         figure: drawn(mascot?.figure),

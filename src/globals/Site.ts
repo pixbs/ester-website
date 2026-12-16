@@ -105,6 +105,15 @@ export const Site: GlobalConfig = {
       'At the head of every page in this language. /#work leads to a part of the first page.',
     ),
     links('foot', 'At the foot of every page in this language, for example the imprint.'),
+    {
+      name: 'privacy',
+      type: 'relationship',
+      relationTo: 'pages',
+      admin: {
+        description:
+          'The page on what happens to data, linked beside every form and in the cookie question. Without it, no link.',
+      },
+    },
     picture({
       name: 'share',
       description: 'The picture of a shared link for a page without its own, cut to 1200 by 630.',

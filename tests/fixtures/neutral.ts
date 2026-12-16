@@ -470,6 +470,7 @@ export async function fill(payload: Payload) {
       links: [{ label: 'A link', url: 'https://example.com' }],
       menu: [{ label: content.en.link, url: '/#form' }],
       foot: [{ label: 'A page', url: '/english-alone' }],
+      privacy: alone,
       share: picture,
       mascot: { figure: picture, crumb: second, clouds: picture },
     },

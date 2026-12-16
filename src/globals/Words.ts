@@ -15,6 +15,7 @@ const where: Record<string, string> = {
   menu: 'The button that opens the menu on a phone.',
   skip: 'The first link of a page, seen when moving with the keyboard.',
   contents: 'The heading of the contents beside a long text.',
+  privacy: 'The link to the privacy page, beside every form and in the cookie question.',
   top: 'The last link at the foot.',
   form: 'Every form: its button, its answers and its faults.',
   'form.send': 'The button.',

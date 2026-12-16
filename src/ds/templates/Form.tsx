@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { formFields } from '@/blocks/form/view'
 import { type Language, toHref } from '@/i18n/address'
@@ -12,6 +12,7 @@ import { Form as Fields, type FormWords } from '../organisms/Form'
 export function Form(props: {
   language: Language
   links: NonNullable<Site['links']>
+  privacy: ReactNode
   section: FormBlock
   words: FormWords
 }) {
@@ -48,6 +49,7 @@ export function Form(props: {
           fields={formFields(form)}
           form={form.id}
           language={language}
+          privacy={props.privacy}
           submit={form.submitButtonLabel || null}
           words={words}
         >

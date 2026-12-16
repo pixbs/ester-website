@@ -99,6 +99,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
       key={section.id}
       language={language}
       links={site.links}
+      privacy={site.privacy}
       section={section}
       title={title}
       words={t}
