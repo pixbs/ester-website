@@ -166,6 +166,11 @@ img {
     break-inside: avoid;
   }
 
+  /* Room after the last block would start a sheet of its own. */
+  main > .block[data-pad]:last-child {
+    padding-bottom: 0;
+  }
+
   /* Within running text the address follows in brackets; a link that stands alone carries it on a line of its own. */
   main a[data-address]::after {
     content: '\a0(' attr(data-address) ')';
