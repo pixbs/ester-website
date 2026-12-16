@@ -19,6 +19,11 @@ const zh: Dictionary = {
     failed: '訊息未能送出，請再試一次。',
     choose: '請選擇',
   },
+  lost: {
+    title: '這個頁面飛走了',
+    text: '網址可能有誤，或是頁面已經移動。',
+    back: '回到網站',
+  },
   consent: {
     accept: '同意',
     decline: '拒絕',

@@ -19,6 +19,11 @@ const de: Dictionary = {
     failed: 'Die Nachricht wurde nicht gesendet. Versuchen Sie es erneut.',
     choose: 'Auswählen',
   },
+  lost: {
+    title: 'Diese Seite ist davongeflogen',
+    text: 'Die Adresse ist vielleicht falsch, oder die Seite ist umgezogen.',
+    back: 'Zurück zur Website',
+  },
   consent: {
     accept: 'Zustimmen',
     decline: 'Ablehnen',

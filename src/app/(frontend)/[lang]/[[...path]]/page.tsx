@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { getPage, getSite, getSlugs } from '@/data/pages'
 import { Footer } from '@/ds/templates/Footer'
 import { Header } from '@/ds/templates/Header'
+import { Lost } from '@/ds/templates/Lost'
 import { firstPictured, Section } from '@/ds/templates/Section'
 import { Title } from '@/ds/templates/Title'
 import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
@@ -34,7 +36,11 @@ export async function generateMetadata({
 }: PageProps<'/[lang]/[[...path]]'>): Promise<Metadata> {
   const { lang, path } = await params
   const shown = await show(lang, path)
-  if (!shown) return { robots: { index: false } }
+  if (!shown) {
+    const language = hasLanguage(lang) ? lang : languages[0]
+    const [{ lost }, { name }] = await Promise.all([getDictionary(language), getSite(language)])
+    return { title: `${lost.title} · ${name}`, robots: { index: false } }
+  }
   const { language, page, slug } = shown
   const { name } = await getSite(language)
   const written: Language[] = page?.written ?? [...languages]
@@ -66,7 +72,7 @@ export async function generateMetadata({
 export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>) {
   const { lang, path } = await params
   const shown = await show(lang, path)
-  if (!shown) notFound()
+  if (!shown) return <Gone lang={lang} />
   const { language, page, slug } = shown
   const [t, site] = await Promise.all([getDictionary(language), getSite(language)])
   const title = page?.title ?? site.name
@@ -102,4 +108,35 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
       <Footer language={language} links={site.foot} name={site.name} words={t} />
     </>
   )
+}
+
+// Next.js draws a not-found file only in the browser, so the page itself is drawn here, and the 404 is thrown inside
+// a boundary in noscript: the server answers with the status, and the browser, which skips noscript, never throws it.
+async function Gone({ lang }: { lang: string }) {
+  const language = hasLanguage(lang) ? lang : languages[0]
+  const [{ lost }, { mascot, name }] = await Promise.all([
+    getDictionary(language),
+    getSite(language),
+  ])
+  return (
+    <>
+      <Lost
+        clouds={mascot.clouds}
+        crumb={mascot.crumb}
+        figure={mascot.figure}
+        home={toAddress(language, '/')}
+        name={name}
+        words={lost}
+      />
+      <noscript>
+        <Suspense>
+          <Missing />
+        </Suspense>
+      </noscript>
+    </>
+  )
+}
+
+function Missing(): never {
+  notFound()
 }
