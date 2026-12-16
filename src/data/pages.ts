@@ -87,7 +87,7 @@ export const getSite = unstable_cache(
   { tags: [TAG] },
 )
 
-// The slugs of the pages published in a language.
+// Only what is published in that language: the sitemap names no more.
 export async function getWrittenSlugs(language: Language) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
