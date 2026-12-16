@@ -15,7 +15,6 @@ Writing over MCP
 - Write English first, then the other languages section for section.
 - A link to a page of the site is written without a language: /imprint, never /de/imprint.
 - A field without a value is left out: a write refuses the null that a read shows.
-- In a field of several lines (textarea), an empty line starts a new paragraph.
 - What a field or a block is for is in its description in the schema.
 - An error names the field by its path, such as sections.2.items.0.title: correct that field and send the write again.
 

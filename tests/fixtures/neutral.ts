@@ -299,9 +299,8 @@ const every = (
   ]
 }
 
-// Neutral content in three languages, written as an agent writes it, over the MCP alone with a content user's key: the
-// first page with a form, a page in English alone, a page with every block and a page with a title. Nothing about
-// Ester. Only clearing what was there and making the users go past the MCP, which deletes nothing.
+// Neutral content in three languages, written over the MCP alone with a content user's key, as an agent writes it;
+// only the clearing and the users go past it, since the MCP deletes nothing and makes no user.
 export async function fill(payload: Payload) {
   const everything = { where: { id: { exists: true } }, depth: 0, overrideAccess: true } as const
   await payload.delete({ collection: 'pages', locale: 'en', ...everything })

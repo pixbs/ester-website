@@ -187,6 +187,26 @@ describe('An agent with a content user’s key, over the MCP alone', () => {
     })
     expect(answer.result?.isError).toBe(true)
     expect(mcp.said(answer)).toContain('Add, remove or reorder fields in English')
+    // Words alone, as the rules ask: what every language shares stays as it was.
+    await mcp.update('forms', form.id, 'de', {
+      fields: ['email', 'message'].map((name) => ({
+        blockType: name === 'email' ? 'email' : 'textarea',
+        name,
+        label: content.de.labels[name as 'email'],
+      })),
+    })
+    const twice = await mcp.call('updateDocument', {
+      slug: 'forms',
+      id: form.id,
+      locale: 'en',
+      data: {
+        fields: [
+          { blockType: 'email', name: 'email' },
+          { blockType: 'email', name: 'email' },
+        ],
+      },
+    })
+    expect(mcp.said(twice)).toContain('a name of its own')
     const after = await payload.findByID({
       collection: 'forms',
       id: form.id,
@@ -194,6 +214,7 @@ describe('An agent with a content user’s key, over the MCP alone', () => {
       ...site,
       depth: 0,
     })
+    expect(after.fields?.map((row) => row.required)).toEqual([true, true])
     expect(after.fields?.map((row) => row.label)).toEqual(
       ['email', 'message'].map((name) =>
         Object.fromEntries(
@@ -227,19 +248,18 @@ describe('An agent with a content user’s key, over the MCP alone', () => {
     expect(await titles('de')).toEqual([])
     expect(await titles('en')).toEqual(['Back'])
 
-    const versions = await mcp.read<{ docs: { id: number; version: { _status: string } }[] }>(
-      'findVersions',
-      {
-        slug: 'pages',
-        where: { parent: { equals: id } },
-        sort: '-createdAt',
-        depth: 0,
-        locale: 'all',
-      },
-    )
+    const versions = await mcp.read<{
+      docs: { id: number; version: { _status: Record<string, string> } }[]
+    }>('findVersions', {
+      slug: 'pages',
+      where: { parent: { equals: id } },
+      sort: '-createdAt',
+      depth: 0,
+      locale: 'all',
+    })
     // The newest version that held both languages published.
     const both = versions.docs.find(
-      ({ version }) => JSON.stringify(version._status) === '{"en":"published","de":"published"}',
+      ({ version }) => version._status.en === 'published' && version._status.de === 'published',
     )
     expect(both).toBeDefined()
     await mcp.must('restoreVersion', { slug: 'pages', id: both!.id })

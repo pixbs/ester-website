@@ -30,23 +30,33 @@ const keepRows: CollectionBeforeValidateHook<Form> = ({ data, originalDoc, req }
   const before = originalDoc?.fields
   if (!data?.fields || !before) return data
   const { localization } = req.payload.config
-  if (
-    localization &&
-    req.locale !== localization.defaultLocale &&
-    shape(data.fields) !== shape(before)
-  )
-    throw new ValidationError({
-      collection: 'forms',
-      errors: [
-        {
-          path: 'fields',
-          message: `In ${req.locale}, send the same fields with the same names and option values, in the same order, and change only their words. Add, remove or reorder fields in English.`,
-        },
-      ],
-    })
-  for (const row of data.fields) {
+  const other = localization && req.locale !== localization.defaultLocale
+  const refuse = (message: string) => {
+    throw new ValidationError({ collection: 'forms', errors: [{ path: 'fields', message }] })
+  }
+  const names = data.fields.map(({ name }) => name)
+  if (new Set(names).size < names.length) refuse('Each field of a form needs a name of its own.')
+  if (other && shape(data.fields) !== shape(before))
+    refuse(
+      `In ${req.locale}, send the same fields with the same names and option values, in the same order, and change only their words. Add, remove or reorder fields in English.`,
+    )
+  for (const [at, sent] of data.fields.entries()) {
+    let row = sent
     const same = before.find((one) => one.blockType === row.blockType && one.name === row.name)
     if (!same) continue
+    // Outside English only the words change, so what a write leaves out keeps the value every language shares.
+    if (other) {
+      const { label, defaultValue } = row as { label?: string; defaultValue?: unknown }
+      const options = optionsOf(row)
+      data.fields[at] = row = { ...same, label, defaultValue } as Row
+      if (options.length)
+        Object.assign(row, {
+          options: optionsOf(same).map((one, n) => ({
+            ...one,
+            label: (options[n] as { label?: string }).label,
+          })),
+        })
+    }
     keep(
       row,
       before.map(({ id }) => id),
