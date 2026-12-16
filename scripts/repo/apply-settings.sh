@@ -55,8 +55,8 @@ code_scanning='{ "state": "configured", "query_suite": "default" }'
 labels='feature|1f6feb|Something new, from the roadmap
 bug|d73a4a|Something that does not work as specified
 chore|8b949e|Upkeep: dependencies, tooling, settings'
-# Dependabot opens no pull request and makes no commit, ever. Its alerts go on at launch.
-dependabot_alerts=off
+# Alerts only tell: Dependabot opens no pull request and makes no commit, ever, so its security updates stay off.
+dependabot_alerts=on
 
 # compare runs at the end of a pipe, in a shell of its own, so it counts in a file.
 differences="$(mktemp)"
