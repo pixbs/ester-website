@@ -24,7 +24,7 @@ export function Lost(props: {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const guest = ref.current?.querySelector<HTMLElement>('.lost__figure')
+    const guest = ref.current?.querySelector<HTMLElement>('.lost__figure:has(img)')
     if (!guest || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     return visit(ref.current!, guest)
   }, [])
