@@ -1,0 +1,14 @@
+.call {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--edge);
+}
+
+@media (width <= 600px) {
+  .call .button {
+    width: 100%;
+  }
+}

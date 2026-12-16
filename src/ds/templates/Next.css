@@ -1,0 +1,33 @@
+.next {
+  display: block;
+  overflow: clip;
+}
+
+.next > .picture {
+  height: var(--h-next);
+}
+
+.next:hover > .picture > span {
+  transform: scale(1.055);
+}
+
+.next__name {
+  position: absolute;
+  bottom: 0;
+  left: var(--edge);
+  width: var(--w-half);
+  padding: var(--s-4);
+  background: var(--paper);
+  transition: padding var(--d-3) var(--ease-arrive);
+}
+
+.next:hover > .next__name {
+  padding-bottom: var(--s-6);
+}
+
+@media (width <= 860px) {
+  .next__name {
+    right: var(--edge);
+    width: auto;
+  }
+}

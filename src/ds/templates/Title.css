@@ -1,0 +1,17 @@
+.heading {
+  padding: calc(var(--title-top) + var(--s-6)) var(--edge) var(--s-6);
+  background: var(--tone);
+}
+
+/* Room for the picture of the next block, which lies over this one. */
+.heading:has(+ .fact) {
+  padding-bottom: var(--fact-room);
+}
+
+.heading__title {
+  max-width: var(--w-page);
+  font: var(--f-page);
+  letter-spacing: var(--ls-display);
+  word-spacing: var(--ws-title);
+  text-wrap: balance;
+}

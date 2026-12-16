@@ -1,0 +1,70 @@
+.banner {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: var(--z-notice);
+  display: grid;
+  grid-template-columns: minmax(0, 23.6fr) minmax(0, 38.2fr) auto;
+  gap: var(--s-2) var(--s-4);
+  align-items: center;
+  padding: var(--s-4) var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+  transition:
+    translate var(--d-4) var(--ease-arrive),
+    visibility var(--d-0);
+}
+
+.banner[data-open='false'] {
+  visibility: hidden;
+  translate: 0 175%;
+  transition:
+    translate var(--d-4) var(--ease-open),
+    visibility var(--d-0) linear var(--d-4);
+}
+
+.banner__answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.banner__answers > .link {
+  margin-left: var(--s-2);
+  font: var(--f-link);
+}
+
+.banner:has(.button:hover) .mascot > span {
+  rotate: 7deg;
+  translate: 0 -13%;
+}
+
+.banner[data-open='false'] .mascot > span {
+  rotate: -14deg;
+  translate: 120% -320%;
+}
+
+@media (width <= 860px) {
+  .banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width <= 600px) {
+  .banner__answers > .button {
+    flex: 1 0 auto;
+  }
+
+  .banner__answers > .link {
+    margin: 0;
+  }
+
+  /* A sky for the mascot, so that it never stands on a text. */
+  .banner:has(.mascot)::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 100%;
+    height: var(--banner-sky);
+    background: var(--sky-3);
+  }
+}

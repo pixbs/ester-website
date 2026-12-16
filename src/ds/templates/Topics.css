@@ -1,0 +1,22 @@
+.topics__head {
+  padding: var(--s-6) var(--edge) var(--s-5);
+}
+
+.topics__row {
+  display: grid;
+  grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
+}
+
+.topics__row:nth-child(even of .topics__row) {
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+}
+
+.topics__row > :only-child {
+  grid-column: 1 / -1;
+}
+
+@media (width <= 600px) {
+  .topics__row:nth-child(n of .topics__row) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

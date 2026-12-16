@@ -1,0 +1,26 @@
+.roles {
+  padding: var(--s-7) 0;
+}
+
+.roles__head {
+  display: grid;
+  grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
+  column-gap: var(--s-4);
+  align-items: end;
+  padding: 0 var(--edge) var(--s-5);
+}
+
+.roles__head > .lead {
+  grid-column: 2;
+}
+
+@media (width <= 860px) {
+  .roles__head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-3);
+  }
+
+  .roles__head > .lead {
+    grid-column: 1;
+  }
+}

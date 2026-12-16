@@ -1,0 +1,174 @@
+.lost {
+  position: relative;
+  overflow: clip;
+  height: var(--h-screen);
+  min-height: var(--lost-min);
+  background: var(--sky-5);
+  cursor: pointer;
+}
+
+.lost__number,
+.lost__ledge {
+  position: absolute;
+  font-size: var(--lost-text);
+  letter-spacing: var(--ls-title);
+}
+
+.lost__number {
+  inset: auto 0 -0.031em;
+  overflow: clip;
+  height: var(--lost-cut);
+  line-height: var(--lh-figure);
+  text-align: center;
+}
+
+.lost__number > span {
+  display: inline-block;
+}
+
+/* The edge the mascot stands on: the top of the number. */
+.lost__ledge {
+  bottom: 0.668em;
+  left: 50%;
+  z-index: 4;
+  width: 0;
+  height: 0;
+}
+
+.lost__cloud {
+  position: absolute;
+  top: -9vw;
+  left: -14vw;
+  width: var(--cloud-far);
+  height: auto;
+  pointer-events: none;
+}
+
+.lost__cloud--near {
+  top: auto;
+  bottom: -30vw;
+  left: -6vw;
+  z-index: 3;
+  width: var(--cloud-near);
+}
+
+.lost__figure {
+  position: absolute;
+  top: calc(var(--lost-mascot) * -0.589);
+  left: calc(var(--lost-mascot) * -0.368);
+  width: var(--lost-mascot);
+  translate: 0.059em 0;
+  pointer-events: none;
+}
+
+.lost__figure > span,
+.lost__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 36.8% 91.4%;
+}
+
+.lost__crumb {
+  position: absolute;
+  top: calc(var(--lost-mascot) * -0.155);
+  left: calc(var(--lost-mascot) * -0.1);
+  width: calc(var(--lost-mascot) * 0.2);
+  height: auto;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.lost__name {
+  position: absolute;
+  top: calc((var(--bar) - 1lh) / 2);
+  left: var(--edge);
+  z-index: 5;
+}
+
+.lost__card {
+  position: absolute;
+  bottom: var(--s-4);
+  left: calc(50% - var(--lost-card) / 2);
+  z-index: 5;
+  align-items: center;
+  width: var(--lost-card);
+  padding: var(--s-4);
+  background: var(--paper);
+  text-align: center;
+  cursor: auto;
+}
+
+@keyframes stand {
+  from {
+    transform: translateY(104%);
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: -7% 0;
+  }
+
+  to {
+    translate: 7% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost__number > span {
+    animation: stand var(--d-5) var(--ease-arrive) calc(var(--i) * var(--step-2) + var(--d-1)) both;
+  }
+
+  .lost__cloud {
+    animation: drift var(--d-drift) ease-in-out infinite alternate;
+  }
+
+  .lost__cloud--near {
+    animation-direction: alternate-reverse;
+    animation-duration: calc(var(--d-drift) * 0.618);
+  }
+
+  .lost__card {
+    animation: rise var(--d-4) var(--ease-arrive) var(--d-4) both;
+  }
+}
+
+@media (width <= 860px) and (aspect-ratio <= 1/1) {
+  .lost__number {
+    inset: calc(50vh - 0.42em) 0 auto;
+  }
+
+  .lost__ledge {
+    top: calc(50vh - 0.384em);
+    bottom: auto;
+  }
+
+  .lost__cloud {
+    top: -20vw;
+    left: -60vw;
+  }
+
+  .lost__cloud--near {
+    top: 12vh;
+    bottom: auto;
+    left: -100vw;
+  }
+
+  .lost__card {
+    padding: var(--s-3);
+  }
+
+  .lost__card .button {
+    width: 100%;
+  }
+}
+
+@media (height <= 560px) and (aspect-ratio >= 1/1) {
+  .lost__card {
+    --gap: var(--s-2);
+
+    padding: var(--s-2) var(--s-3);
+  }
+}

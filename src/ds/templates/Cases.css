@@ -1,0 +1,79 @@
+.cases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  background: var(--paper);
+}
+
+.cases > .head {
+  margin-bottom: calc(var(--s-5) - var(--s-6));
+}
+
+.cases__wide > .picture {
+  height: var(--h-2);
+}
+
+.cases__wide > .card:not([data-end]) {
+  width: var(--w-narrow);
+}
+
+.cases__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  column-gap: var(--s-4);
+}
+
+.cases__pair > div,
+.cases__narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+.cases__pair > .cases__narrow {
+  padding-top: var(--s-4);
+}
+
+.cases__narrow {
+  flex: 1;
+}
+
+.cases__narrow > .picture {
+  flex: 1;
+  min-height: var(--h-4);
+}
+
+.cases__text {
+  padding-top: var(--s-3);
+}
+
+@media (width <= 600px) {
+  .cases__wide > .card:not([data-end]) {
+    width: auto;
+  }
+
+  .cases__pair {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-6);
+  }
+
+  .cases__narrow > .picture {
+    flex: none;
+    height: var(--h-4);
+    min-height: 0;
+    margin-right: var(--s-6);
+  }
+
+  .cases__pair .card + .cases__narrow {
+    padding-top: var(--s-6);
+  }
+
+  .cases__pair > .cases__narrow {
+    padding-top: 0;
+    padding-left: var(--s-6);
+  }
+
+  .cases__pair > .cases__narrow > .picture {
+    height: var(--h-5);
+    margin-right: 0;
+  }
+}

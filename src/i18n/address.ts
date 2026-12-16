@@ -32,6 +32,13 @@ export function toAddress(language: Language, path: string): string {
   return language === unprefixed ? path : toRoute(language, path)
 }
 
+// A link written in the admin: one that starts with / stays in the language it is read in.
+export function toHref(language: Language, url: string): string {
+  if (!url.startsWith('/')) return url
+  const [path, part] = url.split('#')
+  return toAddress(language, path) + (part === undefined ? '' : `#${part}`)
+}
+
 // Inside the app every language has its own segment: /en/imprint, /de/imprint.
 export function toRoute(language: Language, path: string): string {
   return `/${language}${path === '/' ? '' : path}`

@@ -54,14 +54,23 @@ export const getPage = unstable_cache(page, key, { tags: [TAG] })
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { name, links } = await payload.findGlobal({
+    const { name, links, menu, foot, mascot } = await payload.findGlobal({
       slug: 'site',
-      depth: 0,
+      depth: 1,
       locale: language,
-      select: { name: true, links: true },
+      select: { name: true, links: true, menu: true, foot: true, mascot: true },
       ...site,
     })
-    return { name, links: links ?? [] }
+    // A link is left out of a language in which it has no name yet.
+    const named = <T extends { label: string }>(all?: null | T[]) =>
+      (all ?? []).filter(({ label }) => label)
+    return {
+      name,
+      links: named(links),
+      menu: named(menu),
+      foot: named(foot),
+      mascot: mascot ?? {},
+    }
   },
   [...key, 'site'],
   { tags: [TAG] },

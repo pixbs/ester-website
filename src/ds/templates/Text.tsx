@@ -1,0 +1,95 @@
+import type {
+  DefaultNodeTypes,
+  SerializedBlockNode,
+  SerializedHeadingNode,
+} from '@payloadcms/richtext-lexical'
+import {
+  type JSXConvertersFunction,
+  LinkJSXConverter,
+  RichText,
+} from '@payloadcms/richtext-lexical/react'
+
+import { SettingsButton } from '@/consent/Settings'
+import { HOME, type Language, toAddress, toHref } from '@/i18n/address'
+import type { Dictionary } from '@/i18n/en'
+import type { CookiesBlock, CreditsBlock, TextBlock } from '@/payload-types'
+
+import { Picture, uploaded } from '../molecules/Picture'
+import { Words } from '../molecules/Words'
+import { Credits } from '../organisms/Credits'
+
+type Nodes = DefaultNodeTypes | SerializedBlockNode<CookiesBlock | CreditsBlock>
+type TextWords = Pick<Dictionary, 'consent' | 'contents'>
+
+const plain = (node: object): string =>
+  'text' in node
+    ? String(node.text)
+    : 'children' in node
+      ? (node.children as object[]).map(plain).join('')
+      : ''
+
+// A link to a page that is not published leads to the first page.
+const converters =
+  (language: Language, words: TextWords, parts: unknown[]): JSXConvertersFunction<Nodes> =>
+  ({ defaultConverters }) => ({
+    ...defaultConverters,
+    ...LinkJSXConverter({
+      internalDocToHref: ({ linkNode }) => {
+        const page = linkNode.fields.doc?.value
+        const slug = typeof page === 'object' && 'slug' in page ? page.slug : HOME
+        return toAddress(language, slug === HOME ? '/' : `/${slug}`)
+      },
+    }),
+    heading: ({ node, nodesToJSX }) => {
+      const Tag = node.tag
+      return (
+        <Tag
+          className={Tag === 'h2' ? 'title' : 'name'}
+          id={Tag === 'h2' ? `part-${parts.indexOf(node) + 1}` : undefined}
+        >
+          {nodesToJSX({ nodes: node.children })}
+        </Tag>
+      )
+    },
+    blocks: {
+      credits: ({ node }: { node: SerializedBlockNode<CreditsBlock> }) => (
+        <Credits href={(url) => toHref(language, url)} items={node.fields.items} />
+      ),
+      cookies: () => <SettingsButton className="button">{words.consent.settings}</SettingsButton>,
+    },
+  })
+
+// Running text, beside a picture or the list of its parts. Each heading of the second level starts a part.
+export function Text(props: { language: Language; section: TextBlock; words: TextWords }) {
+  const { language, section, words } = props
+  const { anchor, body, contents, heading, picture } = section
+  const parts = body.root.children.filter(
+    (node) => node.type === 'heading' && (node as unknown as SerializedHeadingNode).tag === 'h2',
+  )
+  const beside = contents && parts.length > 0 ? 'contents' : uploaded(picture) ? 'picture' : null
+  return (
+    <section
+      className="block text"
+      data-pad
+      data-plain={beside ? undefined : true}
+      id={anchor ?? undefined}
+    >
+      {beside === 'contents' && (
+        <nav aria-label={words.contents} className="text__contents lead">
+          {parts.map((part, at) => (
+            <div key={at}>
+              <a className="link" href={`#part-${at + 1}`}>
+                {plain(part)}
+              </a>
+            </div>
+          ))}
+        </nav>
+      )}
+      {beside === 'picture' && <Picture picture={picture} sizes="(width <= 860px) 100vw, 38vw" />}
+      <div className="text__body">
+        {heading && <Words>{heading}</Words>}
+        <RichText className="prose" converters={converters(language, words, parts)} data={body} />
+      </div>
+    </section>
+  )
+}
