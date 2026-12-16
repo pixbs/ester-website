@@ -366,17 +366,19 @@ export async function fill(payload: Payload) {
   })
   const allFields = (language: Language) => {
     const { labels, options } = content[language]
+    // A field of every kind, each of which has to be filled in.
     return [
-      { blockType: 'text', name: 'name', label: labels.text, width: 50 },
+      { blockType: 'text', name: 'name', label: labels.text, width: 50, required: true },
       { blockType: 'email', name: 'email', label: labels.email, width: 50, required: true },
-      { blockType: 'textarea', name: 'message', label: labels.message },
+      { blockType: 'textarea', name: 'message', label: labels.message, required: true },
       {
         blockType: 'select',
         name: 'subject',
         label: labels.select,
+        required: true,
         options: options.map((label, at) => ({ label, value: `subject-${at}` })),
       },
-      { blockType: 'checkbox', name: 'copy', label: labels.checkbox },
+      { blockType: 'checkbox', name: 'copy', label: labels.checkbox, required: true },
     ]
   }
   const form = await create('forms', 'en', {
