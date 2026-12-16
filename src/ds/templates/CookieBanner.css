@@ -93,3 +93,10 @@ body {
     padding-bottom: calc(var(--banner-room) + var(--banner-sky));
   }
 }
+
+/* Paper has no banner to make room for. */
+@media print {
+  body {
+    padding-bottom: 0;
+  }
+}
