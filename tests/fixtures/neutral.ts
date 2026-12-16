@@ -464,6 +464,8 @@ export async function fill(payload: Payload) {
     locale: 'en',
     data: {
       name: content.en.name,
+      jobTitle: content.en.job,
+      knowsLanguage: ['en', 'de', 'zh-Hant'],
       email: 'site@example.com',
       links: [{ label: 'A link', url: 'https://example.com' }],
       menu: [{ label: content.en.link, url: '/#form' }],
@@ -478,6 +480,7 @@ export async function fill(payload: Payload) {
       locale,
       data: {
         name: content[locale].name,
+        jobTitle: content[locale].job,
         menu: [{ label: content[locale].link, url: '/#form' }],
         foot: [{ label: content[locale].note, url: '/english-alone' }],
       },

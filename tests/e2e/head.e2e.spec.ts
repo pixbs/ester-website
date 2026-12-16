@@ -79,13 +79,13 @@ test.describe('The head of a page', () => {
     await page.goto('/')
     const [, profile] = await graph()
     expect(profile['@type']).toBe('ProfilePage')
-    // Nothing more is written for the person in the neutral content, so nothing more is said.
     expect(profile.mainEntity).toMatchObject({
       '@type': 'Person',
       name: 'A name',
+      jobTitle: 'A job',
+      knowsLanguage: ['en', 'de', 'zh-Hant'],
       sameAs: ['https://example.com'],
     })
-    expect(profile.mainEntity).not.toHaveProperty('jobTitle')
     await page.goto('/every-block')
     const [, trail] = await graph()
     expect(trail.itemListElement.map(({ name }: { name: string }) => name)).toEqual([

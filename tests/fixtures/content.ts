@@ -21,6 +21,7 @@ type Words = {
     string
   >
   name: string
+  job: string
   labels: { email: string; message: string; text: string; select: string; checkbox: string }
   options: [string, string]
   send: string
@@ -53,6 +54,7 @@ export const content: Record<Language, Words> = {
       call: 'Call',
     },
     name: 'A name',
+    job: 'A job',
     labels: {
       email: 'Email',
       message: 'Message',
@@ -94,6 +96,7 @@ export const content: Record<Language, Words> = {
       call: 'Aufruf',
     },
     name: 'Ein Name',
+    job: 'Ein Beruf',
     labels: {
       email: 'E-Mail',
       message: 'Nachricht',
@@ -135,6 +138,7 @@ export const content: Record<Language, Words> = {
       call: '呼籲',
     },
     name: '一個名字',
+    job: '一份工作',
     labels: {
       email: '電子郵件',
       message: '訊息',
