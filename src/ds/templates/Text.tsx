@@ -37,7 +37,7 @@ const converters =
   ({ defaultConverters }) => ({
     ...defaultConverters,
     autolink: ({ node, nodesToJSX }) => (
-      <a href={toHref(language, node.fields.url)} {...opens(node.fields.newTab)}>
+      <a href={toHref(language, node.fields.url ?? '')} {...opens(node.fields.newTab)}>
         {nodesToJSX({ nodes: node.children })}
       </a>
     ),
