@@ -46,7 +46,7 @@ const inline = (blockType: string, fields: Node = {}, at = 0): Node => ({
 
 // The smallest picture there is.
 const dot =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkqP7/HwAEhgJ/kCqYlQAAAABJRU5ErkJggg=='
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII='
 
 // The user an agent works as: a content user with a key, made beside the first admin.
 export const agentKey = 'a-local-api-key-for-the-fixture-agent'
@@ -402,6 +402,7 @@ export async function fill(payload: Payload) {
   const alone = await create('pages', 'en', {
     title: 'English alone',
     slug: 'english-alone',
+    description: 'A page written in English alone.',
     _status: 'published',
   })
   const home = await create(
@@ -426,6 +427,8 @@ export async function fill(payload: Payload) {
     const t = content[locale]
     await update('pages', home, locale, {
       title: t.home,
+      searchTitle: t.search.title,
+      description: t.search.home,
       _status: 'published',
       sections: [
         { blockType: 'text', body: lexical(t.body) },
@@ -434,7 +437,8 @@ export async function fill(payload: Payload) {
     })
     await update('pages', titled, locale, {
       title: t.title,
-      description: t.words,
+      searchTitle: t.search.heading,
+      description: t.search.titled,
       image: picture,
       _status: 'published',
       sections: [
@@ -444,7 +448,7 @@ export async function fill(payload: Payload) {
     })
     await update('pages', all, locale, {
       title: t.every,
-      description: t.words,
+      description: t.search.every,
       image: second,
       _status: 'published',
       sections: every(locale, { picture, second, form, page: alone }),
@@ -464,6 +468,7 @@ export async function fill(payload: Payload) {
       links: [{ label: 'A link', url: 'https://example.com' }],
       menu: [{ label: content.en.link, url: '/#form' }],
       foot: [{ label: 'A page', url: '/english-alone' }],
+      share: picture,
       mascot: { figure: picture, crumb: second, clouds: picture },
     },
   })

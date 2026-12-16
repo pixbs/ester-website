@@ -41,7 +41,7 @@ const pages = [
     title: 'Every block · A name',
     description: 'A page with every block.',
     locale: 'en_GB',
-    others: [],
+    others: ['de_DE', 'zh_TW'],
     shared: /\/every-block$/,
   },
 ]

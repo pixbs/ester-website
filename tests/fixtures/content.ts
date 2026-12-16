@@ -25,6 +25,8 @@ type Words = {
   options: [string, string]
   send: string
   link: string
+  // What search results and shared links show of the first page, and of the others.
+  search: { title: string; home: string; titled: string; every: string; heading: string }
 }
 
 export const content: Record<Language, Words> = {
@@ -61,6 +63,13 @@ export const content: Record<Language, Words> = {
     options: ['One', 'Two'],
     send: 'Send',
     link: 'A part',
+    search: {
+      title: 'A title for search results',
+      home: 'A neutral sentence for search results.',
+      titled: 'A page with a title.',
+      every: 'A page with every block.',
+      heading: 'A page with a title, in search results',
+    },
   },
   de: {
     home: 'Erste Seite',
@@ -95,6 +104,13 @@ export const content: Record<Language, Words> = {
     options: ['Eins', 'Zwei'],
     send: 'Senden',
     link: 'Ein Teil',
+    search: {
+      title: 'Ein Titel für Suchergebnisse',
+      home: 'Ein neutraler Satz für Suchergebnisse.',
+      titled: 'Eine Seite mit einem Titel.',
+      every: 'Eine Seite mit jedem Block.',
+      heading: 'Eine Seite mit einem Titel, in Suchergebnissen',
+    },
   },
   zh: {
     home: '第一頁',
@@ -129,5 +145,12 @@ export const content: Record<Language, Words> = {
     options: ['一', '二'],
     send: '送出',
     link: '一個部分',
+    search: {
+      title: '搜尋結果的標題',
+      home: '搜尋結果的中性句子。',
+      titled: '一個有標題的頁面。',
+      every: '一個包含所有區塊的頁面。',
+      heading: '一個有標題的頁面，在搜尋結果中',
+    },
   },
 }

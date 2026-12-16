@@ -112,7 +112,13 @@ afterAll(async () => {
     await payload.updateGlobal({
       slug: 'site',
       locale,
-      data: { links: [], menu: [], foot: [], mascot: { figure: null, crumb: null, clouds: null } },
+      data: {
+        links: [],
+        menu: [],
+        foot: [],
+        share: null,
+        mascot: { figure: null, crumb: null, clouds: null },
+      },
       depth: 0,
       overrideAccess: true,
     })
@@ -237,9 +243,14 @@ describe('An agent with a content user’s key, over the MCP alone', () => {
     const id = await mcp.create('pages', 'en', {
       title: 'Back',
       slug: 'back',
+      description: 'Back.',
       _status: 'published',
     })
-    await mcp.update('pages', id, 'de', { title: 'Zurück', _status: 'published' })
+    await mcp.update('pages', id, 'de', {
+      title: 'Zurück',
+      description: 'Zurück.',
+      _status: 'published',
+    })
     const titles = async (locale: Language) =>
       (
         await payload.find({
