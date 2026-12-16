@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
@@ -112,6 +113,8 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
 
 // Next.js draws a not-found file only in the browser, so the page draws it, and a 404 thrown where the browser never renders sets the status.
 async function Gone({ lang }: { lang: string }) {
+  // A page made at each request, in draft mode or in development, sends its status before the boundary below fails.
+  if (process.env.NODE_ENV === 'development' || (await draftMode()).isEnabled) notFound()
   const language = hasLanguage(lang) ? lang : languages[0]
   const [{ lost }, { mascot, name }] = await Promise.all([
     getDictionary(language),
