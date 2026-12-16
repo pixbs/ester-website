@@ -1,5 +1,7 @@
 import type { APIRequestContext, Page } from '@playwright/test'
 
+import de from '../../src/i18n/de'
+import en from '../../src/i18n/en'
 import { login } from './login'
 import { expect, test } from './test'
 
@@ -55,6 +57,9 @@ const remove = async (api: APIRequestContext) => {
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1 })
 
+// The line that says drafts are shown, in the words of a language.
+const line = (page: Page, words = en) => page.getByText(words.draft.text)
+
 test.describe('A draft', () => {
   test('is seen in each language by someone signed in alone, and published as it was seen', async ({
     browser,
@@ -82,6 +87,8 @@ test.describe('A draft', () => {
     const visitor = await guest.newPage()
     const published = await visitor.goto(`/${shown}`)
     await expect(heading(visitor)).toHaveText('Published title')
+    await expect(line(visitor)).toHaveCount(0)
+    expect(await published?.text()).not.toContain(en.draft.text)
     // The development server keeps no page, so only a built site shows the cache at work.
     const built = !test.info().config.webServer?.command.includes('dev')
     if (built) expect(published?.headers()['cache-control']).toContain('s-maxage')
@@ -112,6 +119,7 @@ test.describe('A draft', () => {
     const preview = await opened
     await expect(preview).toHaveURL(`/de/${shown}`)
     await expect(heading(preview)).toHaveText('Deutscher Entwurf')
+    await expect(line(preview, de)).toBeVisible()
 
     // In draft mode every page shows its latest draft, made for this request alone.
     const draft = await preview.goto(`/${shown}`)
@@ -119,6 +127,10 @@ test.describe('A draft', () => {
     if (built) expect(draft?.headers()['cache-control']).toContain('no-store')
     await preview.goto(`/${hidden}`)
     await expect(heading(preview)).toHaveText('Never published')
+    await expect(line(preview)).toBeVisible()
+    // A missing page says so too, in draft mode.
+    expect((await preview.goto('/de/nothing-here'))?.status()).toBe(404)
+    await expect(line(preview, de)).toBeVisible()
 
     // The cookie of draft mode, in a guest's browser, shows nothing that is not published.
     const bypass = (await page.context().cookies()).find(
@@ -128,7 +140,29 @@ test.describe('A draft', () => {
     await guest.addCookies([bypass!])
     await visitor.goto(`/${shown}`)
     await expect(heading(visitor)).toHaveText('Published title')
+    await expect(line(visitor)).toHaveCount(0)
     expect((await visitor.goto(`/${hidden}`))?.status()).toBe(404)
+    await expect(line(visitor)).toHaveCount(0)
+
+    // Leaving shows the editor the published page of the same address, as a guest sees it.
+    await preview.goto(`/de/${shown}`)
+    await preview.getByRole('link', { name: de.draft.leave }).click()
+    await expect(preview).toHaveURL(`/de/${shown}`)
+    await expect(heading(preview)).toHaveText('Published title')
+    await expect(line(preview, de)).toHaveCount(0)
+
+    // The way out leads to this site alone.
+    for (const outside of [
+      '//elsewhere.example/page',
+      'https://elsewhere.example/',
+      '/\\elsewhere.example',
+    ]) {
+      const out = await api.get(`/api/preview/leave?path=${encodeURIComponent(outside)}`, {
+        maxRedirects: 0,
+      })
+      expect(out.status()).toBe(307)
+      expect(new URL(out.headers().location, out.url()).origin).toBe(new URL(out.url()).origin)
+    }
 
     // Once signed in, the guest is the owner, and the address an agent handed on opens the draft.
     await visitor.goto(handed)
@@ -137,6 +171,11 @@ test.describe('A draft', () => {
     await visitor.click('button[type="submit"]')
     await expect(visitor).toHaveURL(`/${hidden}`)
     await expect(heading(visitor)).toHaveText('Never published')
+
+    // A page never published is left for the first page.
+    await visitor.getByRole('link', { name: en.draft.leave }).click()
+    await expect(visitor).toHaveURL('/')
+    await expect(line(visitor)).toHaveCount(0)
 
     // Once published, a guest sees what the draft showed.
     await write(api, 'patch', `/pages/${id}?locale=en`, { _status: 'published' })

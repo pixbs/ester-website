@@ -60,7 +60,8 @@ async function page(language: Language, slug: string, reader: Reader) {
   )
 }
 
-const published = unstable_cache(
+// What a guest sees at an address; null where nothing is published.
+export const getPublished = unstable_cache(
   (language: Language, slug: string) => page(language, slug, site),
   key,
   { tags: [TAG] },
@@ -74,10 +75,12 @@ export const getUser = cache(async () => {
 })
 
 // Draft mode, which only the preview route turns on, shows the latest drafts to someone signed in; a guest, and
-// every page made ahead, gets what is published.
+// every page made ahead, gets what is published without a cookie or a header being read.
+export const getEditor = cache(async () => ((await draftMode()).isEnabled ? getUser() : null))
+
 export async function getPage(language: Language, slug: string) {
-  const user = (await draftMode()).isEnabled && (await getUser())
-  return user ? page(language, slug, drafts(user)) : published(language, slug)
+  const user = await getEditor()
+  return user ? page(language, slug, drafts(user)) : getPublished(language, slug)
 }
 
 // The mascot is drawn in the browser, so of its pictures only what that needs leaves the server.

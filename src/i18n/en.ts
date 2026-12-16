@@ -35,6 +35,10 @@ const en = {
     always: 'Always on',
     kept: 'Your answer here is kept for six months, on your device only.',
   },
+  draft: {
+    text: 'You are looking at drafts, which visitors do not see.',
+    leave: 'See the published website',
+  },
   error: {
     title: 'Something went wrong',
     text: 'This page could not be shown. Try again in a moment.',
