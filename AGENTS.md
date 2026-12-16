@@ -26,8 +26,8 @@ Ester's texts, photographs, email address, phone number and every legal text are
 
 - `src/app`: routes. `(frontend)` is the site, `(payload)` the admin.
 - `src/data`: the only place that calls Payload for the site.
-- `src/collections`, `src/globals`, `src/blocks`, `src/fields`: what the admin holds. A section is a block with a config, and a component in `src/ds/sections` that draws it.
-- `src/ds`: the design system, in layers: `atoms`, `molecules`, `organisms`, `sections`. Each is built from the layer below. Never style a one-off.
+- `src/collections`, `src/globals`, `src/blocks`, `src/fields`: what the admin holds. A section is a block with a config, and a component in `src/ds/templates` that draws it. Its picture in the admin is `<slug>.webp` at `BLOCK_PREVIEWS`, outside git, because it shows the content.
+- `src/ds`: the design system, in layers: `atoms`, `molecules`, `organisms`, `templates`. Each is built from the layer below. Never style a one-off. No part assumes a text, a language, a number of items or that a picture is there.
 - `src/ds/atoms/tokens.css`: the only file that holds raw values; stylelint enforces it.
 - `src/i18n`: addresses, and the words of the interface in each language.
 - `src/consent`: what needs a yes, and the statistics it switches on.
