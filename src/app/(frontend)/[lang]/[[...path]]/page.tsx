@@ -9,11 +9,10 @@ import { Title } from '@/ds/templates/Title'
 import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
-// Every page is static: it is made once, and again after a change in the admin.
-export const dynamic = 'force-static'
-
 const pathOf = (slug: string) => (slug === HOME ? '/' : `/${slug}`)
 
+// Pages are static and made at each request in draft mode alone, so no `dynamic` is set: force-static would hide who
+// is signed in, and even naming 'auto' makes every page dynamic.
 export async function generateStaticParams() {
   const slugs = await Promise.all(languages.map(getSlugs))
   return languages.flatMap((lang, at) =>
