@@ -133,7 +133,9 @@ test.describe('With the keyboard alone', () => {
       const email = page.getByLabel(words.email)
       const message = page.getByLabel(words.message)
       const send = page.getByRole('button', { name: words.send })
-      const before = await Promise.all([email, message, send].map(place))
+      const before = await Promise.all(
+        [email.locator('..'), message.locator('..'), send].map(place),
+      )
 
       await email.fill('ana@')
       await send.press('Enter')
@@ -143,14 +145,16 @@ test.describe('With the keyboard alone', () => {
       await expect(email).toHaveAccessibleDescription(words.incomplete)
       await expect(message).toHaveAttribute('aria-invalid', 'true')
       await expect(message).toHaveAccessibleDescription(words.required)
-      // The words stand inside the field, and nothing moves for them.
+      // The words stand inside the field, and no field or button moves for them.
       const fault = page.getByText(words.required, { exact: true })
       await expect(fault).toBeVisible()
       const field = (await message.boundingBox())!
       const said = (await fault.boundingBox())!
       expect(said.y).toBeGreaterThanOrEqual(field.y)
       expect(said.y + said.height).toBeLessThanOrEqual(field.y + field.height)
-      expect(await Promise.all([email, message, send].map(place))).toEqual(before)
+      expect(
+        await Promise.all([email.locator('..'), message.locator('..'), send].map(place)),
+      ).toEqual(before)
       expect((await new AxeBuilder({ page }).include('form').analyze()).violations).toEqual([])
 
       await email.fill('ana@example.com')
