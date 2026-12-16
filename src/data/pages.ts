@@ -4,6 +4,7 @@ import config from '@payload-config'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
+import type { Upload } from '@/ds/molecules/Picture'
 import { HOME, type Language, languages } from '@/i18n/address'
 
 // One tag covers every page, because each one shows what Site holds.
@@ -51,6 +52,12 @@ async function page(language: Language, slug: string) {
 
 export const getPage = unstable_cache(page, key, { tags: [TAG] })
 
+// The mascot is drawn in the browser, so of its pictures only what that needs leaves the server.
+const drawn = (upload: Upload) =>
+  upload && typeof upload === 'object'
+    ? { alt: upload.alt, height: upload.height, url: upload.url, width: upload.width }
+    : null
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
@@ -69,7 +76,11 @@ export const getSite = unstable_cache(
       links: named(links),
       menu: named(menu),
       foot: named(foot),
-      mascot: mascot ?? {},
+      mascot: {
+        figure: drawn(mascot?.figure),
+        crumb: drawn(mascot?.crumb),
+        clouds: drawn(mascot?.clouds),
+      },
     }
   },
   [...key, 'site'],

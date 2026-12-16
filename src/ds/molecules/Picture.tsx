@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react'
 
 import type { Media } from '@/payload-types'
 
-export type Upload = null | number | Media | undefined
+export type Upload = null | number | Pick<Media, 'alt' | 'height' | 'url' | 'width'> | undefined
 
 // A picture as the admin holds it; nothing where it was deleted.
 export const uploaded = (upload: Upload) =>
