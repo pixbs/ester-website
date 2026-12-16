@@ -454,7 +454,7 @@ export async function fill(payload: Payload) {
   await update('pages', titled, 'en', { title: `${content.en.title}.` })
   await update('pages', titled, 'en', { title: content.en.title })
 
-  // Site: the menu and the foot in each language lead where the English ones do.
+  // Site: each language has a menu and a foot of its own.
   await must('updateGlobal', {
     slug: 'site',
     locale: 'en',
@@ -467,21 +467,14 @@ export async function fill(payload: Payload) {
       mascot: { figure: picture, crumb: second, clouds: picture },
     },
   })
-  type Links = { menu: { id: string; url: string }[]; foot: { id: string; url: string }[] }
-  const english = await read<Links>('findGlobal', { slug: 'site', locale: 'en', depth: 0 })
-  for (const locale of ['de', 'zh'] as const) {
-    // Where the languages share these rows, each keeps its id; where each has its own, there is none yet.
-    const own = await read<Links>('findGlobal', { slug: 'site', locale, depth: 0 })
-    const words = (list: 'menu' | 'foot', label: string) =>
-      english[list].map(({ url }, at) => ({ id: own[list]?.[at]?.id, url, label }))
+  for (const locale of ['de', 'zh'] as const)
     await must('updateGlobal', {
       slug: 'site',
       locale,
       data: {
         name: content[locale].name,
-        menu: words('menu', content[locale].link),
-        foot: words('foot', content[locale].note),
+        menu: [{ label: content[locale].link, url: '/#form' }],
+        foot: [{ label: content[locale].note, url: '/english-alone' }],
       },
     })
-  }
 }
