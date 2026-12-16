@@ -10,7 +10,7 @@ import { useSpoken } from '@/i18n/Spoken'
 // Next.js names no address to the page of a 404 it draws in the browser, so the address is read there.
 export function Astray(props: { clouds: Upload; crumb: Upload; figure: Upload }) {
   const { language } = fromAddress(usePathname())
-  const words = useSpoken(language).lost
+  const words = useSpoken().lost
   return (
     <>
       <title>{words.title}</title>

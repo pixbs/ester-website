@@ -2,9 +2,7 @@
 
 import { createContext, type ReactNode, useContext } from 'react'
 
-import type { Language } from './address'
 import type { Dictionary } from './en'
-import { code } from './words'
 
 type Pages = Pick<Dictionary, 'error' | 'lost'>
 
@@ -15,4 +13,5 @@ export const Speak = ({ children, words }: { children: ReactNode; words: Pages }
   <Spoken value={words}>{children}</Spoken>
 )
 
-export const useSpoken = (language: Language) => useContext(Spoken) ?? code[language]
+// The frame always hands them down, so the browser carries no other language's words.
+export const useSpoken = () => useContext(Spoken)!
