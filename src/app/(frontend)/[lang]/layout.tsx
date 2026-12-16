@@ -25,16 +25,20 @@ const latin = Instrument_Sans({
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params
   const language = hasLanguage(lang) ? lang : languages[0]
-  const [{ consent }, { mascot }] = await Promise.all([getDictionary(language), getSite(language)])
+  // The frame stands without the admin, so that a failure there reaches the page of an error.
+  const [{ consent }, site] = await Promise.all([
+    getDictionary(language),
+    getSite(language).catch(() => null),
+  ])
 
   return (
     <html className={latin.variable} id="top" lang={tags[language]}>
       <body>
+        {children}
         <Failsafe>
-          {children}
           <Consent
-            crumb={mascot.crumb}
-            figure={mascot.figure}
+            crumb={site?.mascot.crumb}
+            figure={site?.mascot.figure}
             language={language}
             words={consent}
           />

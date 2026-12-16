@@ -34,7 +34,7 @@ export function Lost(props: {
 
   return (
     <main className="lost" ref={ref}>
-      <title>{code}</title>
+      <title>{props.code ? words.title : code}</title>
       <CutOut className="lost__cloud" picture={clouds} sizes="120vw" />
       <div aria-hidden className="lost__number display">
         {[...code].map((sign, at) => (

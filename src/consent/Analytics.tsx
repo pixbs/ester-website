@@ -65,39 +65,35 @@ export function Analytics() {
     }
     if (loaded) return
     loaded = true
-    void import('posthog-js')
-      .then(({ default: posthog }) =>
-        posthog.init(KEY!, {
-          api_host: HOST,
-          persistence: 'cookie',
-          cookie_expiration: YEAR,
-          person_profiles: 'identified_only',
-          capture_pageview: 'history_change',
-          capture_pageleave: false,
-          autocapture: true,
-          rageclick: false,
-          capture_dead_clicks: false,
-          enable_heatmaps: false,
-          capture_performance: false,
-          capture_exceptions: false,
-          disable_session_recording: true,
-          disable_surveys: true,
-          disable_web_experiments: true,
-          disable_product_tours: true,
-          disable_conversations: true,
-          advanced_disable_flags: true,
-          disable_external_dependency_loading: true,
-          // Every event says which consent it rests on, and when it was given.
-          before_send: (event) =>
-            event && {
-              ...event,
-              properties: { ...event.properties, consent_version: version, consent_at: at },
-            },
-        }),
-      )
-      .catch(() => {
-        // Statistics that cannot start in this browser stay off, and the page goes on without them.
-      })
+    void import('posthog-js').then(({ default: posthog }) =>
+      posthog.init(KEY!, {
+        api_host: HOST,
+        persistence: 'cookie',
+        cookie_expiration: YEAR,
+        person_profiles: 'identified_only',
+        capture_pageview: 'history_change',
+        capture_pageleave: false,
+        autocapture: true,
+        rageclick: false,
+        capture_dead_clicks: false,
+        enable_heatmaps: false,
+        capture_performance: false,
+        capture_exceptions: false,
+        disable_session_recording: true,
+        disable_surveys: true,
+        disable_web_experiments: true,
+        disable_product_tours: true,
+        disable_conversations: true,
+        advanced_disable_flags: true,
+        disable_external_dependency_loading: true,
+        // Every event says which consent it rests on, and when it was given.
+        before_send: (event) =>
+          event && {
+            ...event,
+            properties: { ...event.properties, consent_version: version, consent_at: at },
+          },
+      }),
+    )
   }, [yes, version, at])
 
   return null
