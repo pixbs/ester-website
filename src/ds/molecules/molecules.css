@@ -320,15 +320,9 @@
   pointer-events: none;
 }
 
-.check {
-  position: relative;
-}
-
+/* Beside a box to tick, the words go before its mark. */
 .check .fault {
-  position: absolute;
-  top: 50%;
-  right: 0;
-  translate: 0 -50%;
+  margin-left: auto;
   font: var(--f-note);
   font-weight: bold;
 }
