@@ -19,10 +19,10 @@ const LEFT: Frame[] = [
   { below: 600, width: 100, height: 100 },
   { width: 38, height: 34 },
 ]
-// Beside the first card and the picture under it, the right picture grows as tall as both, which is about this tall.
+// The right picture grows as tall as the card and picture beside it, which on a tablet stand about as high as wide.
 const RIGHT: Frame[] = [
   { below: 600, width: 100, height: 84 },
-  { below: 860, width: 62, height: 56 },
+  { below: 860, width: 62, height: 90 },
   { width: 62, height: 40 },
 ]
 
