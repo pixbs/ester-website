@@ -3,11 +3,14 @@ import type { CSSProperties } from 'react'
 import type { ClosingBlock } from '@/payload-types'
 
 import { fit } from '../atoms/fit'
-import { CutOut } from '../molecules/Picture'
+import { CutOut, uploaded } from '../molecules/Picture'
+
+// As wide as --closing-picture.
+const WIDE = '(width <= 600px) 150vw, 140vw'
 
 // The end of a page: a name as wide as the window, standing behind a picture that is cut out. One part of the picture
 // may turn, such as the blades of a turbine: a second picture of the same size that holds that part alone.
-export function Closing({ section }: { section: ClosingBlock }) {
+export function Closing({ section, first }: { section: ClosingBlock; first?: boolean }) {
   const { heading, picture, turning } = section
   return (
     <section
@@ -31,10 +34,10 @@ export function Closing({ section }: { section: ClosingBlock }) {
           </span>
         ))}
       </h2>
-      <CutOut className="closing__picture" picture={picture} sizes="150vw" />
+      <CutOut className="closing__picture" first={first} picture={picture} sizes={WIDE} />
       {turning?.picture && (
         <div className="closing__picture closing__turning" data-always>
-          <CutOut picture={turning.picture} sizes="150vw" />
+          <CutOut first={first && !uploaded(picture)} picture={turning.picture} sizes={WIDE} />
         </div>
       )}
     </section>

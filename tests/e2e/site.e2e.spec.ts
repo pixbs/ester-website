@@ -41,6 +41,18 @@ test.describe('The site', () => {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 
+  test('loads the first picture of a page ahead, and no other', async ({ page }) => {
+    await page.goto('/every-block')
+    await expect(page.locator('link[rel="preload"][as="image"]')).toHaveCount(1)
+    const pictures = page.locator('main img')
+    await expect(pictures.first()).toHaveAttribute('fetchpriority', 'high')
+    expect(
+      await pictures.evaluateAll((all) =>
+        all.slice(1).map((one) => (one as HTMLImageElement).loading),
+      ),
+    ).toEqual(Array((await pictures.count()) - 1).fill('lazy'))
+  })
+
   test('opens the menu on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'networkidle' })

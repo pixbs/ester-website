@@ -8,9 +8,14 @@ import { ButtonLink } from '../molecules/Button'
 import { CutOut, uploaded } from '../molecules/Picture'
 import { Follow } from './Follow'
 
+// At most as wide as --hero-max.
+const WIDE =
+  '(width <= 600px) and (aspect-ratio <= 1/1) 295vw, (width <= 860px) and (aspect-ratio <= 1/1) 227vw, 148vw'
+
 // The first screen: a sky, the headline, and a person cut out of their photo in front of it. What matters in the
 // picture, such as a face, always stands between the headline and the foot of the window.
-export function Hero({ language, section }: { language: Language; section: HeroBlock }) {
+export function Hero(props: { language: Language; section: HeroBlock; first?: boolean }) {
+  const { language, section, first } = props
   const { heading, text, note, button, picture, subject } = section
   const image = uploaded(picture)
   const lines = heading.split('\n')
@@ -47,7 +52,7 @@ export function Hero({ language, section }: { language: Language; section: HeroB
           ))}
         </span>
       </h1>
-      <CutOut className="hero__picture" eager picture={picture} sizes="148vw" />
+      <CutOut className="hero__picture" first={first} picture={picture} sizes={WIDE} />
       <div className="hero__card stack">
         {text && <p>{text}</p>}
         {note && <p className="hero__note">{note}</p>}
