@@ -1,4 +1,4 @@
-import { version } from '../../src/consent/registry'
+import { registry, version } from '../../src/consent/registry'
 import { login } from './login'
 import { expect, test } from './test'
 
@@ -44,8 +44,11 @@ test('A word written in the admin stands in its language alone, and a new questi
     if (process.env.NEXT_PUBLIC_POSTHOG_KEY && process.env.NEXT_PUBLIC_POSTHOG_HOST) {
       await guest.goto('/')
       await expect(guest.getByRole('button', { name: 'Accept' })).toBeVisible()
+      await expect(guest.getByRole('heading', { name: registry[0].title.en })).toBeVisible()
       await guest.goto('/zh')
-      await expect(guest.getByText(written.cookies.analytics.title)).toBeVisible()
+      await expect(
+        guest.getByRole('heading', { name: written.cookies.analytics.title }),
+      ).toBeVisible()
       await guest.getByRole('button', { name: '拒絕' }).click()
     }
 

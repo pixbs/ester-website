@@ -81,6 +81,7 @@ export const Words: GlobalConfig = {
     '',
     '- Each description says where a word stands and quotes the English word of the code that stands there while it is empty.',
     '- Write a word only to change it, in the language written. A word with {list} keeps {list}.',
+    '- An empty string gives a word back to the code.',
   ),
   fields: [
     ...fieldsOf(en),

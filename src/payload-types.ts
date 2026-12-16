@@ -1912,15 +1912,15 @@ export interface Word {
   cookies?: {
     analytics?: {
       /**
-       * Empty: “Visitor statistics”
+       * The heading of the question. Empty: “Visitor statistics”
        */
       title?: string | null;
       /**
-       * What it is for. Empty: “May I count visits and clicks? It shows me what people read. Nothing is sold or used for ads.”
+       * The question itself. Empty: “May I count visits and clicks? It shows me what people read. Nothing is sold or used for ads.”
        */
       purpose?: string | null;
       /**
-       * Who does it and what it keeps. Empty: “PostHog, Inc. (USA) does this for me. The data is stored in Frankfurt. A cookie (ph_*) stays for 1 year.”
+       * In the settings: who does it and what it keeps. Empty: “PostHog, Inc. (USA) does this for me. The data is stored in Frankfurt. A cookie (ph_*) stays for 1 year.”
        */
       details?: string | null;
     };
