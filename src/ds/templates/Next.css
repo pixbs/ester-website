@@ -31,3 +31,16 @@
     width: auto;
   }
 }
+
+/* On paper the name stands under the picture, followed by its address. */
+@media print {
+  .next {
+    break-inside: avoid;
+  }
+
+  .next__name {
+    position: static;
+    width: auto;
+    padding: var(--s-3) 0 0;
+  }
+}

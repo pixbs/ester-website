@@ -82,3 +82,20 @@
     position: static;
   }
 }
+
+/* On paper a long text runs in one column, which breaks between sheets where it may. */
+@media print {
+  .text,
+  .text__body {
+    display: block;
+  }
+
+  .text > * + *,
+  .text__body > * + * {
+    margin-top: var(--s-5);
+  }
+
+  .text__contents {
+    position: static;
+  }
+}

@@ -75,3 +75,9 @@
     left: -5.6vw;
   }
 }
+
+@media print {
+  .closing {
+    break-inside: avoid;
+  }
+}

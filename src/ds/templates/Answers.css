@@ -19,3 +19,9 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+@media print {
+  .answers__row {
+    break-inside: avoid;
+  }
+}

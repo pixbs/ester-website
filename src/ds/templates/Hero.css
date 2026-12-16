@@ -150,3 +150,22 @@
     flex: 1;
   }
 }
+
+/* On paper the first screen is the first sheet, on its own ground. */
+@media print {
+  .hero {
+    position: relative;
+    top: 0;
+    height: var(--view);
+    background: none;
+  }
+
+  .hero__title {
+    color: var(--ink);
+    translate: none;
+  }
+
+  .hero__picture {
+    translate: none;
+  }
+}

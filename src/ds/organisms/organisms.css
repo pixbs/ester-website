@@ -391,3 +391,32 @@
     padding-top: var(--s-2);
   }
 }
+
+/* On paper a step is never cut, and the one that is now keeps its colour. */
+@media print {
+  .step,
+  .tile,
+  .card,
+  .option,
+  .credits__row {
+    break-inside: avoid;
+  }
+
+  .step[data-highlight] {
+    print-color-adjust: exact;
+  }
+
+  /* The word stands beside its text, so it holds no step to the next one. */
+  .step .display {
+    break-after: auto;
+  }
+
+  .tile {
+    min-height: 0;
+  }
+
+  .picture + .card,
+  .picture + .cases__pair .card {
+    margin-top: 0;
+  }
+}

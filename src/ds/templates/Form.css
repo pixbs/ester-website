@@ -44,3 +44,15 @@
     padding-top: var(--s-7);
   }
 }
+
+/* On paper the form leaves, and the other ways to reach the same person stay. */
+@media print {
+  .form {
+    display: block;
+  }
+
+  .form > :not(.form__foot),
+  .form__status {
+    display: none;
+  }
+}

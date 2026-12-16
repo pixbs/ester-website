@@ -7,6 +7,7 @@ import { Consent } from '@/consent/Consent'
 import { getSite } from '@/data/pages'
 import { theme } from '@/ds/atoms/browser'
 import { Motion } from '@/ds/atoms/Motion'
+import { Paper } from '@/ds/atoms/Paper'
 import { hasLanguage, languages, origin, tags } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
@@ -43,6 +44,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
             words={consent}
           />
           <Motion />
+          <Paper />
         </Failsafe>
       </body>
     </html>

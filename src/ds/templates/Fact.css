@@ -40,3 +40,14 @@
     height: var(--h-3);
   }
 }
+
+/* The figure is written on its dark field, which paper keeps. */
+@media print {
+  .fact {
+    break-inside: avoid;
+  }
+
+  .fact__field {
+    print-color-adjust: exact;
+  }
+}

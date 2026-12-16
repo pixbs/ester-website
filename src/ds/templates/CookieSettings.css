@@ -90,3 +90,9 @@
     width: 100%;
   }
 }
+
+@media print {
+  .settings {
+    display: none;
+  }
+}
