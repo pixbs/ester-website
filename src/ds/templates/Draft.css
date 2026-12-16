@@ -1,0 +1,24 @@
+/* The dark band of the foot, held at the foot of the window under the cookie question and the menu. */
+.draft {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-draft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  padding: var(--s-2) var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+  font: var(--f-note);
+}
+
+/* What takes the focus is never hidden behind the line. */
+html:has(.draft) {
+  scroll-padding-bottom: var(--draft-room);
+}
+
+@media print {
+  .draft {
+    display: none;
+  }
+}

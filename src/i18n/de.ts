@@ -37,6 +37,10 @@ const de: Dictionary = {
     always: 'Immer an',
     kept: 'Ihre Antwort wird sechs Monate lang nur auf Ihrem Gerät gespeichert.',
   },
+  draft: {
+    text: 'Sie sehen Entwürfe, die Besucher nicht sehen.',
+    leave: 'Veröffentlichte Website ansehen',
+  },
   error: {
     title: 'Etwas ist schiefgelaufen',
     text: 'Diese Seite konnte nicht angezeigt werden. Versuchen Sie es gleich noch einmal.',

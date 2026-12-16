@@ -211,7 +211,12 @@
   --step-3: 144ms;
   --still: 1ms;
 
+  /* The line of drafts lies over the foot of the page and under the menu of the header. */
+  --z-draft: 6;
+  --z-header: 7;
+  --z-skip: 8;
   --z-notice: 20;
+  --draft-room: 6rem;
 }
 
 /* A tablet: the larger steps of space drop by one, and pictures grow taller. */

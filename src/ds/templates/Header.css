@@ -1,7 +1,7 @@
 .header {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 4;
+  z-index: var(--z-header);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -16,7 +16,7 @@
   position: absolute;
   top: var(--s-2);
   left: var(--edge);
-  z-index: 5;
+  z-index: var(--z-skip);
 }
 
 .skip:not(:focus) {
