@@ -133,3 +133,13 @@
     }
   }
 }
+
+/* Paper holds still: every part stands where it arrives, without waiting to be seen. */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

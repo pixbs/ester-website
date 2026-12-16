@@ -12,3 +12,10 @@
     width: 100%;
   }
 }
+
+/* The button and the sentence it answers belong on one sheet. */
+@media print {
+  .call {
+    break-inside: avoid;
+  }
+}

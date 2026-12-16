@@ -150,3 +150,22 @@
     flex: 1;
   }
 }
+
+/* Paper has no scroll for the first screen to stay through, and its sky would only cost ink. */
+@media print {
+  .hero {
+    position: relative;
+    top: 0;
+    height: var(--view);
+    background: none;
+  }
+
+  .hero__title {
+    color: var(--ink);
+    translate: none;
+  }
+
+  .hero__picture {
+    translate: none;
+  }
+}

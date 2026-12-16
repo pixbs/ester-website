@@ -75,3 +75,9 @@
     font: var(--f-title);
   }
 }
+
+@media print {
+  .header__menu {
+    display: none;
+  }
+}

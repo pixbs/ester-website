@@ -68,3 +68,9 @@
     background: var(--sky-3);
   }
 }
+
+@media print {
+  .banner {
+    display: none;
+  }
+}

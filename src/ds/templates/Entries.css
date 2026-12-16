@@ -47,3 +47,9 @@
     grid-column: 1;
   }
 }
+
+@media print {
+  .entries > .head {
+    position: static;
+  }
+}

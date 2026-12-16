@@ -31,3 +31,16 @@
     width: auto;
   }
 }
+
+/* The name lies over the picture on the screen, which a sheet could cut apart. */
+@media print {
+  .next {
+    break-inside: avoid;
+  }
+
+  .next__name {
+    position: static;
+    width: auto;
+    padding: var(--s-3) 0 0;
+  }
+}

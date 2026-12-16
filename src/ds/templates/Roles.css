@@ -24,3 +24,9 @@
     grid-column: 1;
   }
 }
+
+@media print {
+  .roles__head {
+    break-after: avoid;
+  }
+}

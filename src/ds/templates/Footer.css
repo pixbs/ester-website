@@ -16,3 +16,10 @@
   flex-wrap: wrap;
   gap: var(--s-1) var(--s-4);
 }
+
+/* Paper ends with the last block: the name already heads the first sheet, and these links lead nowhere there. */
+@media print {
+  .footer {
+    display: none;
+  }
+}

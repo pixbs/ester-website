@@ -139,3 +139,60 @@ img {
 [data-tone='4'] {
   --tone: var(--sky-1);
 }
+
+/* Paper: what can only be clicked stays on the screen, nothing is cut between two sheets, and a link says where it
+   leads. */
+@media print {
+  body {
+    background: var(--paper);
+  }
+
+  button,
+  .button:is([href^='#'], [data-here]) {
+    display: none !important;
+  }
+
+  .button {
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  :is(h1, h2, h3, h4) {
+    break-after: avoid;
+  }
+
+  :is(p, li, figure, blockquote) {
+    break-inside: avoid;
+  }
+
+  /* Room after the last block would start a sheet of its own. */
+  main > .block[data-pad]:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Within running text the address follows in brackets; a link that stands alone carries it on a line of its own. */
+  main a[data-address]::after {
+    content: '\a0(' attr(data-address) ')';
+    display: inline-block;
+    font: var(--f-note);
+    letter-spacing: 0;
+    word-spacing: 0;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  main a:is(.link, .button, .block)[data-address] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main a:is(.link, .button, .block)[data-address]::after {
+    content: attr(data-address);
+    position: static;
+    display: block;
+    height: auto;
+    background: none;
+    transform: none;
+  }
+}

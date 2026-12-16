@@ -44,3 +44,15 @@
     padding-top: var(--s-7);
   }
 }
+
+/* Fields cannot be filled on paper, but the other ways to reach the same person can be used from it. */
+@media print {
+  .form {
+    display: block;
+  }
+
+  .form > :not(.form__foot),
+  .form__status {
+    display: none;
+  }
+}

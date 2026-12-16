@@ -77,3 +77,33 @@
     margin-right: 0;
   }
 }
+
+/* Chromium overlaps the parts of a grid it splits between sheets, so on paper the pieces of work follow each other. */
+@media print {
+  .case {
+    break-inside: avoid;
+  }
+
+  .cases__wide > .picture {
+    break-after: avoid;
+  }
+
+  .cases__pair,
+  .cases__pair > div,
+  .cases__narrow {
+    display: block;
+  }
+
+  .cases__pair > * + *,
+  .cases__pair > div > * + * {
+    margin-top: var(--s-5);
+  }
+
+  .cases__pair > .cases__narrow {
+    padding-top: 0;
+  }
+
+  .cases__narrow > .picture {
+    height: var(--h-4);
+  }
+}
