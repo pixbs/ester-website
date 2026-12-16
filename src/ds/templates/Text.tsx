@@ -3,11 +3,7 @@ import type {
   SerializedBlockNode,
   SerializedHeadingNode,
 } from '@payloadcms/richtext-lexical'
-import {
-  type JSXConvertersFunction,
-  LinkJSXConverter,
-  RichText,
-} from '@payloadcms/richtext-lexical/react'
+import { type JSXConvertersFunction, RichText } from '@payloadcms/richtext-lexical/react'
 
 import { SettingsButton } from '@/consent/Settings'
 import { HOME, type Language, toAddress, toHref } from '@/i18n/address'
@@ -28,7 +24,10 @@ const plain = (node: object): string =>
       ? (node.children as object[]).map(plain).join('')
       : ''
 
-// A link to a page that is not published leads to the first page.
+const opens = (newTab?: boolean | null) =>
+  newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
+
+// A link to a page that is not published leads to the first page. One that is typed stays in the language, as in every other block.
 const converters =
   (
     language: Language,
@@ -37,13 +36,25 @@ const converters =
   ): JSXConvertersFunction<Nodes> =>
   ({ defaultConverters }) => ({
     ...defaultConverters,
-    ...LinkJSXConverter({
-      internalDocToHref: ({ linkNode }) => {
-        const page = linkNode.fields.doc?.value
-        const slug = typeof page === 'object' && 'slug' in page ? page.slug : HOME
-        return toAddress(language, slug === HOME ? '/' : `/${slug}`)
-      },
-    }),
+    autolink: ({ node, nodesToJSX }) => (
+      <a href={toHref(language, node.fields.url)} {...opens(node.fields.newTab)}>
+        {nodesToJSX({ nodes: node.children })}
+      </a>
+    ),
+    link: ({ node, nodesToJSX }) => {
+      const { doc, linkType, newTab, url } = node.fields
+      const page = doc?.value
+      const slug = typeof page === 'object' && 'slug' in page ? page.slug : HOME
+      const href =
+        linkType === 'internal'
+          ? toAddress(language, slug === HOME ? '/' : `/${slug}`)
+          : toHref(language, url ?? '')
+      return (
+        <a href={href} {...opens(newTab)}>
+          {nodesToJSX({ nodes: node.children })}
+        </a>
+      )
+    },
     heading: ({ node, nodesToJSX }) => {
       const Tag = node.tag
       return (
