@@ -13,7 +13,8 @@ export const Media: CollectionConfig = {
   slug: 'media',
   access: {
     create: signedIn,
-    read: signedInOrSite,
+    // A file is for every visitor, as it is in the cloud; what is written about it is not listed.
+    read: (args) => Boolean(args.isReadingStaticFile) || signedInOrSite(args),
     update: signedIn,
     delete: signedIn,
   },

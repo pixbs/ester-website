@@ -139,19 +139,20 @@ export type SupportedTimezones =
   | 'Pacific/Fiji';
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "LexicalNodes_938E9C5C".
+ * via the `definition` "LexicalNodes_EE8AB1E1".
  */
-export type LexicalNodes_938E9C5C =
+export type LexicalNodes_EE8AB1E1 =
   | SerializedTextNode
   | SerializedTabNode
   | SerializedLineBreakNode
-  | SerializedParagraphNode<LexicalNodes_938E9C5C>
-  | SerializedAutoLinkNode<LexicalNodes_938E9C5C, LexicalLinkFields>
-  | SerializedLinkNode<LexicalNodes_938E9C5C, LexicalLinkFields>
-  | SerializedQuoteNode<LexicalNodes_938E9C5C>
-  | SerializedListNode<LexicalNodes_938E9C5C>
-  | SerializedListItemNode<LexicalNodes_938E9C5C>
-  | SerializedHeadingNode<LexicalNodes_938E9C5C, 'h3' | 'h4'>;
+  | SerializedParagraphNode<LexicalNodes_EE8AB1E1>
+  | SerializedBlockNode<CreditsBlock | CookiesBlock>
+  | SerializedAutoLinkNode<LexicalNodes_EE8AB1E1, LexicalLinkFields>
+  | SerializedLinkNode<LexicalNodes_EE8AB1E1, LexicalLinkFields>
+  | SerializedQuoteNode<LexicalNodes_EE8AB1E1>
+  | SerializedListNode<LexicalNodes_EE8AB1E1>
+  | SerializedListItemNode<LexicalNodes_EE8AB1E1>
+  | SerializedHeadingNode<LexicalNodes_EE8AB1E1, 'h2' | 'h3'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
@@ -256,7 +257,25 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
-  sections?: (TextBlock | FormBlock)[] | null;
+  sections?:
+    | (
+        | HeroBlock
+        | TitleBlock
+        | TopicsBlock
+        | CasesBlock
+        | RolesBlock
+        | ListsBlock
+        | EntriesBlock
+        | StoryBlock
+        | FactBlock
+        | AnswersBlock
+        | TextBlock
+        | FormBlock
+        | NextBlock
+        | CallBlock
+        | ClosingBlock
+      )[]
+    | null;
   /**
    * For search results and shared links.
    */
@@ -275,11 +294,299 @@ export interface Page {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock".
+ */
+export interface HeroBlock {
+  /**
+   * Each line stands on its own line. Two short lines fill the screen best.
+   */
+  heading: string;
+  text?: string | null;
+  /**
+   * One bold line above the button.
+   */
+  note?: string | null;
+  button?: {
+    label?: string | null;
+    /**
+     * A page of this site starts with /.
+     */
+    url?: string | null;
+  };
+  /**
+   * A person or a thing cut out of its ground, as WebP or PNG.
+   */
+  picture?: (number | null) | Media;
+  /**
+   * The part of the picture that always stays in view, such as a face, in percent of the picture.
+   */
+  subject?: {
+    x?: number | null;
+    top?: number | null;
+    height?: number | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  alt?: string | null;
+  /**
+   * Who made it, and its licence, where it is not Ester’s own.
+   */
+  credit?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
+  original?: {
+    filename?: string | null;
+    url?: string | null;
+    mimeType?: string | null;
+    filesize?: number | null;
+    width?: number | null;
+    height?: number | null;
+    prefix?: string | null;
+    _objectKey?: string | null;
+    _stored?: boolean | null;
+  };
+  focalX?: number | null;
+  focalY?: number | null;
+  variants?: {
+    share?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+      prefix?: string | null;
+      _objectKey?: string | null;
+      _stored?: boolean | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TitleBlock".
+ */
+export interface TitleBlock {
+  /**
+   * Left empty, it is the title of the page.
+   */
+  heading?: string | null;
+  tone: '1' | '2' | '3' | '4';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'title';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TopicsBlock".
+ */
+export interface TopicsBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    title: string;
+    text?: string | null;
+    /**
+     * One number or short word from the text, shown very large.
+     */
+    figure?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'topics';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CasesBlock".
+ */
+export interface CasesBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    title: string;
+    text?: string | null;
+    /**
+     * A page of this site starts with /.
+     */
+    url?: string | null;
+    picture?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cases';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RolesBlock".
+ */
+export interface RolesBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  text?: string | null;
+  items: {
+    /**
+     * The level alone, such as Manager. It is set very large.
+     */
+    word: string;
+    area?: string | null;
+    /**
+     * When, or where.
+     */
+    note?: string | null;
+    text?: string | null;
+    /**
+     * On a band of orange.
+     */
+    highlight?: boolean | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'roles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ListsBlock".
+ */
+export interface ListsBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    title: string;
+    lines: string[];
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lists';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EntriesBlock".
+ */
+export interface EntriesBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    title: string;
+    /**
+     * When, or where.
+     */
+    note?: string | null;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'entries';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StoryBlock".
+ */
+export interface StoryBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  text?: string | null;
+  picture: number | Media;
+  second?: (number | null) | Media;
+  /**
+   * Under the second picture.
+   */
+  caption?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'story';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FactBlock".
+ */
+export interface FactBlock {
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  figure: string;
+  text: string;
+  picture: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'fact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AnswersBlock".
+ */
+export interface AnswersBlock {
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    heading: string;
+    text: string;
+    large?: boolean | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'answers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TextBlock".
  */
 export interface TextBlock {
   heading?: string | null;
-  body: LexicalRichText<LexicalNodes_938E9C5C>;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  /**
+   * Lists the headings of the text beside it, in place of the picture.
+   */
+  contents?: boolean | null;
+  picture?: (number | null) | Media;
+  body: LexicalRichText<LexicalNodes_EE8AB1E1>;
   id?: string | null;
   blockName?: string | null;
   blockType: 'text';
@@ -290,6 +597,12 @@ export interface TextBlock {
  */
 export interface FormBlock {
   heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  text?: string | null;
+  picture?: (number | null) | Media;
   form: number | Form;
   id?: string | null;
   blockName?: string | null;
@@ -386,54 +699,66 @@ export interface Textarea {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "NextBlock".
  */
-export interface Media {
-  id: number;
-  alt?: string | null;
+export interface NextBlock {
+  title: string;
   /**
-   * Who made it, and its licence, where it is not Ester’s own.
+   * Such as: Next project
    */
-  credit?: string | null;
-  prefix?: string | null;
-  _objectKey?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  url?: string | null;
-  thumbnailURL?: string | null;
-  filename?: string | null;
-  mimeType?: string | null;
-  filesize?: number | null;
-  width?: number | null;
-  height?: number | null;
-  _stored?: boolean | null;
-  _transforms?: UploadTransforms;
-  original?: {
-    filename?: string | null;
-    url?: string | null;
-    mimeType?: string | null;
-    filesize?: number | null;
-    width?: number | null;
-    height?: number | null;
-    prefix?: string | null;
-    _objectKey?: string | null;
-    _stored?: boolean | null;
+  note?: string | null;
+  /**
+   * A page of this site starts with /.
+   */
+  url: string;
+  picture: number | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'next';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallBlock".
+ */
+export interface CallBlock {
+  heading: string;
+  button: {
+    label: string;
+    /**
+     * A page of this site starts with /.
+     */
+    url: string;
   };
-  focalX?: number | null;
-  focalY?: number | null;
-  variants?: {
-    share?: {
-      url?: string | null;
-      width?: number | null;
-      height?: number | null;
-      mimeType?: string | null;
-      filesize?: number | null;
-      filename?: string | null;
-      prefix?: string | null;
-      _objectKey?: string | null;
-      _stored?: boolean | null;
-    };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'call';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClosingBlock".
+ */
+export interface ClosingBlock {
+  heading: string;
+  /**
+   * A wide view without its sky, as WebP or PNG.
+   */
+  picture?: (number | null) | Media;
+  /**
+   * A part of the picture that turns, such as the blades of a turbine.
+   */
+  turning?: {
+    /**
+     * The turning part alone, on a picture of the same size.
+     */
+    picture?: (number | null) | Media;
+    x?: number | null;
+    y?: number | null;
+    axis?: number | null;
+    squash?: number | null;
   };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'closing';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -739,8 +1064,21 @@ export interface PagesSelect<T extends boolean = true> {
   sections?:
     | T
     | {
+        hero?: T | HeroBlockSelect<T>;
+        title?: T | TitleBlockSelect<T>;
+        topics?: T | TopicsBlockSelect<T>;
+        cases?: T | CasesBlockSelect<T>;
+        roles?: T | RolesBlockSelect<T>;
+        lists?: T | ListsBlockSelect<T>;
+        entries?: T | EntriesBlockSelect<T>;
+        story?: T | StoryBlockSelect<T>;
+        fact?: T | FactBlockSelect<T>;
+        answers?: T | AnswersBlockSelect<T>;
         text?: T | TextBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
+        next?: T | NextBlockSelect<T>;
+        call?: T | CallBlockSelect<T>;
+        closing?: T | ClosingBlockSelect<T>;
       };
   description?: T;
   image?: T;
@@ -751,10 +1089,184 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HeroBlock_select".
+ */
+export interface HeroBlockSelect<T extends boolean = true> {
+  heading?: T;
+  text?: T;
+  note?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  picture?: T;
+  subject?:
+    | T
+    | {
+        x?: T;
+        top?: T;
+        height?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TitleBlock_select".
+ */
+export interface TitleBlockSelect<T extends boolean = true> {
+  heading?: T;
+  tone?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TopicsBlock_select".
+ */
+export interface TopicsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        figure?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CasesBlock_select".
+ */
+export interface CasesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        url?: T;
+        picture?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RolesBlock_select".
+ */
+export interface RolesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  text?: T;
+  items?:
+    | T
+    | {
+        word?: T;
+        area?: T;
+        note?: T;
+        text?: T;
+        highlight?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ListsBlock_select".
+ */
+export interface ListsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        lines?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EntriesBlock_select".
+ */
+export interface EntriesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        note?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StoryBlock_select".
+ */
+export interface StoryBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  text?: T;
+  picture?: T;
+  second?: T;
+  caption?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FactBlock_select".
+ */
+export interface FactBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  figure?: T;
+  text?: T;
+  picture?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AnswersBlock_select".
+ */
+export interface AnswersBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  items?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        large?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TextBlock_select".
  */
 export interface TextBlockSelect<T extends boolean = true> {
   heading?: T;
+  anchor?: T;
+  contents?: T;
+  picture?: T;
   body?: T;
   id?: T;
   blockName?: T;
@@ -765,7 +1277,56 @@ export interface TextBlockSelect<T extends boolean = true> {
  */
 export interface FormBlockSelect<T extends boolean = true> {
   heading?: T;
+  anchor?: T;
+  text?: T;
+  picture?: T;
   form?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NextBlock_select".
+ */
+export interface NextBlockSelect<T extends boolean = true> {
+  title?: T;
+  note?: T;
+  url?: T;
+  picture?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CallBlock_select".
+ */
+export interface CallBlockSelect<T extends boolean = true> {
+  heading?: T;
+  button?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClosingBlock_select".
+ */
+export interface ClosingBlockSelect<T extends boolean = true> {
+  heading?: T;
+  picture?: T;
+  turning?:
+    | T
+    | {
+        picture?: T;
+        x?: T;
+        y?: T;
+        axis?: T;
+        squash?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -1063,7 +1624,7 @@ export interface Site {
    */
   email: string;
   /**
-   * Shown at the foot of every page, for example LinkedIn.
+   * Other ways to reach Ester, beside every form. For example LinkedIn.
    */
   links?:
     | {
@@ -1072,6 +1633,43 @@ export interface Site {
         id?: string | null;
       }[]
     | null;
+  /**
+   * At the head of every page. A part of the first page starts with /#.
+   */
+  menu?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * At the foot of every page, for example the imprint.
+   */
+  foot?:
+    | {
+        label: string;
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The small guest of the cookie question and of the page for wrong addresses.
+   */
+  mascot?: {
+    /**
+     * Cut out, looking left, its feet at the foot of the picture.
+     */
+    figure?: (number | null) | Media;
+    /**
+     * What it picks at.
+     */
+    crumb?: (number | null) | Media;
+    /**
+     * Cut out, for the sky of a wrong address.
+     */
+    clouds?: (number | null) | Media;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1106,6 +1704,27 @@ export interface SiteSelect<T extends boolean = true> {
         label?: T;
         url?: T;
         id?: T;
+      };
+  menu?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  foot?:
+    | T
+    | {
+        label?: T;
+        url?: T;
+        id?: T;
+      };
+  mascot?:
+    | T
+    | {
+        figure?: T;
+        crumb?: T;
+        clouds?: T;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1197,6 +1816,40 @@ export interface TaskCleanup {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CreditsBlock".
+ */
+export interface CreditsBlock {
+  id: string;
+  blockType: 'credits';
+  items: {
+    picture: number | Media;
+    /**
+     * Such as title, author, licence, source and changes.
+     */
+    facts: {
+      label: string;
+      text: string;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  blockName?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CookiesBlock".
+ */
+export interface CookiesBlock {
+  id: string;
+  blockType: 'cookies';
+  blockName?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
@@ -1253,6 +1906,20 @@ export interface SerializedParagraphNode<TChildren> extends SerializedLexicalEle
   textFormat: number;
   textStyle: string;
 }
+
+export type SerializedBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'block';
+  format: LexicalElementFormat;
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string; blockName?: string | null } & Omit<TFields, 'id' | 'blockName'>;
+} : never;
+export type SerializedInlineBlockNode<TFields extends { blockType: string }> = TFields extends unknown ? {
+  type: 'inlineBlock';
+  /** @deprecated Ignored when loading. Typed as required only to match Lexical's types: rich text sent through the API, CLI or MCP may not contain it. */
+  version: number;
+  fields: { id: string } & Omit<TFields, 'id'>;
+} : never;
 
 export interface LexicalLinkFields {
   [k: string]: unknown;

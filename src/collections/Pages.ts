@@ -1,8 +1,21 @@
 import type { CollectionConfig } from 'payload'
 
 import { signedIn, signedInOrPublished } from '@/access'
+import { Answers } from '@/blocks/answers/config'
+import { Call } from '@/blocks/call/config'
+import { Cases } from '@/blocks/cases/config'
+import { Closing } from '@/blocks/closing/config'
+import { Entries } from '@/blocks/entries/config'
+import { Fact } from '@/blocks/fact/config'
 import { Form } from '@/blocks/form/config'
+import { Hero } from '@/blocks/hero/config'
+import { Lists } from '@/blocks/lists/config'
+import { Next } from '@/blocks/next/config'
+import { Roles } from '@/blocks/roles/config'
+import { Story } from '@/blocks/story/config'
 import { Text } from '@/blocks/text/config'
+import { Title } from '@/blocks/title/config'
+import { Topics } from '@/blocks/topics/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { HOME, languages } from '@/i18n/address'
 import { forAgents } from '@/mcp'
@@ -29,6 +42,8 @@ export const Pages: CollectionConfig = {
     'Pages',
     '',
     `- The page with the slug "${HOME}" is the first page, at /.`,
+    '- A page starts with a hero or a title block; without one its title is shown. A fact follows a title.',
+    '- Use each block for what its name says, and leave out what there is no fact for.',
     '- The description is for search results and shared links: one or two sentences.',
   ),
   fields: [
@@ -38,7 +53,23 @@ export const Pages: CollectionConfig = {
       type: 'blocks',
       localized: true,
       labels: { singular: 'Section', plural: 'Sections' },
-      blocks: [Text, Form],
+      blocks: [
+        Hero,
+        Title,
+        Topics,
+        Cases,
+        Roles,
+        Lists,
+        Entries,
+        Story,
+        Fact,
+        Answers,
+        Text,
+        Form,
+        Next,
+        Call,
+        Closing,
+      ],
     },
     {
       name: 'description',
