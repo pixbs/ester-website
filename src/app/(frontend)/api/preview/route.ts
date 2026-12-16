@@ -25,7 +25,10 @@ export async function GET(request: NextRequest) {
   draft.enable()
   // The address is made from a page that exists, never from what the request says.
   const page = hasLanguage(locale) && (await getPage(locale, slug))
-  if (!page) return new NextResponse(null, { status: 404, headers: unlisted })
+  if (!page) {
+    draft.disable()
+    return new NextResponse(null, { status: 404, headers: unlisted })
+  }
   const address = toAddress(locale, page.slug === HOME ? '/' : `/${page.slug}`)
   return NextResponse.redirect(new URL(address, request.url), { headers: unlisted })
 }

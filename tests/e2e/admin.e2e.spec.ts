@@ -81,7 +81,9 @@ test.describe('A draft', () => {
     const visitor = await guest.newPage()
     const published = await visitor.goto(`/${shown}`)
     await expect(heading(visitor)).toHaveText('Published title')
-    expect(published?.headers()['cache-control']).toContain('s-maxage')
+    // The development server keeps no page, so only a built site shows the cache at work.
+    const built = !test.info().config.webServer?.command.includes('dev')
+    if (built) expect(published?.headers()['cache-control']).toContain('s-maxage')
     expect((await visitor.goto(`/de/${shown}`))?.status()).toBe(200)
     await expect(heading(visitor)).toHaveText('Published title')
     expect((await visitor.goto(`/${hidden}`))?.status()).toBe(404)
@@ -113,7 +115,7 @@ test.describe('A draft', () => {
     // In draft mode every page shows its latest draft, made for this request alone.
     const draft = await preview.goto(`/${shown}`)
     await expect(heading(preview)).toHaveText('Draft title')
-    expect(draft?.headers()['cache-control']).toContain('no-store')
+    if (built) expect(draft?.headers()['cache-control']).toContain('no-store')
     await preview.goto(`/${hidden}`)
     await expect(heading(preview)).toHaveText('Never published')
 
