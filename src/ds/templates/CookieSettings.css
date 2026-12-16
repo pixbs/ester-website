@@ -77,6 +77,8 @@
   position: sticky;
   bottom: 0;
   z-index: 3;
+  display: grid;
+  gap: var(--s-3);
   padding-bottom: var(--s-4);
   background: var(--paper);
 }

@@ -51,7 +51,6 @@ export const firstPictured = (sections: Block[]) =>
 export function Section(props: {
   language: Language
   links: NonNullable<Site['links']>
-  // The path of the privacy page, if one is chosen.
   privacy: null | string
   section: Block
   title: string
@@ -87,9 +86,7 @@ export function Section(props: {
         <Form
           language={language}
           links={links}
-          privacy={
-            <Privacy href={privacy && toAddress(language, privacy)}>{words.privacy}</Privacy>
-          }
+          privacy={<Privacy href={privacy && toAddress(language, privacy)} label={words.privacy} />}
           section={section}
           words={words.form}
         />

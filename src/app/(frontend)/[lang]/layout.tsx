@@ -48,9 +48,10 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
             crumb={site?.mascot.crumb}
             figure={site?.mascot.figure}
             privacy={
-              <Privacy href={site?.privacy ? toAddress(language, site.privacy) : null}>
-                {dictionary.privacy}
-              </Privacy>
+              <Privacy
+                href={site?.privacy ? toAddress(language, site.privacy) : null}
+                label={dictionary.privacy}
+              />
             }
             entries={entries}
             version={version}

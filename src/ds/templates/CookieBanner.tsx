@@ -74,8 +74,8 @@ export function CookieBanner(props: {
         <button className="link" onClick={props.onSettings} type="button">
           {words.settings}
         </button>
+        {props.privacy}
       </div>
-      {props.privacy}
     </section>
   )
 }
