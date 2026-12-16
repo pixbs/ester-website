@@ -1,5 +1,6 @@
 import * as migration_20261216_143628_initial from './20261216_143628_initial';
 import * as migration_20261216_171426_ui_kit from './20261216_171426_ui_kit';
+import * as migration_20261216_200520_menu_per_language from './20261216_200520_menu_per_language';
 
 export const migrations = [
   {
@@ -10,6 +11,11 @@ export const migrations = [
   {
     up: migration_20261216_171426_ui_kit.up,
     down: migration_20261216_171426_ui_kit.down,
-    name: '20261216_171426_ui_kit'
+    name: '20261216_171426_ui_kit',
+  },
+  {
+    up: migration_20261216_200520_menu_per_language.up,
+    down: migration_20261216_200520_menu_per_language.down,
+    name: '20261216_200520_menu_per_language'
   },
 ];
