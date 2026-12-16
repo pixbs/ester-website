@@ -2,7 +2,7 @@ import { expect, test } from './test'
 
 // Long enough to break into several lines at every width, as the title of a project does.
 const long =
-  'A neutral title that is long enough to break into several lines on a phone, on a tablet and on a wide window alike'
+  'A long neutral title that breaks into several lines at every width, as the title of a project does'
 
 type Watched = Window & { shifts: number }
 
