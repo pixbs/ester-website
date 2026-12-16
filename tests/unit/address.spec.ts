@@ -12,10 +12,7 @@ describe('an address', () => {
   it('leads back to its language and page', () => {
     for (const language of languages)
       for (const path of ['/', '/imprint'])
-        expect(fromAddress(toAddress(language, path))).toEqual({
-          language,
-          path,
-        })
+        expect(fromAddress(toAddress(language, path))).toEqual({ language, path })
   })
 
   it('written in the admin stays in its language, unless it leaves the pages', () => {
@@ -43,6 +40,9 @@ describe('an address', () => {
       '//example.com/a',
     ])
       expect(toHref('de', url)).toBe(url)
+    expect(toHref('de', '/de?x=1')).toBe('/de?x=1')
+    expect(toHref('de', '/en?x=1')).toBe('/?x=1')
+    expect(toHref('de', '/imprint?a=b.c')).toBe('/de/imprint?a=b.c')
     expect(toHref('de', '/administration')).toBe('/de/administration')
     expect(toHref('de', '/german')).toBe('/de/german')
     expect(toHref('de', '/imprint')).toBe('/de/imprint')
