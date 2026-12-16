@@ -88,7 +88,8 @@ test.describe('A draft', () => {
     const published = await visitor.goto(`/${shown}`)
     await expect(heading(visitor)).toHaveText('Published title')
     await expect(line(visitor)).toHaveCount(0)
-    expect(await published?.text()).not.toContain(en.draft.text)
+    // The page made ahead holds no line, even hidden.
+    expect(await published?.text()).not.toContain('class="draft"')
     // The development server keeps no page, so only a built site shows the cache at work.
     const built = !test.info().config.webServer?.command.includes('dev')
     if (built) expect(published?.headers()['cache-control']).toContain('s-maxage')
