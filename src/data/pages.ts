@@ -87,8 +87,8 @@ export const getSite = unstable_cache(
   { tags: [TAG] },
 )
 
-// The slugs published in each language; / answers in every one, with the placeholder until there is a page.
-export async function getSlugs(language: Language) {
+// Only what is published in that language: the sitemap names no more.
+export async function getWrittenSlugs(language: Language) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'pages',
@@ -98,7 +98,13 @@ export async function getSlugs(language: Language) {
     select: { slug: true },
     ...site,
   })
-  return [HOME, ...docs.map(({ slug }) => slug).filter((slug) => slug !== HOME)]
+  return docs.map(({ slug }) => slug)
+}
+
+// The addresses that must answer: / in every language, with the placeholder until there is a page.
+export async function getSlugs(language: Language) {
+  const written = await getWrittenSlugs(language)
+  return [HOME, ...written.filter((slug) => slug !== HOME)]
 }
 
 // No page outlives a change.
