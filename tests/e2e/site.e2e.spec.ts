@@ -34,6 +34,8 @@ test.describe('The site', () => {
     for (const name of ['Topics', 'Cases', 'Roles', 'Lists', 'Entries', 'Story', 'Form', 'Closing'])
       await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    const part = await page.getByRole('link', { name: 'Second part' }).getAttribute('href')
+    await expect(page.locator(`[id="${part?.slice(1)}"]`)).toHaveText('Second part')
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 
@@ -79,6 +81,8 @@ test.describe('The site', () => {
     }
     await page.goto('/de/nothing')
     await expect(page.getByText('Diese Seite ist davongeflogen')).toBeVisible()
+    // The mascot would land by now, and there is no picture of it.
+    await page.waitForTimeout(1500)
   })
 
   test('tells search engines of every page, and keeps them out of the admin', async ({ page }) => {

@@ -6,8 +6,8 @@ type Language = 'en' | 'de' | 'zh'
 
 const shared = { depth: 0, draft: false, fallbackLocale: false, overrideAccess: true } as const
 
-// Running text as the editor stores it.
-export const lexical = (text: string) => ({
+// Running text as the editor stores it, under a heading where one is given.
+export const lexical = (text: string, heading?: string) => ({
   root: {
     type: 'root',
     direction: null,
@@ -15,6 +15,29 @@ export const lexical = (text: string) => ({
     indent: 0,
     version: 1,
     children: [
+      ...(heading
+        ? [
+            {
+              type: 'heading',
+              tag: 'h2',
+              direction: null,
+              format: '' as const,
+              indent: 0,
+              version: 1,
+              children: [
+                {
+                  type: 'text',
+                  text: heading,
+                  format: 0,
+                  detail: 0,
+                  mode: 'normal',
+                  style: '',
+                  version: 1,
+                },
+              ],
+            },
+          ]
+        : []),
       {
         type: 'paragraph',
         direction: null,
@@ -117,7 +140,8 @@ const every = (picture: number, form: number) => [
     blockType: 'answers',
     items: many(2, (at) => ({ heading: `Answer ${at}`, text: words, large: at === 0 })),
   },
-  { blockType: 'text', contents: true, body: lexical(words) },
+  { blockType: 'text', body: lexical(words, 'First part') },
+  { blockType: 'text', contents: true, body: lexical(words, 'Second part') },
   { blockType: 'form', heading: 'Form', form },
   { blockType: 'next', title: 'Next', note: 'Note', url: '/', picture },
   { blockType: 'call', heading: 'Call', button: { label: 'A button', url: '/' } },
