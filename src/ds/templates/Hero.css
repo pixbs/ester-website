@@ -59,6 +59,10 @@
   font: var(--f-hero-card);
 }
 
+.hero__card:empty {
+  display: none;
+}
+
 .hero__note {
   font-weight: bold;
   line-height: var(--lh-note);

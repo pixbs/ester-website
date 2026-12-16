@@ -60,6 +60,10 @@
   --text-over: var(--ink);
 }
 
+.button[data-pale]:focus-visible {
+  outline-color: var(--ground);
+}
+
 .button::before {
   content: '';
   position: absolute;

@@ -197,7 +197,6 @@
   gap: var(--s-2);
   padding: var(--s-5) var(--s-4);
   background: var(--sky-2);
-  animation: side var(--d-3) var(--ease-arrive) both;
 }
 
 .mascot {
@@ -247,6 +246,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .done {
+    animation: side var(--d-3) var(--ease-arrive) both;
+  }
+
   .mascot > span img {
     animation: peck var(--d-peck) ease-in-out var(--d-5) infinite;
   }
