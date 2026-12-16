@@ -21,6 +21,10 @@ Above roughly 800 hand-written lines, the issue is split.
 
 `main` takes squash merges of up-to-date branches only, and nobody bypasses that. The preview deployment becomes a fourth check when the Vercel project exists.
 
+## Dependencies
+
+Once a month a person runs a round: `pnpm outdated`, `pnpm audit`, then the checks, and opens one pull request with what is safe to move. A finding at high or above is fixed at once, not at the next round. GitHub alerts on vulnerable dependencies; `ci` fails on high or above. A moderate finding that stays has one line in `pnpm-workspace.yaml` that says why. Payload stays on the beta line until the stable release (issue 25). There is no Dependabot or Renovate: a bot may not be an author here, and its pull requests would fail `conventions`.
+
 ## No tool attribution
 
 Commits, pull requests, issues and comments carry no co-author line for a tool, no "generated with" footer and no session link, and a branch carries no tool's name. The commit hook removes such lines, and `conventions` fails on what is left.
