@@ -277,11 +277,15 @@ export interface Page {
       )[]
     | null;
   /**
-   * For search results and shared links.
+   * The whole title in search results and shared links, about 60 characters. Without it: the title and the name of the site.
+   */
+  searchTitle?: string | null;
+  /**
+   * For search results and shared links: up to 160 characters, needed to publish.
    */
   description?: string | null;
   /**
-   * For shared links.
+   * For shared links, cut to 1200 by 630. Without it: the picture of Site.
    */
   image?: (number | null) | Media;
   /**
@@ -1080,6 +1084,7 @@ export interface PagesSelect<T extends boolean = true> {
         call?: T | CallBlockSelect<T>;
         closing?: T | ClosingBlockSelect<T>;
       };
+  searchTitle?: T;
   description?: T;
   image?: T;
   slug?: T;
@@ -1654,6 +1659,10 @@ export interface Site {
       }[]
     | null;
   /**
+   * The picture of a shared link for a page without its own, cut to 1200 by 630.
+   */
+  share?: (number | null) | Media;
+  /**
    * The small guest of the cookie question and of the page for wrong addresses.
    */
   mascot?: {
@@ -1719,6 +1728,7 @@ export interface SiteSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  share?: T;
   mascot?:
     | T
     | {

@@ -160,21 +160,27 @@ describe('MCP', () => {
     expect((await rest('/mcp/oauth/register', { method: 'POST', body: '{}' })).status).toBe(404)
   })
 
-  it('publishes a German write in German alone, from Lexical JSON', async () => {
-    const answer = await call('createDocuments', {
-      slug: 'pages',
-      locale: 'de',
-      documents: [
-        {
-          data: {
-            title: 'Seite',
-            slug,
-            _status: 'published',
-            sections: [{ blockType: 'text', body: lexical('Hallo.') }],
+  it('publishes a German write in German alone, from Lexical JSON, and only with a description', async () => {
+    const create = (more: object) =>
+      call('createDocuments', {
+        slug: 'pages',
+        locale: 'de',
+        documents: [
+          {
+            data: {
+              title: 'Seite',
+              slug,
+              _status: 'published',
+              sections: [{ blockType: 'text', body: lexical('Hallo.') }],
+              ...more,
+            },
           },
-        },
-      ],
-    })
+        ],
+      })
+    const bare = await create({})
+    expect(bare.result?.isError).toBe(true)
+    expect(said(bare)).toContain('description')
+    const answer = await create({ description: 'Ein Satz.' })
     expect(answer.result?.isError, said(answer)).toBe(false)
 
     const {
@@ -190,6 +196,28 @@ describe('MCP', () => {
     })
     expect(made._status).toEqual({ de: 'published' })
     expect(JSON.stringify(made.sections)).toContain('Hallo.')
+
+    // A draft in another language asks for no description.
+    const draft = await call('updateDocument', {
+      slug: 'pages',
+      id: made.id,
+      locale: 'en',
+      draft: true,
+      data: { title: 'Page' },
+    })
+    expect(draft.result?.isError, said(draft)).toBeFalsy()
+
+    // English is published only with an English description, and the German one does not count for it.
+    const publish = (data: object) =>
+      call('updateDocument', {
+        slug: 'pages',
+        id: made.id,
+        locale: 'en',
+        data: { title: 'Page', _status: 'published', ...data },
+      })
+    expect((await publish({})).result?.isError).toBe(true)
+    const english = await publish({ description: 'A sentence.' })
+    expect(english.result?.isError, said(english)).toBeFalsy()
   })
 
   it('writes the menu of Site in German alone, and leaves the English menu and foot as they are', async () => {
