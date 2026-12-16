@@ -1624,7 +1624,7 @@ export interface Site {
    */
   email: string;
   /**
-   * Other ways to reach Ester, beside every form. For example LinkedIn.
+   * Other ways to reach Ester, beside every form, the same in every language.
    */
   links?:
     | {
@@ -1634,7 +1634,7 @@ export interface Site {
       }[]
     | null;
   /**
-   * At the head of every page. A part of the first page starts with /#.
+   * At the head of every page in this language. /#work leads to a part of the first page.
    */
   menu?:
     | {
@@ -1644,7 +1644,7 @@ export interface Site {
       }[]
     | null;
   /**
-   * At the foot of every page, for example the imprint.
+   * At the foot of every page in this language, for example the imprint.
    */
   foot?:
     | {

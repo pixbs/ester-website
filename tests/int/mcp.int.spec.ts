@@ -192,6 +192,46 @@ describe('MCP', () => {
     expect(JSON.stringify(made.sections)).toContain('Hallo.')
   })
 
+  it('writes the menu of Site in German alone, and leaves the English menu and foot as they are', async () => {
+    const english = {
+      menu: [{ label: 'A part', url: '/#part' }],
+      foot: [{ label: 'A page', url: '/a-page' }],
+    }
+    await payload.updateGlobal({
+      slug: 'site',
+      data: { name: 'A name', email: 'site@example.com', ...english },
+      depth: 0,
+      fallbackLocale: false,
+      locale: 'en',
+      overrideAccess: true,
+    })
+
+    const answer = await call('updateGlobal', {
+      slug: 'site',
+      locale: 'de',
+      data: { menu: [{ label: 'Ein Teil', url: '/#teil' }] },
+    })
+    expect(answer.result?.isError, said(answer)).toBeFalsy()
+
+    const read = (locale: 'de' | 'en') =>
+      payload.findGlobal({
+        slug: 'site',
+        depth: 0,
+        fallbackLocale: false,
+        locale,
+        overrideAccess: true,
+        select: { menu: true, foot: true },
+      })
+    const strip = (rows?: null | { label: string; url: string }[]) =>
+      rows?.map(({ label, url }) => ({ label, url })) ?? []
+    const [en, de] = [await read('en'), await read('de')]
+    expect({ menu: strip(en.menu), foot: strip(en.foot) }).toEqual(english)
+    expect({ menu: strip(de.menu), foot: strip(de.foot) }).toEqual({
+      menu: [{ label: 'Ein Teil', url: '/#teil' }],
+      foot: [],
+    })
+  })
+
   it('takes a file of 3 MB inline, and a larger one by address from the allowed host alone', async () => {
     const file = (megabytes: number) => ({
       source: 'base64',
