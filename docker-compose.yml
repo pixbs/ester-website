@@ -1,0 +1,17 @@
+# The local sandbox database. Postgres 17, as on Neon; host port 5435, next to Dimm OS on 5434.
+name: ester-website
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ester
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5435:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

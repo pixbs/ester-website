@@ -1,0 +1,3 @@
+# Git-ignored files that a new worktree needs: the local settings and the local environment.
+.claude/settings.local.json
+.env

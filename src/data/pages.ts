@@ -1,0 +1,87 @@
+import 'server-only'
+
+import config from '@payload-config'
+import { revalidateTag, unstable_cache } from 'next/cache'
+import { getPayload } from 'payload'
+
+import { HOME, type Language, languages } from '@/i18n/address'
+
+// One tag covers every page, because each one shows what Site holds.
+const TAG = 'pages'
+
+// A cache outlives a build, so what it holds is kept apart by the build that wrote it.
+const key = ['pages', process.env.BUILD ?? '']
+
+// The access rules answer the site's own code, which reads what is published.
+const site = {
+  context: { site: true },
+  draft: false,
+  fallbackLocale: false,
+  overrideAccess: false,
+} as const
+
+async function read(language: Language, slug: string) {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    depth: 1,
+    limit: 1,
+    locale: language,
+    pagination: false,
+    where: { slug: { equals: slug } },
+    ...site,
+  })
+  return docs[0] ?? null
+}
+
+// A page in a language, or in English where it is not written in that language yet; null where there is none.
+async function page(language: Language, slug: string) {
+  const all = await Promise.all(languages.map((one) => read(one, slug)))
+  const own = all[languages.indexOf(language)]
+  const found = own ?? all[0]
+  return (
+    found && {
+      ...found,
+      language: own ? language : languages[0],
+      // The languages it is written in, which are the addresses a search engine is told of.
+      written: languages.filter((_, at) => all[at]),
+    }
+  )
+}
+
+export const getPage = unstable_cache(page, key, { tags: [TAG] })
+
+export const getSite = unstable_cache(
+  async (language: Language) => {
+    const payload = await getPayload({ config })
+    const { name, links } = await payload.findGlobal({
+      slug: 'site',
+      depth: 0,
+      locale: language,
+      select: { name: true, links: true },
+      ...site,
+    })
+    return { name, links: links ?? [] }
+  },
+  [...key, 'site'],
+  { tags: [TAG] },
+)
+
+// The slugs published in each language; / answers in every one, with the placeholder until there is a page.
+export async function getSlugs(language: Language) {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    depth: 0,
+    locale: language,
+    pagination: false,
+    select: { slug: true },
+    ...site,
+  })
+  return [HOME, ...docs.map(({ slug }) => slug).filter((slug) => slug !== HOME)]
+}
+
+// No page outlives a change.
+export function revalidatePages(): void {
+  revalidateTag(TAG, { expire: 0 })
+}

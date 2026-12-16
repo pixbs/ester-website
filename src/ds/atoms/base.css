@@ -1,0 +1,49 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--f-body);
+}
+
+a {
+  color: var(--blue);
+}
+
+:focus-visible {
+  outline: var(--b-focus) solid var(--blue);
+  outline-offset: var(--b-focus);
+}
+
+.page {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--s-12);
+  min-height: var(--h-screen);
+  padding: var(--page-edge);
+}
+
+.title {
+  margin: 0 0 var(--s-4);
+  font: var(--f-title);
+}
+
+.heading {
+  margin: 0 0 var(--s-2);
+  font: var(--f-heading);
+}
+
+.lead {
+  margin: 0;
+  font: var(--f-lead);
+}
+
+.section {
+  max-width: var(--w-text);
+  margin-top: var(--s-12);
+}

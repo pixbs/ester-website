@@ -1,0 +1,32 @@
+name: Feature
+description: A step of the roadmap. One issue, one pull request.
+labels: [feature]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One to three sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: A checklist of what is built. Nothing outside it is built.
+      value: '- [ ] '
+    validations:
+      required: true
+  - type: textarea
+    id: design
+    attributes:
+      label: Design
+      description: The name of the design on the canvas, or the design in words where there is none.
+    validations:
+      required: true
+  - type: textarea
+    id: done-when
+    attributes:
+      label: Done when
+    validations:
+      required: true

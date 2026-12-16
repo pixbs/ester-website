@@ -1,0 +1,36 @@
+/* The only file that holds raw values. Everything else refers to these by name. The values are placeholders until
+   the design is final. */
+:root {
+  /* colour: climate is blue */
+  --ink: #10202e;
+  --ink-soft: #4a5c6b;
+  --paper: #f7fafc;
+  --line: #c3d0da;
+  --blue: #1b5e8c;
+  --alert: #a3321f;
+
+  /* type: the fonts every device has, with Traditional Chinese among them */
+  --font-sans: system-ui, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --f-title: 600 clamp(2.5rem, 8vw, 5rem) / 1.1 var(--font-sans);
+  --f-heading: 600 1.5rem / 1.3 var(--font-sans);
+  --f-lead: 400 1.25rem / 1.5 var(--font-sans);
+  --f-body: 400 1rem / 1.6 var(--font-sans);
+
+  /* space */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-4: 1rem;
+  --s-6: 1.5rem;
+  --s-12: 3rem;
+  --page-edge: clamp(1rem, 5vw, 4rem);
+  --h-screen: 100svh;
+  --w-text: 42rem;
+  --w-notice: 28rem;
+
+  /* line, corner and what a finger needs */
+  --b-1: 1px;
+  --b-focus: 2px;
+  --r-1: 4px;
+  --touch: 44px;
+  --z-notice: 10;
+}
