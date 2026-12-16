@@ -18,18 +18,22 @@ import { Text } from '@/blocks/text/config'
 import { Title } from '@/blocks/title/config'
 import { Topics } from '@/blocks/topics/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
-import { HOME, languages, origin } from '@/i18n/address'
+import { HOME, languages, origin, system } from '@/i18n/address'
 import { forAgents } from '@/mcp'
 
-// A draft may be without a description; a page is published in a language only with one in that language.
-const description: TextareaFieldValidation = (value, options) =>
-  textarea(value, {
-    ...options,
-    required: (options.data as { _status?: string })._status === 'published',
-  })
+// A draft may be without a description; a page is published in a language only with one in that language. Payload
+// checks each language it publishes on its own, also all at once, and the answer names that language.
+const description: TextareaFieldValidation = (value, options) => {
+  const { data, req } = options
+  if ((data as { _status?: string })._status === 'published' && !value?.trim()) {
+    const where = req.locale && req.locale !== 'all' ? ` with locale "${req.locale}"` : ''
+    return `Needed to publish: write the description${where} first.`
+  }
+  return textarea(value, options)
+}
 
 // The names a page's address may not take: the language codes and the site's own routes.
-const reserved: string[] = [...languages, 'admin', 'api', 'send']
+const reserved: string[] = [...languages, ...system]
 
 // Where someone signed in sees the latest draft of a page, as the admin copies it and an agent hands it on.
 const preview = new URL('/api/preview', origin()).href
