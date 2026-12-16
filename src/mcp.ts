@@ -21,7 +21,7 @@ Writing over MCP
 
 Rows shared by the languages
 
-- The fields of a form and the options of a select are the same rows in every language; only their words are per language. Add, remove or reorder them in English. In German and Chinese send every row with the id a read gives it, in the same order, changing only its words.
+- The fields of a form and the options of a select are the same rows in every language; only their words are per language. Add, remove or reorder them in English. In German and Chinese send the same rows, with the same names and values in the same order, changing only their words.
 
 Rich text
 

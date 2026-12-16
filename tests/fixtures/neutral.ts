@@ -386,30 +386,10 @@ export async function fill(payload: Payload) {
     fields: allFields('en'),
   })
   for (const locale of ['de', 'zh'] as const) {
-    // As the rules ask, each row goes back with its id; the contact form shows that a row without one is kept too.
-    const { fields } = await read<{ fields: { id: string; options?: { id: string }[] }[] }>(
-      'findDocuments',
-      {
-        slug: 'forms',
-        id: form,
-        locale,
-        depth: 0,
-      },
-    )
+    // Each row is known by its name, so it keeps its words in the other languages.
     await update('forms', form, locale, {
       submitButtonLabel: content[locale].send,
-      fields: allFields(locale).map((row, at) => ({
-        ...row,
-        id: fields[at].id,
-        ...('options' in row
-          ? {
-              options: row.options!.map((option, n) => ({
-                ...option,
-                id: fields[at].options![n].id,
-              })),
-            }
-          : {}),
-      })),
+      fields: allFields(locale),
     })
     await update('forms', contact, locale, {
       submitButtonLabel: content[locale].send,
