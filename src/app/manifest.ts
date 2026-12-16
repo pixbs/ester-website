@@ -8,7 +8,8 @@ import { languages } from '@/i18n/address'
 export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const { name } = await getSite(languages[0])
   return {
-    name,
+    // Without a name, a device takes the title of the page.
+    name: name || undefined,
     theme_color: theme,
     background_color: ground,
     icons: [

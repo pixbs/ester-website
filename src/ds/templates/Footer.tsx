@@ -13,7 +13,8 @@ export function Footer(props: {
   return (
     <footer className="footer">
       <p>
-        © {new Date().getFullYear()} {name}
+        © {new Date().getFullYear()}
+        {name && ` ${name}`}
       </p>
       <nav aria-label={words.links}>
         {links.map(({ id, label, url }) => (

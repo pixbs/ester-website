@@ -1,4 +1,4 @@
-// The neutral words of the fixture in each language, which the browser tests look for. Nothing about Ester.
+// The neutral words of the fixture in each language, which the browser tests look for. Nothing about the owner.
 export const languages = ['en', 'de', 'zh'] as const
 export type Language = (typeof languages)[number]
 

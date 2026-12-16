@@ -25,7 +25,7 @@ export const Media: CollectionConfig = {
     {
       name: 'credit',
       type: 'text',
-      admin: { description: 'Who made it, and its licence, where it is not Ester’s own.' },
+      admin: { description: 'Who made it, and its licence, where it is not the owner’s own.' },
     },
   ],
   hooks: {

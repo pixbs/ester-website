@@ -135,7 +135,8 @@ export const getSite = unstable_cache(
         ...site,
       })
     return {
-      name,
+      // Empty until it is written in the admin.
+      name: name ?? '',
       jobTitle,
       knowsLanguage: knowsLanguage ?? [],
       links: links ?? [],

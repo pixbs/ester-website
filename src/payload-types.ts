@@ -343,7 +343,7 @@ export interface Media {
   id: number;
   alt?: string | null;
   /**
-   * Who made it, and its licence, where it is not Ester’s own.
+   * Who made it, and its licence, where it is not the owner’s own.
    */
   credit?: string | null;
   prefix?: string | null;
@@ -1678,7 +1678,7 @@ export interface Site {
    */
   email: string;
   /**
-   * Other ways to reach Ester, beside every form, the same in every language. Those that are web addresses are profiles to search engines.
+   * Other ways to reach the owner, beside every form, the same in every language. Those that are web addresses are profiles to search engines.
    */
   links?:
     | {
