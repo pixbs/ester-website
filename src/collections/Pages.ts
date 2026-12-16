@@ -17,11 +17,14 @@ import { Text } from '@/blocks/text/config'
 import { Title } from '@/blocks/title/config'
 import { Topics } from '@/blocks/topics/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
-import { HOME, languages } from '@/i18n/address'
+import { HOME, languages, origin } from '@/i18n/address'
 import { forAgents } from '@/mcp'
 
 // The names a page's address may not take: the language codes and the site's own routes.
 const reserved: string[] = [...languages, 'admin', 'api', 'send']
+
+// Where someone signed in sees the latest draft of a page, as the admin copies it and an agent hands it on.
+const preview = new URL('/api/preview', origin()).href
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -36,6 +39,10 @@ export const Pages: CollectionConfig = {
     group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    preview: (doc, { locale }) =>
+      typeof doc.slug === 'string'
+        ? `${preview}?${new URLSearchParams({ locale, slug: doc.slug })}`
+        : null,
   },
   authorship: false,
   llmInstructions: forAgents(
@@ -45,6 +52,7 @@ export const Pages: CollectionConfig = {
     '- A page starts with a hero or a title block; without one its title is shown. A fact follows a title.',
     '- Use each block for what its name says, and leave out what there is no fact for.',
     '- The description is for search results and shared links: one or two sentences.',
+    `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
   ),
   fields: [
     { name: 'title', type: 'text', localized: true, required: true },
