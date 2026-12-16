@@ -30,7 +30,11 @@ const plain = (node: object): string =>
 
 // A link to a page that is not published leads to the first page.
 const converters =
-  (language: Language, words: TextWords, parts: unknown[]): JSXConvertersFunction<Nodes> =>
+  (
+    language: Language,
+    words: TextWords,
+    partId: (node: unknown) => string,
+  ): JSXConvertersFunction<Nodes> =>
   ({ defaultConverters }) => ({
     ...defaultConverters,
     ...LinkJSXConverter({
@@ -45,7 +49,7 @@ const converters =
       return (
         <Tag
           className={Tag === 'h2' ? 'title' : 'name'}
-          id={Tag === 'h2' ? `part-${parts.indexOf(node) + 1}` : undefined}
+          id={Tag === 'h2' ? partId(node) : undefined}
         >
           {nodesToJSX({ nodes: node.children })}
         </Tag>
@@ -66,6 +70,8 @@ export function Text(props: { language: Language; section: TextBlock; words: Tex
   const parts = body.root.children.filter(
     (node) => node.type === 'heading' && (node as unknown as SerializedHeadingNode).tag === 'h2',
   )
+  // A page may hold several texts, so a part is named after its own.
+  const partId = (node: unknown) => `part-${section.id}-${(parts as unknown[]).indexOf(node) + 1}`
   const beside = contents && parts.length > 0 ? 'contents' : uploaded(picture) ? 'picture' : null
   return (
     <section
@@ -78,7 +84,7 @@ export function Text(props: { language: Language; section: TextBlock; words: Tex
         <nav aria-label={words.contents} className="text__contents lead">
           {parts.map((part, at) => (
             <div key={at}>
-              <a className="link" href={`#part-${at + 1}`}>
+              <a className="link" href={`#${partId(part)}`}>
                 {plain(part)}
               </a>
             </div>
@@ -88,7 +94,7 @@ export function Text(props: { language: Language; section: TextBlock; words: Tex
       {beside === 'picture' && <Picture picture={picture} sizes="(width <= 860px) 100vw, 38vw" />}
       <div className="text__body">
         {heading && <Words>{heading}</Words>}
-        <RichText className="prose" converters={converters(language, words, parts)} data={body} />
+        <RichText className="prose" converters={converters(language, words, partId)} data={body} />
       </div>
     </section>
   )
