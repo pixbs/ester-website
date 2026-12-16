@@ -4,6 +4,7 @@ const en = {
   links: 'Links',
   main: 'Main menu',
   menu: 'Menu',
+  skip: 'Skip to content',
   contents: 'On this page',
   top: 'Back to top',
   form: {
@@ -16,6 +17,8 @@ const en = {
     limited: 'Too many messages from here. Try again in an hour.',
     failed: 'The message was not sent. Try again.',
     choose: 'Choose',
+    required: 'Required',
+    incomplete: 'Not complete',
   },
   lost: {
     title: 'This page has flown away',

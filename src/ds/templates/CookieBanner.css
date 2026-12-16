@@ -74,3 +74,12 @@
     display: none;
   }
 }
+
+/* While the banner is open, focus is never scrolled under it, and the foot of the page can rise above it. */
+:root {
+  scroll-padding-bottom: var(--banner-room);
+}
+
+body {
+  padding-bottom: var(--banner-room);
+}

@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 
+import { focusBack } from '../atoms/focus'
 import { Button } from '../molecules/Button'
 import { Switch } from '../molecules/Switch'
 import { Option } from '../organisms/Option'
@@ -19,10 +20,20 @@ export function CookieSettings(props: {
   const { entries, open, words } = props
   const dialog = useRef<HTMLDialogElement>(null)
   const [on, setOn] = useState(props.on)
+  const opener = useRef<{ from: Element; keyboard: boolean }>(null)
 
+  // Once it closes, focus goes back to what opened it, or, where that is gone with the answer, near it.
   useEffect(() => {
-    if (open) dialog.current?.showModal()
-    else dialog.current?.close()
+    if (open) {
+      const from = document.activeElement
+      if (from) opener.current = { from, keyboard: from.matches(':focus-visible') }
+      dialog.current?.showModal()
+    } else {
+      dialog.current?.close()
+      if (opener.current)
+        focusBack(opener.current.from, opener.current.from, opener.current.keyboard)
+      opener.current = null
+    }
   }, [open])
 
   return (

@@ -28,10 +28,20 @@ export function Form(props: {
   const [state, setState] = useState<'idle' | 'sending' | 'limited' | 'failed' | 'sent'>('idle')
   const [wrong, setWrong] = useState(fine)
   const opened = useRef(0)
+  const form = useRef<HTMLFormElement>(null)
+  const answer = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     opened.current = performance.now()
   }, [])
+
+  // Focus goes to the answer: the first field at fault, or the words that take the form's place.
+  useEffect(() => {
+    form.current?.querySelector<HTMLElement>('[aria-invalid]')?.focus()
+  }, [wrong])
+  useEffect(() => {
+    if (state === 'sent') answer.current?.focus()
+  }, [state])
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -87,12 +97,18 @@ export function Form(props: {
   return (
     <>
       {state !== 'sent' && (
-        <form className="form" noValidate onSubmit={onSubmit}>
+        <form className="form" noValidate onSubmit={onSubmit} ref={form}>
           {fields.map((field) => (
             <Field
               choose={words.choose}
+              fault={
+                wrong.missing.includes(field.name)
+                  ? words.required
+                  : wrong.invalid.includes(field.name)
+                    ? words.incomplete
+                    : undefined
+              }
               field={field}
-              invalid={[...wrong.missing, ...wrong.invalid].includes(field.name)}
               key={field.name}
             />
           ))}
@@ -108,7 +124,7 @@ export function Form(props: {
       )}
       <div className="form__status" role="status">
         {state === 'sent' ? (
-          <div className="done">
+          <div className="done" ref={answer} tabIndex={-1}>
             <p className="title">{words.sentTitle}</p>
             <p className="lead">{words.sent}</p>
           </div>
