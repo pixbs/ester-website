@@ -27,7 +27,7 @@ const plain = (node: object): string =>
 const opens = (newTab?: boolean | null) =>
   newTab ? { rel: 'noopener noreferrer', target: '_blank' } : {}
 
-// A link to a page that is not published leads to the first page. One that is typed stays in the language, as in every other block.
+// A link to a page that is not published leads to the first page, and a typed link stays in the language as in every other block.
 const converters =
   (
     language: Language,
