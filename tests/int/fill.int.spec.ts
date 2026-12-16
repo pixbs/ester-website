@@ -107,6 +107,15 @@ afterAll(async () => {
   await payload.delete({ collection: 'pages', locale: 'en', ...everything })
   await payload.delete({ collection: 'media', locale: 'en', ...everything })
   await payload.delete({ collection: 'forms', locale: 'en', ...everything })
+  // The next file meets Site with no lists and no pictures, as on an empty database.
+  for (const locale of languages)
+    await payload.updateGlobal({
+      slug: 'site',
+      locale,
+      data: { links: [], menu: [], foot: [], mascot: { figure: null, crumb: null, clouds: null } },
+      depth: 0,
+      overrideAccess: true,
+    })
 })
 
 describe('An agent with a content user’s key, over the MCP alone', () => {
