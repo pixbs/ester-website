@@ -14,7 +14,13 @@ export function Credits({
     <div className="credits">
       {items.map(({ id, picture, facts }) => (
         <div className="credits__row" key={id}>
-          <CutOut picture={picture} sizes="(width <= 600px) 100vw, 24vw" />
+          <CutOut
+            picture={picture}
+            sizes={[
+              { below: 600, width: 100, height: 62 },
+              { width: 24, height: 15 },
+            ]}
+          />
           <dl>
             {facts.map(({ id: fact, label, text, url }) => (
               <div key={fact}>

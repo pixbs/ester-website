@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { getPage, getSite, getSlugs } from '@/data/pages'
 import { Footer } from '@/ds/templates/Footer'
 import { Header } from '@/ds/templates/Header'
-import { Section } from '@/ds/templates/Section'
+import { firstPictured, Section } from '@/ds/templates/Section'
 import { Title } from '@/ds/templates/Title'
 import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
@@ -71,8 +71,10 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   const { language, page, slug } = shown
   const [t, site] = await Promise.all([getDictionary(language), getSite(language)])
   const title = page?.title ?? site.name
-  const sections = (page?.sections ?? []).map((section) => (
+  const lead = firstPictured(page?.sections ?? [])
+  const sections = (page?.sections ?? []).map((section, at) => (
     <Section
+      first={at === lead}
       key={section.id}
       language={language}
       links={site.links}

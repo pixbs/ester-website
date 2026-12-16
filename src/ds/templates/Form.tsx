@@ -14,6 +14,7 @@ export function Form(props: {
   links: NonNullable<Site['links']>
   section: FormBlock
   words: FormWords
+  first?: boolean
 }) {
   const { language, links, section, words } = props
   const { anchor, form, heading, picture, text } = section
@@ -25,7 +26,11 @@ export function Form(props: {
       data-plain={!uploaded(picture) || undefined}
       id={anchor ?? undefined}
     >
-      <Picture picture={picture} sizes="38vw" />
+      <Picture
+        first={props.first}
+        frames={[{ below: 860, width: 0, height: 0 }, { width: 38, height: 60 }]}
+        picture={picture}
+      />
       <div className="contact__body">
         {(heading || text) && (
           <div className="stack">
