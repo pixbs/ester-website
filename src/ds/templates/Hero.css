@@ -73,8 +73,10 @@
     animation: dawn var(--d-4) var(--ease-arrive) calc(var(--i) * var(--step-1)) both;
   }
 
+  /* The card moves but never fades in: Chrome counts text first painted unseen only when it is painted again, which is
+     when the typeface arrives. */
   .hero__card {
-    animation: rise var(--d-4) var(--ease-arrive) var(--d-2) both;
+    animation: lift var(--d-4) var(--ease-arrive) var(--d-2) both;
   }
 
   @supports (animation-timeline: scroll()) {
@@ -87,7 +89,7 @@
 
       .hero__card {
         animation:
-          rise var(--d-4) var(--ease-arrive) var(--d-2) both,
+          lift var(--d-4) var(--ease-arrive) var(--d-2) both,
           sink linear both;
         animation-timeline: auto, scroll();
         animation-range:

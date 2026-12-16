@@ -6,6 +6,12 @@
   }
 }
 
+@keyframes lift {
+  from {
+    transform: translateY(var(--s-4));
+  }
+}
+
 @keyframes up {
   from {
     transform: translateY(118%);
