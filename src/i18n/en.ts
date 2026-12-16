@@ -17,6 +17,11 @@ const en = {
     failed: 'The message was not sent. Try again.',
     choose: 'Choose',
   },
+  lost: {
+    title: 'This page has flown away',
+    text: 'The address may be wrong, or the page has moved.',
+    back: 'Back to the website',
+  },
   consent: {
     accept: 'Accept',
     decline: 'Decline',

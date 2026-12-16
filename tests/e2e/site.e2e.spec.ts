@@ -8,6 +8,37 @@ const homes = [
   { path: '/zh', lang: 'zh-Hant', title: '第一頁', body: '中性文字。' },
 ]
 
+const english = {
+  path: '/nothing',
+  lang: 'en',
+  home: '/',
+  title: 'This page has flown away',
+  text: 'The address may be wrong, or the page has moved.',
+  back: 'Back to the website',
+}
+
+const lost = [
+  english,
+  {
+    path: '/de/nothing',
+    lang: 'de',
+    home: '/de',
+    title: 'Diese Seite ist davongeflogen',
+    text: 'Die Adresse ist vielleicht falsch, oder die Seite ist umgezogen.',
+    back: 'Zurück zur Website',
+  },
+  {
+    path: '/zh/nothing',
+    lang: 'zh-Hant',
+    home: '/zh',
+    title: '這個頁面飛走了',
+    text: '網址可能有誤，或是頁面已經移動。',
+    back: '回到網站',
+  },
+  // A file's address, the first page under its own slug, and English with a prefix have nothing either.
+  ...['/nothing.txt', '/home', '/en'].map((path) => ({ ...english, path })),
+]
+
 test.describe('The site', () => {
   for (const { path, lang, title, body } of homes)
     test(`stands at ${path} in its language, and passes the accessibility check`, async ({
@@ -92,6 +123,10 @@ test.describe('The site', () => {
       const response = await page.goto(path)
       expect(response?.status(), path).toBe(404)
       await expect(page.getByText('This page has flown away')).toBeVisible()
+      expect(
+        await page.locator('meta[name="robots"]').first().getAttribute('content'),
+        path,
+      ).toContain('noindex')
     }
     await page.goto('/de/nothing')
     await expect(page.getByText('Diese Seite ist davongeflogen')).toBeVisible()
@@ -130,6 +165,21 @@ test.describe('The site', () => {
       expect(response.status(), address).toBe(200)
       expect(response.headers()['content-type'], address).toMatch(/^image\//)
     }
+  })
+
+  test.describe('without a script', () => {
+    test.use({ javaScriptEnabled: false })
+
+    for (const { path, lang, home, title, text, back } of lost)
+      test(`answers ${path} with a 404 in its language`, async ({ page }) => {
+        const response = await page.goto(path)
+        expect(response?.status()).toBe(404)
+        await expect(page.locator('html')).toHaveAttribute('lang', lang)
+        await expect(page).toHaveTitle(new RegExp(`^${title} · .`))
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+        await expect(page.getByText(text)).toBeVisible()
+        await expect(page.getByRole('link', { name: back })).toHaveAttribute('href', home)
+      })
   })
 
   test('tells search engines of every page, and keeps them out of the admin', async ({ page }) => {
