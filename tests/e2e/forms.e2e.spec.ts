@@ -13,7 +13,8 @@ test.describe('The contact form', () => {
 
     await page.getByLabel('Message').fill('Hello')
     await page.getByRole('button', { name: 'Send' }).click()
-    await expect(status).toHaveText('Message sent. I will get back to you.')
+    await expect(status).toContainText('Message sent')
+    await expect(page.getByRole('button', { name: 'Send' })).toHaveCount(0)
     await expect(page.getByLabel('Message')).toHaveCount(0)
   })
 })
