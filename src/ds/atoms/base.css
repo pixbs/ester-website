@@ -4,46 +4,138 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: var(--f-body);
+html {
+  scroll-behavior: smooth;
 }
 
-a {
-  color: var(--blue);
+body {
+  margin: 0;
+  background: var(--sky-1);
+  color: var(--ink);
+  font: var(--f-body);
+  text-wrap: pretty;
+  overflow-x: clip;
+}
+
+:where(h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote) {
+  margin: 0;
+  padding: 0;
+}
+
+:where(ul, ol) {
+  list-style: none;
+}
+
+:where(h1, h2, h3, h4) {
+  font: inherit;
+}
+
+:where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(button) {
+  padding: 0;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: none;
 }
 
 :focus-visible {
-  outline: var(--b-focus) solid var(--blue);
-  outline-offset: var(--b-focus);
+  outline: var(--border-focus) solid currentColor;
+  outline-offset: var(--border-focus);
 }
 
-.page {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: var(--s-12);
-  min-height: var(--h-screen);
-  padding: var(--page-edge);
+/* The styles of type, smallest first. */
+.note {
+  font: var(--f-note);
 }
 
-.title {
-  margin: 0 0 var(--s-4);
-  font: var(--f-title);
-}
-
-.heading {
-  margin: 0 0 var(--s-2);
-  font: var(--f-heading);
+.role {
+  font: var(--f-role);
 }
 
 .lead {
-  margin: 0;
   font: var(--f-lead);
+  letter-spacing: var(--ls-lead);
 }
 
-.section {
-  max-width: var(--w-text);
-  margin-top: var(--s-12);
+.name {
+  font: var(--f-name);
+  letter-spacing: var(--ls-name);
+  word-spacing: var(--ws-title);
+}
+
+.title {
+  font: var(--f-title);
+  letter-spacing: var(--ls-title);
+  word-spacing: var(--ws-title);
+  text-wrap: balance;
+}
+
+.head {
+  font: var(--f-head);
+  letter-spacing: var(--ls-head);
+  word-spacing: var(--ws-title);
+  text-wrap: balance;
+}
+
+.display {
+  font: var(--f-display);
+  letter-spacing: var(--ls-display);
+  word-spacing: var(--ws-title);
+  white-space: nowrap;
+}
+
+/* What lies between things. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap, var(--s-3));
+}
+
+.stack[data-gap='1'] {
+  --gap: var(--s-1);
+}
+
+.stack[data-gap='2'] {
+  --gap: var(--s-2);
+}
+
+/* A block of a page: over the first screen, as wide as the window. */
+.block {
+  position: relative;
+  z-index: 1;
+  background: var(--sky-1);
+  scroll-margin-top: 0;
+}
+
+.block[data-pad] {
+  padding: var(--s-7) var(--edge);
+}
+
+[data-tone='1'] {
+  --tone: var(--sky-4);
+}
+
+[data-tone='2'] {
+  --tone: var(--sky-3);
+}
+
+[data-tone='3'] {
+  --tone: var(--sky-2);
+}
+
+[data-tone='4'] {
+  --tone: var(--sky-1);
 }

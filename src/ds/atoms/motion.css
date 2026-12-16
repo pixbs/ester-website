@@ -1,0 +1,135 @@
+/* A part arrives once, when it comes near the window. Without a script, and with reduced motion, everything stands. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--s-4));
+  }
+}
+
+@keyframes up {
+  from {
+    transform: translateY(118%);
+  }
+}
+
+@keyframes dawn {
+  from {
+    transform: translateY(60%);
+  }
+}
+
+@keyframes sink {
+  to {
+    translate: 0 8.9vw;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes side {
+  from {
+    clip-path: inset(0 99.9% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.21;
+  }
+}
+
+@keyframes pan {
+  from {
+    translate: 0 -5%;
+  }
+  to {
+    translate: 0 5%;
+  }
+}
+
+/* The words of a career are there from the first moment, so a fast scroll never meets an empty page. */
+@keyframes grow {
+  from {
+    transform: scale(0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    transition-duration: var(--still) !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion] [data-in='words'] .word > span {
+    animation: up var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-1)) both;
+  }
+
+  [data-motion] [data-in='rise'] {
+    animation: rise var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-2)) both;
+  }
+
+  [data-motion] [data-in='list'] > * {
+    animation: rise var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-1)) both;
+  }
+
+  [data-motion] [data-in='picture'] > span {
+    animation:
+      open var(--d-4) var(--ease-open) calc(var(--i, 0) * var(--step-2)) both,
+      settle calc(var(--d-4) + var(--d-5)) var(--ease-arrive) calc(var(--i, 0) * var(--step-2)) both;
+  }
+
+  [data-motion] [data-in='card'] {
+    animation: side var(--d-3) var(--ease-open) var(--step-3) both;
+  }
+
+  [data-motion] [data-in='tiles'] > * {
+    animation: open var(--d-4) var(--ease-open) calc(var(--i, 0) * var(--step-3)) both;
+  }
+
+  [data-motion] [data-in='tiles'] .figure > span {
+    animation: up var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-2) + var(--d-1)) both;
+  }
+
+  [data-motion] [data-in='roles'] .display {
+    animation: grow var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-1)) both;
+  }
+
+  [data-motion] [data-in='roles'] [data-highlight] {
+    animation: side var(--d-3) var(--ease-arrive) both;
+  }
+
+  [data-motion] [data-in='name'] .display > span {
+    animation: dawn var(--d-5) var(--ease-arrive) calc(var(--i, 0) * var(--step-2)) both;
+  }
+
+  [data-motion] [data-in]:not([data-seen]),
+  [data-motion] [data-in]:not([data-seen]) *:not([data-always]) {
+    animation-play-state: paused !important;
+  }
+
+  @supports (animation-timeline: view()) {
+    .picture img {
+      animation: pan linear both;
+      animation-timeline: view();
+      animation-play-state: running !important;
+    }
+  }
+}

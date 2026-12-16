@@ -1,36 +1,262 @@
-/* The only file that holds raw values. Everything else refers to these by name. The values are placeholders until
-   the design is final. */
+/* The only file that holds raw values. Everything else refers to these by name. Lengths follow one series, 8 13 21 34
+   55 89 144 at a window 1440 wide, and grow with the window. */
 :root {
-  /* colour: climate is blue */
-  --ink: #10202e;
-  --ink-soft: #4a5c6b;
-  --paper: #f7fafc;
-  --line: #c3d0da;
-  --blue: #1b5e8c;
-  --alert: #a3321f;
-
-  /* type: the fonts every device has, with Traditional Chinese among them */
-  --font-sans: system-ui, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
-  --f-title: 600 clamp(2.5rem, 8vw, 5rem) / 1.1 var(--font-sans);
-  --f-heading: 600 1.5rem / 1.3 var(--font-sans);
-  --f-lead: 400 1.25rem / 1.5 var(--font-sans);
-  --f-body: 400 1rem / 1.6 var(--font-sans);
+  /* colour: climate is blue, and one orange stands against it */
+  --ink: #08285a;
+  --paper: #ffffff;
+  --sky-1: #dff2ff;
+  --sky-2: #bde4fc;
+  --sky-3: #8fd0f7;
+  --sky-4: #5bb8f2;
+  --sky-5: #2f9be0;
+  --sky-6: #1479c9;
+  --accent: #ff6a33;
+  --veil: #08285a9e;
 
   /* space */
-  --s-1: 0.25rem;
-  --s-2: 0.5rem;
-  --s-4: 1rem;
-  --s-6: 1.5rem;
-  --s-12: 3rem;
-  --page-edge: clamp(1rem, 5vw, 4rem);
-  --h-screen: 100svh;
-  --w-text: 42rem;
-  --w-notice: 28rem;
+  --s-1: max(0.5rem, 0.556vw);
+  --s-2: max(0.8125rem, 0.903vw);
+  --s-3: max(1.3125rem, 1.458vw);
+  --s-4: max(1.5rem, 2.361vw);
+  --s-5: max(2.125rem, 3.819vw);
+  --s-6: max(3.4375rem, 6.18vw);
+  --s-7: max(5.5625rem, 10vw);
+  --edge: var(--s-4);
 
-  /* line, corner and what a finger needs */
-  --b-1: 1px;
-  --b-focus: 2px;
-  --r-1: 4px;
-  --touch: 44px;
-  --z-notice: 10;
+  /* type: one face, wide for reading and condensed for titles, with Traditional Chinese from the device */
+  --font-sans: var(--font-latin), 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+  --t-1: max(1rem, 1.111vw);
+  --t-2: max(1.0625rem, 1.458vw);
+  --t-3: max(1.375rem, 2.361vw);
+  --t-4: max(1.75rem, 3.819vw);
+  --t-5: max(2.5rem, 6.18vw);
+  --t-page: clamp(2.75rem, 10vw, 14rem);
+  --t-figure: 25.2vw;
+  --t-closing: 29.7vw;
+  --t-fact: 21vw;
+  --t-step-1: 16.18vw;
+  --t-step-2: 10vw;
+  --t-step-3: 6.18vw;
+  --t-step-4: 3.819vw;
+  --t-step-5: 2.361vw;
+  --f-note: 400 var(--t-1) / 1.4 var(--font-sans);
+  --f-body: 400 var(--t-2) / 1.5 var(--font-sans);
+  --f-link: 500 var(--t-2) / 1.5 var(--font-sans);
+  --f-role: 700 var(--t-2) / 1.2 var(--font-sans);
+  --f-lead: 500 var(--t-3) / 1.25 var(--font-sans);
+  --f-name: 700 condensed var(--t-3) / 1.06 var(--font-sans);
+  --f-title: 700 condensed var(--t-4) / 1 var(--font-sans);
+  --f-head: 700 condensed var(--t-5) / 0.95 var(--font-sans);
+  --f-page: 700 condensed var(--t-page) / 0.88 var(--font-sans);
+  --f-display: 700 condensed 1em / 0.84 var(--font-sans);
+  --ls-lead: -0.015em;
+  --ls-name: -0.02em;
+  --ls-title: -0.03em;
+  --ls-head: -0.035em;
+  --ls-display: -0.045em;
+  --ws-title: 0.07em;
+  --fw-typed: 600;
+  --lh-flat: 1;
+  --lh-figure: 0.81;
+  --lh-hero: 0.88;
+  --lh-deep: 1.15;
+  --lh-note: 1.2;
+  --lh-line: 1.35;
+  /* The text beside a large word starts at the top of its letters. */
+  --drop: 0.35em;
+  --cap: 0.78em;
+  /* The room a word needs above, beside and below itself while it rises out of its line. */
+  --word-top: 0.08em;
+  --word-side: 0.05em;
+  --word-foot: 0.2em;
+  /* Large letters start a little to the right of their own box. */
+  --pull: -0.03em;
+  --w-text: 36em;
+  --w-line: 22em;
+  --w-page: 11.5em;
+  --w-narrow: 38.2%;
+
+  /* corner and line: everything is square, and a line only shows focus or a fault */
+  --radius: 0;
+  --border: 0;
+  --border-focus: 3px;
+  --underline: 0.09em;
+
+  /* heights of pictures */
+  --h-1: 54vw;
+  --h-2: 43vw;
+  --h-3: 38.2vw;
+  --h-4: 34vw;
+  --h-5: 27vw;
+  --h-next: 50vw;
+  --title-top: 4.4rem;
+  /* A picture is taller than its frame by what it drifts. */
+  --picture-over: 112%;
+  --h-screen: 100vh;
+  /* How far a fact lies over the title above it, and the room the title leaves for it. */
+  --fact-lift: -24vw;
+  --fact-room: 30vw;
+  --w-small: 27vw;
+  --w-half: 50vw;
+
+  /* controls */
+  --control: max(3.4375rem, 3.819vw);
+  --field: max(4.5rem, 5vw);
+  --field-text: 9.5em;
+  --field-top: max(1.75rem, 1.944vw);
+  --label-rest: max(2.25rem, 2.5vw);
+  --label-up: max(1.25rem, 1.39vw);
+  --switch-w: max(4.5rem, 5vw);
+  --switch-h: max(2.5rem, 2.778vw);
+  --switch-gap: 0.3rem;
+  --tick: 1.5rem;
+
+  /* the first screen */
+  --unit: min(1vw, 1.6vh);
+  --view: min(100vh, 62.5vw);
+  --fold: max(min(100vh, 62.5vw), 52vw);
+  --sink: 14.6vw;
+  --bar: 4.4rem;
+  --hero-text: calc(var(--unit) * 12.6);
+  --hero-card: clamp(21rem, 34vw, 52rem);
+  --hero-card-pad: max(1.3125rem, var(--unit) * 2.1);
+  --f-hero-card: 400 clamp(1rem, var(--unit) * 1.458, 2rem) / 1.45 var(--font-sans);
+  --hero-gap: 0.5rem;
+  --hero-card-gap: 1rem;
+  --hero-min: 103vw;
+  --hero-max: 148vw;
+
+  /* the closing picture, the panel of settings, the small bird */
+  --closing: 62vw;
+  --closing-picture: 140vw;
+  --panel: clamp(21rem, 44vw, 52rem);
+  --mascot: max(7rem, 10.5vw);
+  --crumb: 21%;
+  --mascot-large: min(56%, 24vh, 20rem);
+  --perch: 8rem;
+  --banner-sky: 5.8rem;
+
+  /* a wrong address */
+  --lost-min: 36rem;
+  --lost-text: min(68vw, 104vh);
+  --lost-cut: 0.75em;
+  --lost-mascot: 0.27em;
+  --lost-card: clamp(22rem, 38.2vw, 46rem);
+  --cloud-far: 120vw;
+  --cloud-near: 150vw;
+
+  /* motion: one curve to arrive, one to open, times on the same series */
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-open: cubic-bezier(0.76, 0, 0.24, 1);
+  --d-0: 0s;
+  --d-1: 0.21s;
+  --d-2: 0.34s;
+  --d-3: 0.55s;
+  --d-4: 0.89s;
+  --d-5: 1.44s;
+  --d-turn: 21s;
+  --d-peck: 5.5s;
+  --d-drift: 55s;
+  --step-1: 55ms;
+  --step-2: 89ms;
+  --step-3: 144ms;
+  --still: 1ms;
+
+  --z-notice: 20;
+}
+
+/* A tablet: the larger steps of space drop by one, and pictures grow taller. */
+@media (width <= 860px) {
+  :root {
+    --s-4: 1.3125rem;
+    --s-5: 2.125rem;
+    --s-6: 3.4375rem;
+    --s-7: 5.5625rem;
+    --t-4: max(2.125rem, 5vw);
+    --t-5: max(2.5rem, 7.6vw);
+    --h-1: 89vw;
+    --h-2: 61.8vw;
+    --h-3: 61.8vw;
+    --h-5: 61.8vw;
+    --h-next: 89vw;
+    --closing: 72vw;
+    --fact-lift: -34vw;
+    --fact-room: 40vw;
+  }
+}
+
+/* A phone. */
+@media (width <= 600px) {
+  :root {
+    --t-4: 2.125rem;
+    --t-page: 12.7vw;
+    --t-figure: 47vw;
+    --t-closing: 29vw;
+    --t-fact: 40vw;
+    --t-step-1: 21vw;
+    --t-step-2: 14.4vw;
+    --t-step-3: 11.4vw;
+    --t-step-4: 8.9vw;
+    --t-step-5: 7.2vw;
+    --h-1: 112vw;
+    --h-2: 88vw;
+    --h-4: 100vw;
+    --h-5: 84vw;
+    --closing: 98vw;
+    --closing-picture: 150vw;
+  }
+}
+
+/* The first screen in an upright window: headline, face, then the card. */
+@media (width <= 860px) and (aspect-ratio <= 1/1) {
+  :root {
+    --bar: 4rem;
+    --view: min(100vh, 134vw);
+    --hero-text: 11.9vw;
+    --hero-card: min(26rem, 50vw);
+    --hero-card-pad: var(--s-3);
+    --f-hero-card: 400 1.0625rem / 1.45 var(--font-sans);
+    --hero-min: 112vw;
+    --hero-max: 227vw;
+    --lost-text: 70vw;
+    --lost-cut: 0.82em;
+    --lost-mascot: 0.36em;
+    --lost-card: calc(100vw - 2 * var(--edge));
+    --cloud-far: 240vw;
+    --cloud-near: 260vw;
+  }
+}
+
+@media (width <= 600px) and (aspect-ratio <= 1/1) {
+  :root {
+    --view: min(100vh, 217vw);
+    --hero-text: 11.8vw;
+    --hero-card: calc(100vw - 2 * var(--edge));
+    --hero-card-h: 21.4rem;
+    --hero-min: 178vw;
+    --hero-max: 295vw;
+  }
+}
+
+@media (width <= 600px) and (aspect-ratio <= 1/1) and (height <= 740px) {
+  :root {
+    --hero-card-h: 18.9rem;
+    --hero-card-gap: 0.75rem;
+    --hero-card-pad: 1rem var(--s-3);
+    --f-hero-card: 400 1rem / 1.35 var(--font-sans);
+  }
+}
+
+/* A very low window, such as a phone on its side. */
+@media (height <= 560px) and (aspect-ratio >= 1/1) {
+  :root {
+    --unit: min(1vw, 1.42vh);
+    --bar: 2.8rem;
+    --hero-card: clamp(19rem, 50vw, 27rem);
+    --hero-card-pad: 0.75rem;
+    --lost-min: 18rem;
+    --lost-text: min(60vw, 92vh);
+    --lost-card: 20rem;
+    --f-hero-card: 400 1rem / 1.3 var(--font-sans);
+  }
 }

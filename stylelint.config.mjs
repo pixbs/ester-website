@@ -23,12 +23,15 @@ const config = {
         'opacity',
         'z-index',
         '/^transition/',
-        '/^animation/',
         '/^--/',
       ],
       {
         expandShorthand: true,
-        ignoreValues: ['/^(0|auto|none|inherit|transparent|currentColor|solid|inset|100%)$/'],
+        ignoreValues: {
+          '': ['/^(0|auto|none|inherit|transparent|currentColor|solid|inset|bold|100%)$/'],
+          // The order within one block; what lies over the page has a token.
+          'z-index': ['/^-?\\d$/'],
+        },
       },
     ],
     // What the rule above lets through inside a function.
@@ -45,7 +48,11 @@ const config = {
       'oklab',
       'oklch',
     ],
-    'unit-disallowed-list': ['px', 'em', 'rem', 'ms', 's'],
+    // A length in em goes with its own type, and a media query cannot read a token.
+    'unit-disallowed-list': [
+      ['px', 'rem', 'ms', 's'],
+      { ignoreMediaFeatureNames: { px: ['width', 'height'] } },
+    ],
   },
   overrides: [
     {
