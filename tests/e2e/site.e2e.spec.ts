@@ -85,6 +85,39 @@ test.describe('The site', () => {
     await page.waitForTimeout(1500)
   })
 
+  test('has its icons, its colours and the name that Site holds', async ({ page }) => {
+    await page.goto('/de')
+    const token = (name: string) =>
+      page.evaluate((one) => getComputedStyle(document.documentElement).getPropertyValue(one), name)
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+      'content',
+      await token('--sky-5'),
+    )
+    const manifest = await (
+      await page.request.get((await page.locator('link[rel="manifest"]').getAttribute('href'))!)
+    ).json()
+    expect(manifest).toMatchObject({
+      name: 'A name',
+      theme_color: await token('--sky-5'),
+      background_color: await token('--sky-1'),
+    })
+    const links = await page
+      .locator('link[rel="icon"], link[rel="apple-touch-icon"]')
+      .evaluateAll((all) => all.map((link) => (link as HTMLLinkElement).href))
+    expect(links).toHaveLength(3)
+    const icons = manifest.icons as { src: string; sizes: string; purpose?: string }[]
+    expect(icons.map(({ sizes, purpose }) => [sizes, purpose])).toEqual([
+      ['192x192', undefined],
+      ['512x512', undefined],
+      ['512x512', 'maskable'],
+    ])
+    for (const address of [...links, ...icons.map(({ src }) => src)]) {
+      const response = await page.request.get(address)
+      expect(response.status(), address).toBe(200)
+      expect(response.headers()['content-type'], address).toMatch(/^image\//)
+    }
+  })
+
   test('tells search engines of every page, and keeps them out of the admin', async ({ page }) => {
     const sitemap = await (await page.request.get('/sitemap.xml')).text()
     for (const path of ['/de<', '/zh<', '/english-alone<']) expect(sitemap).toContain(path)

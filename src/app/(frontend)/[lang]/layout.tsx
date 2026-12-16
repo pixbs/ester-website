@@ -1,15 +1,17 @@
 import '@/ds/index.css'
 
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans } from 'next/font/google'
 
 import { Consent } from '@/consent/Consent'
 import { getSite } from '@/data/pages'
+import { theme } from '@/ds/atoms/browser'
 import { Motion } from '@/ds/atoms/Motion'
 import { hasLanguage, languages, origin, tags } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
 export const metadata: Metadata = { metadataBase: origin() }
+export const viewport: Viewport = { themeColor: theme }
 
 // Served from this site, so no visitor's address reaches another host.
 const latin = Instrument_Sans({
