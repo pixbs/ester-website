@@ -1625,11 +1625,19 @@ export interface Site {
   id: number;
   name: string;
   /**
+   * What the owner does, for search engines, for example a job title.
+   */
+  jobTitle?: string | null;
+  /**
+   * The languages the owner speaks, for search engines, as codes: en, de, zh-Hant.
+   */
+  knowsLanguage?: string[] | null;
+  /**
    * Form messages go here. It is not shown on the site.
    */
   email: string;
   /**
-   * Other ways to reach Ester, beside every form, the same in every language.
+   * Other ways to reach Ester, beside every form, the same in every language. Those that are web addresses are profiles to search engines.
    */
   links?:
     | {
@@ -1706,6 +1714,8 @@ export interface PayloadJobsStat {
  */
 export interface SiteSelect<T extends boolean = true> {
   name?: T;
+  jobTitle?: T;
+  knowsLanguage?: T;
   email?: T;
   links?:
     | T

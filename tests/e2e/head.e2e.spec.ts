@@ -68,4 +68,33 @@ test.describe('The head of a page', () => {
         'summary_large_image',
       )
     })
+
+  test('describes the person on the first page and the way back on the others', async ({
+    page,
+  }) => {
+    const graph = async () =>
+      JSON.parse((await page.locator('script[type="application/ld+json"]').textContent()) ?? '{}')[
+        '@graph'
+      ]
+    await page.goto('/')
+    const [, profile] = await graph()
+    expect(profile['@type']).toBe('ProfilePage')
+    // Nothing more is written for the person in the neutral content, so nothing more is said.
+    expect(profile.mainEntity).toMatchObject({
+      '@type': 'Person',
+      name: 'A name',
+      sameAs: ['https://example.com'],
+    })
+    expect(profile.mainEntity).not.toHaveProperty('jobTitle')
+    await page.goto('/every-block')
+    const [, trail] = await graph()
+    expect(trail.itemListElement.map(({ name }: { name: string }) => name)).toEqual([
+      'A name',
+      'Every block',
+    ])
+    // A page not written in German is described as the English page it shows.
+    await page.goto('/de/english-alone')
+    const [, english] = await graph()
+    expect(english.itemListElement[1].item).toMatch(/[^e]\/english-alone$/)
+  })
 })

@@ -101,15 +101,27 @@ export const forSharing = (upload: null | number | Media | undefined) => {
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { name, links, menu, foot, share, mascot } = await payload.findGlobal({
-      slug: 'site',
-      depth: 1,
-      locale: language,
-      select: { name: true, links: true, menu: true, foot: true, share: true, mascot: true },
-      ...site,
-    })
+    const { name, jobTitle, knowsLanguage, links, menu, foot, share, mascot } =
+      await payload.findGlobal({
+        slug: 'site',
+        depth: 1,
+        locale: language,
+        select: {
+          name: true,
+          jobTitle: true,
+          knowsLanguage: true,
+          links: true,
+          menu: true,
+          foot: true,
+          share: true,
+          mascot: true,
+        },
+        ...site,
+      })
     return {
       name,
+      jobTitle,
+      knowsLanguage: knowsLanguage ?? [],
       links: links ?? [],
       menu: menu ?? [],
       foot: foot ?? [],
