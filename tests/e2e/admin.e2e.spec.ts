@@ -67,6 +67,7 @@ test.describe('A draft', () => {
     const { id } = await write(api, 'post', '/pages?locale=en', {
       title: 'Published title',
       slug: shown,
+      description: 'A sentence.',
       _status: 'published',
     })
     await write(api, 'patch', `/pages/${id}?locale=en&draft=true`, { title: 'Draft title' })
