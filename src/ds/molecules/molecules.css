@@ -244,6 +244,7 @@
   display: grid;
   grid-auto-rows: var(--row, 100%);
   place-items: center;
+  flex: none;
   width: var(--mark);
   min-height: var(--mark);
   background: var(--ink);
@@ -294,6 +295,10 @@
   width: calc(100% - var(--mark));
 }
 
+.field [aria-invalid] + label {
+  right: calc(var(--mark) + var(--s-1));
+}
+
 .field textarea {
   height: var(--field-text);
   padding-bottom: var(--s-2);
@@ -303,6 +308,8 @@
 /* Without the arrow of the browser, a list starts where the other fields do. */
 .field select {
   appearance: none;
+  padding-right: calc(var(--s-3) + var(--arrow) + var(--s-1));
+  text-overflow: ellipsis;
   background: conic-gradient(from -45deg at bottom, currentColor 90deg, transparent 0) no-repeat
     calc(100% - var(--s-3)) 50% / var(--arrow) calc(var(--arrow) / 2);
 }
@@ -315,6 +322,7 @@
 }
 
 .check input {
+  flex: none;
   width: var(--tick);
   height: var(--tick);
   margin: 0;
@@ -324,6 +332,10 @@
   border: var(--border-edge) solid;
   border-radius: var(--radius);
   color: inherit;
+}
+
+.check:hover input {
+  background: var(--sky-2);
 }
 
 .check input:checked {

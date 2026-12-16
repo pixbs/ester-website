@@ -32,6 +32,8 @@ test.describe('The contact form', () => {
       )
     for (const field of fields) expect(await edge(field)).toBeGreaterThanOrEqual(3)
     expect(await marks()).toEqual([false, false, false, false, false])
+    await fields[0].focus()
+    await expect(form.locator('.field').first()).toHaveCSS('outline-width', '3px')
 
     await page.waitForTimeout(3100)
     await fields[0].fill('Ana')
