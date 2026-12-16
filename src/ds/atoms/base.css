@@ -162,7 +162,7 @@ img {
     break-after: avoid;
   }
 
-  :is(p, li, figure, blockquote, img) {
+  :is(p, li, figure, blockquote) {
     break-inside: avoid;
   }
 

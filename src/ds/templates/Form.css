@@ -45,7 +45,7 @@
   }
 }
 
-/* On paper the form leaves, and the other ways to reach the same person stay. */
+/* Fields cannot be filled on paper, but the other ways to reach the same person can be used from it. */
 @media print {
   .form {
     display: block;

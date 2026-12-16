@@ -32,7 +32,7 @@
   }
 }
 
-/* On paper the name stands under the picture, followed by its address. */
+/* The name lies over the picture on the screen, which a sheet could cut apart. */
 @media print {
   .next {
     break-inside: avoid;

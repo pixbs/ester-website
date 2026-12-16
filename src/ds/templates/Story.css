@@ -70,3 +70,26 @@
     margin: 0 0 0 var(--s-6);
   }
 }
+
+/* What hangs below the picture on a wide sheet would run into the next block, so on paper it follows in the flow. */
+@media print {
+  .story__text,
+  .story__second {
+    position: relative;
+    inset: auto;
+    width: auto;
+    break-inside: avoid;
+  }
+
+  .story__second > .note {
+    position: static;
+    padding-top: var(--s-1);
+  }
+}
+
+@media print and (width > 860px) {
+  .story__text,
+  .story__second {
+    margin: var(--s-3) var(--edge) 0;
+  }
+}

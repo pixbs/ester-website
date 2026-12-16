@@ -78,7 +78,7 @@
   }
 }
 
-/* On paper the pieces of work follow each other, each card under its picture and the two on one sheet. */
+/* Chromium overlaps the parts of a grid it splits between sheets, so on paper the pieces of work follow each other. */
 @media print {
   .case {
     break-inside: avoid;

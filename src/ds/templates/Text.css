@@ -83,7 +83,7 @@
   }
 }
 
-/* On paper a long text runs in one column, which breaks between sheets where it may. */
+/* A grid split between sheets keeps no break rules, so on paper a long text runs in one column. */
 @media print {
   .text,
   .text__body {
@@ -97,5 +97,9 @@
 
   .text__contents {
     position: static;
+  }
+
+  .prose ul > li::before {
+    print-color-adjust: exact;
   }
 }

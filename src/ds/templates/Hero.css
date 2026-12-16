@@ -151,7 +151,7 @@
   }
 }
 
-/* On paper the first screen is the first sheet, on its own ground. */
+/* Paper has no scroll for the first screen to stay through, and its sky would only cost ink. */
 @media print {
   .hero {
     position: relative;

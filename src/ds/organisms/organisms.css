@@ -392,17 +392,17 @@
   }
 }
 
-/* On paper a step is never cut, and the one that is now keeps its colour. */
+/* Paper drops backgrounds unless told, and the highlighted step and the fields of colour mean something. */
 @media print {
   .step,
   .tile,
   .card,
-  .option,
   .credits__row {
     break-inside: avoid;
   }
 
-  .step[data-highlight] {
+  .step[data-highlight],
+  .tile {
     print-color-adjust: exact;
   }
 
