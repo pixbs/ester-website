@@ -27,6 +27,12 @@ const en = {
     always: 'Always on',
     kept: 'Your answer here is kept for six months, on your device only.',
   },
+  error: {
+    title: 'Something went wrong',
+    text: 'This page could not be shown. Try again in a moment.',
+    retry: 'Try again',
+    back: 'Back to the website',
+  },
 }
 
 export type Dictionary = typeof en

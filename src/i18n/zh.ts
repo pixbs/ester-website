@@ -29,6 +29,12 @@ const zh: Dictionary = {
     always: '永遠開啟',
     kept: '您的選擇只保存在您的裝置上，為期六個月。',
   },
+  error: {
+    title: '發生了一點問題',
+    text: '這個頁面無法顯示，請稍後再試一次。',
+    retry: '再試一次',
+    back: '回到網站',
+  },
 }
 
 export default zh

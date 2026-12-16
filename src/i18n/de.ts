@@ -29,6 +29,12 @@ const de: Dictionary = {
     always: 'Immer an',
     kept: 'Ihre Antwort wird sechs Monate lang nur auf Ihrem Gerät gespeichert.',
   },
+  error: {
+    title: 'Etwas ist schiefgelaufen',
+    text: 'Diese Seite konnte nicht angezeigt werden. Versuchen Sie es gleich noch einmal.',
+    retry: 'Erneut versuchen',
+    back: 'Zurück zur Website',
+  },
 }
 
 export default de
