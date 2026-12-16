@@ -88,6 +88,10 @@ export const Site: GlobalConfig = {
       'At the head of every page in this language. /#work leads to a part of the first page.',
     ),
     links('foot', 'At the foot of every page in this language, for example the imprint.'),
+    picture({
+      name: 'share',
+      description: 'The picture of a shared link for a page without its own, cut to 1200 by 630.',
+    }),
     {
       name: 'mascot',
       type: 'group',

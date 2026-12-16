@@ -3,13 +3,21 @@ import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
-import { getPage, getSite, getSlugs } from '@/data/pages'
+import { forSharing, getPage, getSite, getSlugs } from '@/data/pages'
 import { Footer } from '@/ds/templates/Footer'
 import { Header } from '@/ds/templates/Header'
 import { Lost } from '@/ds/templates/Lost'
 import { firstPictured, Section } from '@/ds/templates/Section'
 import { Title } from '@/ds/templates/Title'
-import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
+import {
+  hasLanguage,
+  HOME,
+  type Language,
+  languages,
+  openGraphLocales,
+  tags,
+  toAddress,
+} from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
 const pathOf = (slug: string) => (slug === HOME ? '/' : `/${slug}`)
@@ -43,17 +51,20 @@ export async function generateMetadata({
     return { title: `${lost.title} · ${name}`, robots: { index: false } }
   }
   const { language, page, slug } = shown
-  const { name } = await getSite(language)
+  // A page not written in this language shows the English one, which is also the one to share.
+  const shownIn = page?.language ?? language
+  const { name, share } = await getSite(shownIn)
   const written: Language[] = page?.written ?? [...languages]
   const address = (one: Language) => toAddress(one, pathOf(slug))
-  const title = page && slug !== HOME ? `${page.title} · ${name}` : name
+  const title =
+    page?.searchTitle || (page && page.title !== name ? `${page.title} · ${name}` : name)
   const description = page?.description ?? undefined
-  const share = typeof page?.image === 'object' ? page.image?.variants?.share : null
+  const picture = forSharing(page?.image) ?? share
   return {
     title,
     description,
     alternates: {
-      canonical: address(page?.language ?? language),
+      canonical: address(shownIn),
       languages: {
         ...Object.fromEntries(written.map((one) => [tags[one], address(one)])),
         'x-default': address(written[0]),
@@ -64,9 +75,12 @@ export async function generateMetadata({
       siteName: name,
       title,
       description,
-      url: address(language),
-      images: share?.url ? [share.url] : undefined,
+      url: address(shownIn),
+      locale: openGraphLocales[shownIn],
+      alternateLocale: written.filter((one) => one !== shownIn).map((one) => openGraphLocales[one]),
+      images: picture ? [picture] : undefined,
     },
+    twitter: { card: 'summary_large_image' },
   }
 }
 

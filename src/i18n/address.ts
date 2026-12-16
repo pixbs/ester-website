@@ -12,6 +12,9 @@ export const names: Record<Language, string> = {
 // What a browser and a search engine call each language.
 export const tags: Record<Language, string> = { en: 'en', de: 'de', zh: 'zh-Hant' }
 
+// What a shared link calls each language, which Open Graph asks with a country.
+export const openGraphLocales: Record<Language, string> = { en: 'en_GB', de: 'de_DE', zh: 'zh_TW' }
+
 // The slug of the page at /.
 export const HOME = 'home'
 

@@ -54,10 +54,31 @@ export const lexical = (text: string, heading?: string) => ({
   },
 })
 
-const home: Record<Language, { title: string; body: string; contact: string }> = {
-  en: { title: 'First page', body: 'Neutral text.', contact: 'Contact' },
-  de: { title: 'Erste Seite', body: 'Neutraler Text.', contact: 'Kontakt' },
-  zh: { title: '第一頁', body: '中性文字。', contact: '聯絡' },
+const home: Record<
+  Language,
+  { title: string; body: string; contact: string; searchTitle: string; description: string }
+> = {
+  en: {
+    title: 'First page',
+    body: 'Neutral text.',
+    contact: 'Contact',
+    searchTitle: 'A title for search results',
+    description: 'A neutral sentence for search results.',
+  },
+  de: {
+    title: 'Erste Seite',
+    body: 'Neutraler Text.',
+    contact: 'Kontakt',
+    searchTitle: 'Ein Titel für Suchergebnisse',
+    description: 'Ein neutraler Satz für Suchergebnisse.',
+  },
+  zh: {
+    title: '第一頁',
+    body: '中性文字。',
+    contact: '聯絡',
+    searchTitle: '搜尋結果的標題',
+    description: '搜尋結果的中性句子。',
+  },
 }
 
 const labels: Record<Language, [string, string]> = {
@@ -72,9 +93,9 @@ const fields = (language: Language) =>
     { blockType: 'textarea', name: 'message', label: labels[language][1], required: true },
   ] as NonNullable<Form['fields']>
 
-// The smallest picture there is.
+// The smallest picture there is, and a whole one, since its cut for shared links is made from it.
 const dot = Buffer.from(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkqP7/HwAEhgJ/kCqYlQAAAABJRU5ErkJggg==',
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
   'base64',
 )
 
@@ -188,8 +209,12 @@ export async function fill(payload: Payload) {
       ...shared,
     })
 
-  const page = (language: Language): Pick<Page, 'title' | 'sections' | '_status'> => ({
+  const page = (
+    language: Language,
+  ): Pick<Page, 'title' | 'searchTitle' | 'description' | 'sections' | '_status'> => ({
     title: home[language].title,
+    searchTitle: home[language].searchTitle,
+    description: home[language].description,
     _status: 'published',
     sections: [
       { blockType: 'text', body: lexical(home[language].body) as never },
@@ -213,7 +238,12 @@ export async function fill(payload: Payload) {
 
   await payload.create({
     collection: 'pages',
-    data: { title: 'English alone', slug: 'english-alone', _status: 'published' } as Page,
+    data: {
+      title: 'English alone',
+      slug: 'english-alone',
+      description: 'A page written in English alone.',
+      _status: 'published',
+    } as Page,
     locale: 'en',
     ...shared,
   })
@@ -248,11 +278,13 @@ export async function fill(payload: Payload) {
     locale: 'en',
     ...shared,
   })
+  await payload.updateGlobal({ slug: 'site', data: { share: picture }, locale: 'en', ...shared })
   await payload.create({
     collection: 'pages',
     data: {
       title: 'Every block',
       slug: 'every-block',
+      description: 'A page with every block.',
       _status: 'published',
       sections: every(picture, kinds.id),
     } as Page,

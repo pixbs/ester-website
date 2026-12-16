@@ -20,7 +20,7 @@ const clean = () =>
 const make = (slug: string, status: Page['_status']) =>
   payload.create({
     collection: 'pages',
-    data: { title: slug, slug, _status: status } as Page,
+    data: { title: slug, slug, description: slug, _status: status } as Page,
     draft: status === 'draft',
     locale: 'en',
     ...trusted,
