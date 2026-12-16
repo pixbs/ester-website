@@ -1,4 +1,4 @@
-import { expect, type Page, test as base } from '@playwright/test'
+import { expect, type Locator, type Page, test as base } from '@playwright/test'
 
 import { version } from '../../src/consent/registry'
 
@@ -56,5 +56,31 @@ function listen(page: Page, errors: string[]) {
       errors.push(message.text())
   })
 }
+
+// The contrast of a control's lower edge with the nearest two grounds it stands on, whichever is less.
+export const edge = (control: Locator) =>
+  control.evaluate((element) => {
+    const light = (colour: string) => {
+      const [r, g, b] = colour.match(/[\d.]+/g)!.map((part) => {
+        const value = Number(part) / 255
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+      })
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    }
+    const { borderBottomColor, borderBottomStyle, borderBottomWidth } = getComputedStyle(element)
+    if (borderBottomStyle !== 'solid' || parseFloat(borderBottomWidth) < 1) return 1
+    const grounds: string[] = []
+    for (let at = element.parentElement; at && grounds.length < 2; at = at.parentElement) {
+      const { backgroundColor } = getComputedStyle(at)
+      if (backgroundColor !== 'rgba(0, 0, 0, 0)') grounds.push(backgroundColor)
+    }
+    const line = light(borderBottomColor)
+    return Math.min(
+      ...grounds.map(light).map((ground) => {
+        const [dark, bright] = [line, ground].sort((a, b) => a - b)
+        return (bright + 0.05) / (dark + 0.05)
+      }),
+    )
+  })
 
 export { expect }

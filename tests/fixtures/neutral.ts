@@ -218,6 +218,29 @@ export async function fill(payload: Payload) {
     ...shared,
   })
 
+  // A field of every kind, each of which has to be filled in.
+  const kinds = await payload.create({
+    collection: 'forms',
+    data: {
+      title: 'Every field',
+      fields: [
+        { blockType: 'text', name: 'name', label: 'Name', required: true },
+        { blockType: 'email', name: 'email', label: 'Email', required: true },
+        { blockType: 'textarea', name: 'message', label: 'Message', required: true },
+        {
+          blockType: 'select',
+          name: 'subject',
+          label: 'Subject',
+          options: [{ label: 'An option', value: 'option' }],
+          required: true,
+        },
+        { blockType: 'checkbox', name: 'copy', label: 'A copy', required: true },
+      ],
+    },
+    locale: 'en',
+    ...shared,
+  })
+
   const { id: picture } = await payload.create({
     collection: 'media',
     data: { alt: 'A dot' },
@@ -231,7 +254,7 @@ export async function fill(payload: Payload) {
       title: 'Every block',
       slug: 'every-block',
       _status: 'published',
-      sections: every(picture, form.id),
+      sections: every(picture, kinds.id),
     } as Page,
     locale: 'en',
     ...shared,

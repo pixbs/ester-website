@@ -76,9 +76,10 @@
   --w-page: 11.5em;
   --w-narrow: 38.2%;
 
-  /* corner and line: everything is square, and a line only shows focus or a fault */
+  /* corner and line: everything is square, and a line only shows a control or its focus */
   --radius: 0;
   --border: 0;
+  --border-edge: 2px;
   --border-focus: 3px;
   --underline: 0.09em;
 
@@ -110,6 +111,8 @@
   --switch-h: max(2.5rem, 2.778vw);
   --switch-gap: 0.3rem;
   --tick: 1.5rem;
+  --arrow: 1rem;
+  --mark: 2.5rem;
 
   /* the first screen */
   --unit: min(1vw, 1.6vh);
