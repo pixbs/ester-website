@@ -81,7 +81,7 @@ export const Site: GlobalConfig = {
       labels: { singular: 'Link', plural: 'Links' },
       admin: {
         description:
-          'Other ways to reach Ester, beside every form, the same in every language. Those at https:// are her profiles to search engines.',
+          'Other ways to reach Ester, beside every form, the same in every language. Those that are web addresses are profiles to search engines.',
       },
       fields: [
         {

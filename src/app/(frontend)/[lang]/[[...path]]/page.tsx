@@ -108,7 +108,15 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   const [first] = page?.sections ?? []
   const hero = first?.blockType === 'hero'
 
-  const data = structuredData({ language: page?.language ?? language, slug, title, site })
+  // A page not written in this language is described as the English page it shows.
+  const shownIn = page?.language ?? language
+  const data = structuredData({
+    language: shownIn,
+    slug,
+    title,
+    page,
+    site: shownIn === language ? site : await getSite(shownIn),
+  })
 
   return (
     <>

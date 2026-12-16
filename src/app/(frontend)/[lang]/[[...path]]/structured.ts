@@ -15,6 +15,7 @@ export function structuredData(props: {
   language: Language
   slug: string
   title: string
+  page?: null | { description?: null | string; updatedAt?: null | string }
   site: {
     name: string
     jobTitle?: null | string
@@ -22,7 +23,7 @@ export function structuredData(props: {
     links: { url: string }[]
   }
 }): Thing {
-  const { language, slug, title, site } = props
+  const { language, slug, title, page: shown, site } = props
   const absolute = (path: string) => new URL(toAddress(language, path), origin()).href
   const home = absolute('/')
   const website = filled({
@@ -37,6 +38,8 @@ export function structuredData(props: {
           '@type': 'ProfilePage',
           url: home,
           inLanguage: tags[language],
+          description: shown?.description,
+          dateModified: shown?.updatedAt,
           isPartOf: { '@id': website['@id'] as string },
           mainEntity: filled({
             '@type': 'Person',
@@ -44,7 +47,7 @@ export function structuredData(props: {
             jobTitle: site.jobTitle,
             knowsLanguage: site.knowsLanguage,
             // A profile is a web address; a form or a phone number is not one.
-            sameAs: site.links.map(({ url }) => url).filter((url) => /^https:\/\//i.test(url)),
+            sameAs: site.links.map(({ url }) => url).filter((url) => /^https?:\/\//i.test(url)),
             url: home,
           }),
         })

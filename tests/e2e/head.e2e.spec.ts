@@ -92,5 +92,9 @@ test.describe('The head of a page', () => {
       'A name',
       'Every block',
     ])
+    // A page not written in German is described as the English page it shows.
+    await page.goto('/de/english-alone')
+    const [, english] = await graph()
+    expect(english.itemListElement[1].item).toMatch(/[^e]\/english-alone$/)
   })
 })
