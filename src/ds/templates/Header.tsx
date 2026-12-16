@@ -18,16 +18,15 @@ export function Header(props: {
   const button = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    if (!open) return
     const onKey = ({ key }: KeyboardEvent) => {
-      if (key !== 'Escape') return
+      if (key !== 'Escape' || button.current?.getAttribute('aria-expanded') !== 'true') return
       setOpen(false)
       // Focus that was in the menu goes back to the button that opened it.
-      if (button.current?.parentElement?.contains(document.activeElement)) button.current.focus()
+      if (button.current.parentElement?.contains(document.activeElement)) button.current.focus()
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [open])
+  }, [])
 
   return (
     <>
