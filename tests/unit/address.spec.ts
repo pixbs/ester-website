@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { fromAddress, languages, toAddress, toHref, toRoute } from '@/i18n/address'
+import { fromAddress, languages, origin, toAddress, toHref, toRoute } from '@/i18n/address'
 
 describe('an address', () => {
   it('has no language in English, and a language in German and Chinese', () => {
@@ -24,5 +24,37 @@ describe('an address', () => {
 
   it('has one form: the English code in an address is a page that does not exist', () => {
     expect(toRoute('en', fromAddress('/en').path)).toBe('/en/en')
+  })
+})
+
+describe('the origin', () => {
+  afterEach(() => vi.unstubAllEnvs())
+
+  const deployed = (env: string, site?: string) => {
+    vi.stubEnv('VERCEL_ENV', env)
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'project.vercel.app')
+    vi.stubEnv('VERCEL_BRANCH_URL', 'branch.vercel.app')
+    vi.stubEnv('SITE_URL', site ?? '')
+  }
+
+  it('is SITE_URL in production, and what Vercel names otherwise', () => {
+    deployed('production', 'https://example.com')
+    expect(origin().href).toBe('https://example.com/')
+    deployed('production')
+    expect(origin().href).toBe('https://project.vercel.app/')
+    deployed('preview', 'https://example.com')
+    expect(origin().href).toBe('https://branch.vercel.app/')
+  })
+
+  it('fails with a message where SITE_URL is not an address', () => {
+    for (const value of [
+      'example.com',
+      'ftp://example.com',
+      'https://example.com/de',
+      'not an address',
+    ]) {
+      deployed('production', value)
+      expect(() => origin()).toThrow(/SITE_URL must be an address/)
+    }
   })
 })
