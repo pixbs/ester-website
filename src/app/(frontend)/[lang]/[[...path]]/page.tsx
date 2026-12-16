@@ -20,6 +20,8 @@ import {
 } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
+import { asScript, structuredData } from './structured'
+
 const pathOf = (slug: string) => (slug === HOME ? '/' : `/${slug}`)
 
 // Pages are static and made at each request in draft mode alone, so no `dynamic` is set: force-static would hide who
@@ -106,8 +108,11 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   const [first] = page?.sections ?? []
   const hero = first?.blockType === 'hero'
 
+  const data = structuredData({ language: page?.language ?? language, slug, title, site })
+
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: asScript(data) }} type="application/ld+json" />
       <Header language={language} menu={site.menu} name={site.name} slug={slug} words={t} />
       <main
         id="content"

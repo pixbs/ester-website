@@ -54,6 +54,22 @@ export const Site: GlobalConfig = {
       defaultValue: 'Ester Xiao',
     },
     {
+      name: 'jobTitle',
+      type: 'text',
+      localized: true,
+      admin: { description: 'What the owner does, for search engines, for example a job title.' },
+    },
+    {
+      name: 'knowsLanguage',
+      type: 'text',
+      hasMany: true,
+      label: 'Speaks',
+      admin: {
+        description:
+          'The languages the owner speaks, for search engines, as codes: en, de, zh-Hant.',
+      },
+    },
+    {
       name: 'email',
       type: 'email',
       required: true,
@@ -64,7 +80,8 @@ export const Site: GlobalConfig = {
       type: 'array',
       labels: { singular: 'Link', plural: 'Links' },
       admin: {
-        description: 'Other ways to reach Ester, beside every form, the same in every language.',
+        description:
+          'Other ways to reach Ester, beside every form, the same in every language. Those at https:// are her profiles to search engines.',
       },
       fields: [
         {
