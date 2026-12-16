@@ -6,8 +6,8 @@ import { picture } from '@/fields/block'
 import { revalidateGlobal } from '@/hooks/revalidate'
 import { forAgents } from '@/mcp'
 
-// Each language has rows of its own. Their tables have names of their own, since the first version's shared rows
-// stay in the old tables until a later migration removes them.
+// Named apart from the default, since the first version's shared rows stay in the old tables until a migration
+// removes them.
 const links = (name: string, description: string): Field => ({
   name,
   type: 'array',
@@ -39,7 +39,12 @@ export const Site: GlobalConfig = {
   access: { read: signedInOrSite, readVersions: signedIn, update: signedIn },
   admin: { group: 'Content' },
   authorship: false,
-  llmInstructions: forAgents('Site', '', '- Never write the email address into a page.'),
+  llmInstructions: forAgents(
+    'Site',
+    '',
+    '- Never write the email address into a page.',
+    '- The menu and the foot are written in each language on their own: leave out the id of a row read in another language.',
+  ),
   fields: [
     {
       name: 'name',
