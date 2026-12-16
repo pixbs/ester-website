@@ -22,6 +22,24 @@
     visibility var(--d-0) linear var(--d-4);
 }
 
+/* Before the page runs, the question stands as when open only where nothing answers it, so elsewhere no picture loads. */
+.banner[data-early] {
+  display: none;
+}
+
+@media screen {
+  :root[data-ask] .banner[data-early] {
+    display: grid;
+    visibility: visible;
+    translate: none;
+  }
+
+  :root[data-ask] .banner[data-early] .mascot > span {
+    rotate: none;
+    translate: none;
+  }
+}
+
 .banner__answers {
   display: flex;
   flex-wrap: wrap;

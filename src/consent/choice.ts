@@ -36,6 +36,11 @@ function parse(raw: string | null, version: string): Choice | null {
 // Nothing of an entry loads before this holds a yes to it.
 export const chosen = (version: string) => parse(stored(), version)
 
+// The test of parse, run as the page is read, shows the question without waiting for the scripts, and only once its
+// font is there, since a question that grew when its font arrived would push its top up the window.
+export const ask = (version: string) =>
+  `try{var c=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}))}catch(e){}if(!(c&&c.version===${JSON.stringify(version)}&&Date.now()-Date.parse(c.at)<${KEPT})){var a=function(){document.documentElement.setAttribute('data-ask','')};try{document.fonts.load('1em '+getComputedStyle(document.currentScript.previousElementSibling).fontFamily.split(',')[0]).then(a,a)}catch(e){a()}}`
+
 const listeners = new Set<() => void>()
 
 export function decide(on: string[], version: string) {

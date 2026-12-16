@@ -18,10 +18,10 @@ import { Failsafe } from './failsafe'
 export const metadata: Metadata = { metadataBase: origin() }
 export const viewport: Viewport = { themeColor: theme }
 
-// Served from this site, so no visitor's address reaches another host.
+// Served from this site, so no visitor's address reaches another host, and only Latin, which every page needs, loads ahead.
 const latin = Instrument_Sans({
   axes: ['wdth'],
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   variable: '--font-latin',
 })
 
@@ -35,8 +35,9 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
     getEditor().catch(() => null),
   ])
 
+  // The cookie question's script marks the root before the page runs, which hydration need not see.
   return (
-    <html className={latin.variable} id="top" lang={tags[language]}>
+    <html className={latin.variable} id="top" lang={tags[language]} suppressHydrationWarning>
       <body>
         <Speak words={{ error: dictionary.error, lost: dictionary.lost }}>{children}</Speak>
         {/* Only a render in draft mode for someone signed in has it, never a page made ahead. */}

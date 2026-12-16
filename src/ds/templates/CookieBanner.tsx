@@ -8,6 +8,8 @@ import { Button } from '../molecules/Button'
 // Asks for a yes at the foot of the window, where yes and no weigh the same.
 export function CookieBanner(props: {
   children?: ReactNode
+  // Drawn before the page runs: it shows where the page is marked as asking.
+  early?: boolean
   label: string
   onAccept: () => void
   onDecline: () => void
@@ -52,6 +54,7 @@ export function CookieBanner(props: {
     <section
       aria-label={props.label}
       className="banner"
+      data-early={props.early || undefined}
       data-open={open}
       inert={!open}
       onFocus={onFocus}
