@@ -6,16 +6,20 @@ import { picture } from '@/fields/block'
 import { revalidateGlobal } from '@/hooks/revalidate'
 import { forAgents } from '@/mcp'
 
+// Each language has rows of its own. Their tables have names of their own, since the first version's shared rows
+// stay in the old tables until a later migration removes them.
 const links = (name: string, description: string): Field => ({
   name,
   type: 'array',
+  dbName: `site_${name}_by_language`,
+  localized: true,
   labels: { singular: 'Link', plural: 'Links' },
   admin: { description },
   fields: [
     {
       type: 'row',
       fields: [
-        { name: 'label', type: 'text', localized: true, required: true, admin: { width: '50%' } },
+        { name: 'label', type: 'text', required: true, admin: { width: '50%' } },
         {
           name: 'url',
           type: 'text',
@@ -54,7 +58,9 @@ export const Site: GlobalConfig = {
       name: 'links',
       type: 'array',
       labels: { singular: 'Link', plural: 'Links' },
-      admin: { description: 'Other ways to reach Ester, beside every form. For example LinkedIn.' },
+      admin: {
+        description: 'Other ways to reach Ester, beside every form, the same in every language.',
+      },
       fields: [
         {
           type: 'row',
@@ -72,8 +78,11 @@ export const Site: GlobalConfig = {
         },
       ],
     },
-    links('menu', 'At the head of every page. A part of the first page starts with /#.'),
-    links('foot', 'At the foot of every page, for example the imprint.'),
+    links(
+      'menu',
+      'At the head of every page in this language. /#work leads to a part of the first page.',
+    ),
+    links('foot', 'At the foot of every page in this language, for example the imprint.'),
     {
       name: 'mascot',
       type: 'group',

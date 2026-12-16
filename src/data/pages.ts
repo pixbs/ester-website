@@ -68,14 +68,11 @@ export const getSite = unstable_cache(
       select: { name: true, links: true, menu: true, foot: true, mascot: true },
       ...site,
     })
-    // A link is left out of a language in which it has no name yet.
-    const named = <T extends { label: string }>(all?: null | T[]) =>
-      (all ?? []).filter(({ label }) => label)
     return {
       name,
-      links: named(links),
-      menu: named(menu),
-      foot: named(foot),
+      links: links ?? [],
+      menu: menu ?? [],
+      foot: foot ?? [],
       mascot: {
         figure: drawn(mascot?.figure),
         crumb: drawn(mascot?.crumb),

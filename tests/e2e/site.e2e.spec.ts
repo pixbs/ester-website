@@ -19,6 +19,8 @@ test.describe('The site', () => {
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
       await expect(page.getByText(body)).toBeVisible()
+      // The menu is written in English alone, so the other languages show none.
+      await expect(page.getByRole('link', { name: 'A part' })).toHaveCount(lang === 'en' ? 1 : 0)
       for (const other of homes)
         await expect(
           page.locator(`link[rel="alternate"][hreflang="${other.lang}"]`),
