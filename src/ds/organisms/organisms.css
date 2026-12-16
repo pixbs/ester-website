@@ -1,36 +1,390 @@
-.form {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-4);
+.tile {
+  --size: var(--t-figure);
+
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-height: var(--h-3);
+  padding: var(--s-5) var(--edge) 0;
+  background: var(--tone);
 }
 
-.form .field {
-  width: 100%;
+.tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: translateY(101%);
+  transition: transform var(--d-4) var(--ease-arrive);
+}
+
+.tile:hover::before {
+  transform: none;
+}
+
+.tile > p {
+  max-width: var(--w-text);
+}
+
+.tile .figure {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  box-sizing: content-box;
+  transform-origin: 0 100%;
+  transition: transform var(--d-4) var(--ease-arrive);
+}
+
+.tile[data-end] .figure {
+  align-self: flex-end;
+  transform-origin: 100% 100%;
+}
+
+.tile:hover .figure {
+  transform: scale(1.034);
+}
+
+/* A card lies over the picture it belongs to. */
+.card {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--s-4) var(--s-5) 0;
+  background: var(--paper);
+}
+
+.picture + .card,
+.picture + .cases__pair .card {
+  min-height: var(--s-7);
+  padding-top: var(--s-4);
+  margin-top: calc(var(--s-7) * -1);
+}
+
+.card[data-end] {
+  width: calc(61.8% - var(--s-4) * 0.618);
+  padding: var(--s-4) 0 0 var(--s-4);
+  margin-left: auto;
+}
+
+.case p,
+.card p {
+  max-width: var(--w-text);
+}
+
+.case .name {
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.case:hover .name {
+  transform: translateX(var(--s-1));
+}
+
+.step {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
+  column-gap: var(--s-4);
+  align-items: start;
+  padding: var(--s-3) var(--edge);
+}
+
+.step::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.step[data-highlight] {
+  padding: var(--s-4) var(--edge);
+  margin-bottom: var(--s-3);
+}
+
+.step[data-highlight]::before {
+  transform: none;
+}
+
+.step .display {
+  margin-left: var(--pull);
+  font-size: min(var(--size), (61.8vw - 2 * var(--edge)) / var(--fit));
+  transform-origin: 0 100%;
+  transition: translate var(--d-3) var(--ease-arrive);
+}
+
+.step .stack {
+  padding-top: var(--drop);
+}
+
+.step p {
+  max-width: var(--w-text);
+}
+
+/* The sizes of a career, largest first; from the fifth step on they stay. */
+.step {
+  --size: var(--t-step-5);
+}
+
+.step:nth-child(1) {
+  --size: var(--t-step-1);
+}
+
+.step:nth-child(2) {
+  --size: var(--t-step-2);
+}
+
+.step:nth-child(3) {
+  --size: var(--t-step-3);
+}
+
+.step:nth-child(4) {
+  --size: var(--t-step-4);
+}
+
+@media (hover: hover) {
+  .steps:hover .step[data-highlight]:not(:hover)::before {
+    transform: scaleX(0);
+  }
+
+  .step:hover::before {
+    transform: none;
+    transform-origin: 0 50%;
+  }
+
+  .step:hover .display {
+    translate: var(--s-2) 0;
+  }
+}
+
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-2);
+}
+
+.form > :not([data-half]) {
+  grid-column: 1 / -1;
 }
 
 .form__trap {
   display: none;
 }
 
-.notice {
-  position: fixed;
-  inset: auto var(--s-4) var(--s-4) auto;
-  z-index: var(--z-notice);
-  display: grid;
-  gap: var(--s-2);
-  max-width: min(var(--w-notice), calc(100vw - 2 * var(--s-4)));
-  padding: var(--s-4);
-  border: var(--b-1) solid var(--line);
-  border-radius: var(--r-1);
-  background: var(--paper);
-}
-
-.notice > * {
-  margin: 0;
-}
-
-.notice__foot {
+.form__foot {
   display: flex;
-  justify-content: end;
-  padding: 0 var(--page-edge) var(--s-4);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  padding-top: calc(var(--s-4) - var(--s-2));
+}
+
+.form__status:empty {
+  display: none;
+}
+
+/* The answer to a sent form is a field that is filled. */
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-4);
+  background: var(--sky-2);
+  animation: side var(--d-3) var(--ease-arrive) both;
+}
+
+.mascot {
+  position: absolute;
+  inset: auto auto calc(100% - var(--switch-gap)) 41vw;
+  width: var(--mascot);
+}
+
+.mascot > span {
+  display: block;
+  transform-origin: 36.8% 91.4%;
+  transition:
+    translate var(--d-2) var(--ease-arrive),
+    rotate var(--d-2) var(--ease-arrive);
+}
+
+.mascot img {
+  width: 100%;
+  height: auto;
+  transform-origin: 36.8% 91.4%;
+}
+
+.mascot .mascot__crumb {
+  position: absolute;
+  bottom: 5%;
+  left: -10%;
+  width: var(--crumb);
+}
+
+@keyframes peck {
+  0%,
+  8%,
+  16%,
+  24%,
+  100% {
+    rotate: 0deg;
+  }
+
+  4%,
+  12% {
+    rotate: -30deg;
+  }
+
+  20% {
+    rotate: -32deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot > span img {
+    animation: peck var(--d-peck) ease-in-out var(--d-5) infinite;
+  }
+}
+
+@media (width <= 860px) {
+  .mascot {
+    right: var(--edge);
+    left: auto;
+  }
+}
+
+@media (width <= 860px) {
+  .picture + .card,
+  .picture + .cases__pair .card {
+    margin-top: calc(var(--s-6) * -1);
+  }
+
+  .card[data-end] {
+    width: auto;
+    margin-left: var(--s-6);
+  }
+}
+
+@media (width <= 600px) {
+  .tile {
+    min-height: 0;
+  }
+
+  .tile .figure {
+    margin-top: 0;
+    padding-top: var(--s-2);
+  }
+
+  .card {
+    padding-bottom: 0;
+    margin-right: var(--s-4);
+  }
+
+  .card[data-end] {
+    margin-right: 0;
+    margin-left: var(--s-4);
+  }
+
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-2);
+  }
+
+  .step .display {
+    font-size: min(var(--size), (100vw - 2 * var(--edge)) / var(--fit));
+  }
+
+  .step .stack {
+    padding-top: 0;
+  }
+
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form__foot .button {
+    width: 100%;
+  }
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--sky-1);
+}
+
+.option + .option {
+  background: var(--sky-2);
+}
+
+.option__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.option__head > .role {
+  white-space: nowrap;
+}
+
+.credits {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.credits__row {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  column-gap: var(--s-4);
+  align-items: start;
+}
+
+.credits img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.618;
+  object-fit: cover;
+}
+
+.credits dl,
+.credits dl > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: var(--s-3);
+}
+
+.credits dl > div {
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+}
+
+.credits dt {
+  font-weight: bold;
+}
+
+.credits dd {
+  overflow-wrap: anywhere;
+}
+
+@media (width <= 600px) {
+  .credits__row,
+  .credits dl,
+  .credits dl > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .credits dl {
+    row-gap: var(--s-1);
+    padding-top: var(--s-2);
+  }
 }
