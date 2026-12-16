@@ -12,6 +12,7 @@ type Words = {
   title: string
   words: string
   button: string
+  case: string
   note: string
   parts: [string, string]
   // A heading for each block that has one, which the browser tests look for.
@@ -35,6 +36,7 @@ export const content: Record<Language, Words> = {
     title: 'A title',
     words: 'Neutral words that say nothing.',
     button: 'A button',
+    case: 'Case',
     note: 'A note',
     parts: ['First part', 'Second part'],
     headings: {
@@ -68,6 +70,7 @@ export const content: Record<Language, Words> = {
     title: 'Ein Titel',
     words: 'Neutrale Wörter, die nichts sagen.',
     button: 'Eine Schaltfläche',
+    case: 'Fall',
     note: 'Eine Notiz',
     parts: ['Erster Teil', 'Zweiter Teil'],
     headings: {
@@ -101,6 +104,7 @@ export const content: Record<Language, Words> = {
     title: '一個標題',
     words: '不說任何事的中性文字。',
     button: '一個按鈕',
+    case: '案例',
     note: '一則附註',
     parts: ['第一部分', '第二部分'],
     headings: {
