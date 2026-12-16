@@ -12,7 +12,7 @@ trustPolicyExclude:
   # eslint-config-next asks for ^3.
   - eslint-import-resolver-typescript@3.10.1
 overrides:
-  # drizzle-kit's old loader pins esbuild 0.18, which a development server would expose to any website.
+  # An unused loader under drizzle-kit pins esbuild 0.18, which a development server would expose to any website.
   esbuild@<0.25.0: 0.25.12
   # monaco-editor, under @payloadcms/ui, pins a version with a high advisory.
   dompurify@<3.5.0: ^3.5.0
