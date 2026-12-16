@@ -151,6 +151,8 @@ test.describe('A draft', () => {
     await expect(preview).toHaveURL(`/de/${shown}`)
     await expect(heading(preview)).toHaveText('Published title')
     await expect(line(preview, de)).toHaveCount(0)
+    const left = await page.context().cookies()
+    expect(left.find(({ name }) => name === '__prerender_bypass')).toBeUndefined()
 
     // The way out leads to this site alone.
     for (const outside of [

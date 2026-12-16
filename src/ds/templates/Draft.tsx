@@ -8,11 +8,11 @@ import type { Dictionary } from '@/i18n/en'
 export function Draft({ words }: { words: Dictionary['draft'] }) {
   const path = usePathname()
   return (
-    <p className="draft">
-      {words.text}{' '}
+    <aside className="draft">
+      <p>{words.text}</p>
       <a className="link" href={`/api/preview/leave?path=${encodeURIComponent(path)}`}>
         {words.leave}
       </a>
-    </p>
+    </aside>
   )
 }
