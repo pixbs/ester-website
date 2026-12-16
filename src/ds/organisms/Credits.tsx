@@ -17,8 +17,9 @@ export function Credits({
           <CutOut
             picture={picture}
             sizes={[
+              // A third of the text, at the ratio the credits draw a picture in.
               { below: 600, width: 100, height: 62 },
-              { width: 24, height: 15 },
+              { width: 36, height: 22 },
             ]}
           />
           <dl>

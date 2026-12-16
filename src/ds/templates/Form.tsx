@@ -14,7 +14,6 @@ export function Form(props: {
   links: NonNullable<Site['links']>
   section: FormBlock
   words: FormWords
-  first?: boolean
 }) {
   const { language, links, section, words } = props
   const { anchor, form, heading, picture, text } = section
@@ -27,10 +26,9 @@ export function Form(props: {
       id={anchor ?? undefined}
     >
       <Picture
-        first={props.first}
         frames={[
           { below: 860, width: 0, height: 0 },
-          // As tall as the form beside it, which is about this tall.
+          // As tall as the form beside it, which is about 80vw with the fields of a contact form.
           { width: 38, height: 80 },
         ]}
         picture={picture}

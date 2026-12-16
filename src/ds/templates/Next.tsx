@@ -11,6 +11,7 @@ export function Next(props: { language: Language; section: NextBlock; first?: bo
       <Picture
         first={first}
         frames={[
+          // Heights are --h-next at each width.
           { below: 860, width: 100, height: 89 },
           { width: 100, height: 50 },
         ]}

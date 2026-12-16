@@ -118,6 +118,7 @@ export function Text(props: {
         <Picture
           first={first}
           frames={[
+            // Heights are --h-3 at each width.
             { below: 860, width: 100, height: 61.8 },
             { width: 38, height: 38.2 },
           ]}

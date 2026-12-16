@@ -10,6 +10,7 @@ export function Fact({ section, first }: { section: FactBlock; first?: boolean }
       <Picture
         first={first}
         frames={[
+          // Heights are --h-2 at each width.
           { below: 860, width: 100, height: 61.8 },
           { width: 62, height: 43 },
         ]}

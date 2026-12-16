@@ -22,12 +22,11 @@ import { Topics } from './Topics'
 
 type Block = NonNullable<Page['sections']>[number]
 
-// The pictures a block draws, in the order it draws them.
+// The pictures a block draws, in the order it draws them; a form's picture is hidden on a phone, so it never leads.
 const picturesOf = (section: Block): Upload[] => {
   switch (section.blockType) {
     case 'hero':
     case 'fact':
-    case 'form':
     case 'next':
       return [section.picture]
     case 'story':
@@ -81,15 +80,7 @@ export function Section(props: {
     case 'text':
       return <Text first={first} language={language} section={section} words={words} />
     case 'form':
-      return (
-        <Form
-          first={first}
-          language={language}
-          links={links}
-          section={section}
-          words={words.form}
-        />
-      )
+      return <Form language={language} links={links} section={section} words={words.form} />
     case 'next':
       return <Next first={first} language={language} section={section} />
     case 'call':

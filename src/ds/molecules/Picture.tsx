@@ -17,8 +17,7 @@ export const uploaded = (upload: Upload) =>
     ? { alt: upload.alt ?? '', height: upload.height, src: upload.url, width: upload.width }
     : null
 
-// The width a picture is drawn at in each frame: a frame taller than the picture shows a narrow part of a wide one.
-// Frames are listed from the narrowest window; a frame of no width is one that is hidden.
+// The width a picture is drawn at in each frame from the narrowest window, as a tall frame shows part of a wide one.
 export const sizesIn = (frames: Frame[], ratio: number) =>
   frames
     .map(({ below, width, height }) => {
@@ -27,8 +26,7 @@ export const sizesIn = (frames: Frame[], ratio: number) =>
     })
     .join(', ')
 
-// A picture in a frame it fills, cut around its focal point, drifting a little as the page scrolls. The first picture
-// of a page loads ahead of the rest.
+// A picture in a frame it fills, cut around its focal point, drifting a little as the page scrolls.
 export function Picture(props: {
   picture: Upload
   frames: Frame[]

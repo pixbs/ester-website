@@ -12,6 +12,7 @@ export function Story({ section, first }: { section: StoryBlock; first?: boolean
       <Picture
         first={first}
         frames={[
+          // Heights are --h-1 at each width.
           { below: 600, width: 100, height: 112 },
           { below: 860, width: 100, height: 89 },
           { width: 100, height: 54 },
@@ -27,6 +28,7 @@ export function Story({ section, first }: { section: StoryBlock; first?: boolean
           <Picture
             first={first && !uploaded(picture)}
             frames={[
+              // Heights are --h-5 at each width.
               { below: 600, width: 100, height: 84 },
               { below: 860, width: 100, height: 61.8 },
               { width: 27, height: 27 },

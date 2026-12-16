@@ -9,21 +9,21 @@ import { Card } from '../organisms/Card'
 
 type Case = CasesBlock['items'][number]
 
+// Heights are --h-2, --h-4 and --h-5 at each width.
 const WIDE: Frame[] = [
   { below: 600, width: 100, height: 88 },
   { below: 860, width: 100, height: 61.8 },
   { width: 100, height: 43 },
 ]
-// Beside a card, a narrow picture grows as tall as the card beside it.
 const LEFT: Frame[] = [
   { below: 600, width: 100, height: 100 },
-  { below: 860, width: 38, height: 56 },
-  { width: 38, height: 40 },
+  { width: 38, height: 34 },
 ]
+// Beside the first card and the picture under it, the right picture grows as tall as both, which is about this tall.
 const RIGHT: Frame[] = [
   { below: 600, width: 100, height: 84 },
-  { below: 860, width: 62, height: 34 },
-  { width: 62, height: 34 },
+  { below: 860, width: 62, height: 56 },
+  { width: 62, height: 40 },
 ]
 
 // Pieces of work, four to a round: one wide, two side by side where the first one's card hangs, and one wide again.
