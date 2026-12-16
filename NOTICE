@@ -38,29 +38,20 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 2. Fonts
 
-The site and its admin serve four typefaces from the repository, under the
-SIL Open Font License, Version 1.1. The licence texts are in public/licenses/
-and are served with the site under /licenses/. The files, next to the layouts
-that load them, are the latin and Latin Extended subsets as Google Fonts
-served them in November 2026.
+The site serves one typeface, and the admin two more. next/font fetches each
+from Google Fonts when the site is built and serves the files from the site
+itself. All three are under the SIL Open Font License, Version 1.1. The texts
+are in public/licenses/ and are served with the site under /licenses/.
 
-Inter Tight
-Copyright 2022 The Inter Project Authors (https://github.com/rsms/inter-tight)
+Instrument Sans, on the site (licenses/instrument-sans.txt)
+Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
 
-JetBrains Mono
-Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+Inter, in the admin (licenses/inter.txt)
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
-Inter, in the admin
-Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
-
-Roboto Mono, in the admin
+Roboto Mono, in the admin (licenses/roboto-mono.txt)
 Copyright 2015 The Roboto Mono Project Authors (https://github.com/googlefonts/robotomono)
 
-The key glyphs ← → ⇧ ⌘ ⌥ ⏎, which no subset of the font holds, are a
-subset of JetBrains Mono 2.304 Regular from the project's release
-(JetBrainsMono-2.304.zip), in src/app/(frontend)/[lang]/jetbrains-mono-keys.woff2.
-It was made with fontTools 4.68.0:
-
-  pyftsubset fonts/ttf/JetBrainsMono-Regular.ttf \
-    --unicodes=U+2190,U+2192,U+21E7,U+2318,U+2325,U+23CE \
-    --no-hinting --flavor=woff2 --output-file=jetbrains-mono-keys.woff2
+One more font is in the build and reaches no browser: Roboto Regular, a file of
+@payloadcms/next, which the image code of Payload reads. Font data copyright
+Google 2011, under the Apache License, Version 2.0.

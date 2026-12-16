@@ -2,7 +2,7 @@
 
 The portfolio of Ester Xiao, climate risk analyst. In English, German and Traditional Chinese.
 
-It is in development, and shows a placeholder page until the design is final.
+It is in development.
 
 ## Built with
 
@@ -10,7 +10,7 @@ Payload CMS 4, Next.js 16 and React 19 on Vercel, with Postgres on Neon.
 
 ## Run it on your computer
 
-You need Docker, Node 22 or newer and pnpm 11.
+You need Docker, Node 24 and pnpm 11.
 
 1. Copy `.env.example` to `.env` and replace the example secrets.
 2. `docker compose up -d` starts the database.
