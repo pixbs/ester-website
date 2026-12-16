@@ -4,13 +4,13 @@ import { expect, test } from './test'
 
 const written = {
   skip: '一個新的詞',
-  form: { send: '一個新的按鈕' },
+  form: { missing: '一個新的錯誤：{list}' },
   lost: { title: '一個新的標題' },
   cookies: { analytics: { title: '一個新的問題' } },
 }
 const cleared = {
   skip: null,
-  form: { send: null },
+  form: { missing: null },
   lost: { title: null },
   cookies: { analytics: { title: null } },
 }
@@ -52,15 +52,17 @@ test('A word written in the admin stands in its language alone, and a new questi
       await guest.getByRole('button', { name: '拒絕' }).click()
     }
 
-    await guest.goto('/zh')
+    await guest.goto('/zh', { waitUntil: 'networkidle' })
     await expect(guest.getByRole('link', { name: written.skip })).toHaveCount(1)
-    await expect(guest.getByRole('button', { name: written.form.send })).toBeVisible()
+    await guest.getByRole('button', { name: '送出' }).click()
+    await expect(guest.getByText(/^一個新的錯誤：/)).toBeVisible()
     await guest.goto('/zh/nothing')
     await expect(guest.getByRole('heading', { level: 1 })).toHaveText(written.lost.title)
 
-    await guest.goto('/')
+    await guest.goto('/', { waitUntil: 'networkidle' })
     await expect(guest.getByRole('link', { name: 'Skip to content' })).toHaveCount(1)
-    await expect(guest.getByRole('button', { name: 'Send' })).toBeVisible()
+    await guest.getByRole('button', { name: 'Send' }).click()
+    await expect(guest.getByText(/^Fill in:/)).toBeVisible()
     await guest.goto('/de/nothing')
     await expect(guest.getByRole('heading', { level: 1 })).toHaveText(
       'Diese Seite ist davongeflogen',
