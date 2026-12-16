@@ -86,7 +86,7 @@ const drawn = (upload: Upload) =>
     ? { alt: upload.alt, height: upload.height, url: upload.url, width: upload.width }
     : null
 
-// The cut of a picture that a shared link shows, or null where there is none.
+// A shared link asks for one size, so only a picture with that cut is offered.
 export const forSharing = (upload: null | number | Media | undefined) => {
   if (!upload || typeof upload !== 'object') return null
   const cut = upload.variants?.share

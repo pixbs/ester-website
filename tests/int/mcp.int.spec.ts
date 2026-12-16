@@ -206,6 +206,18 @@ describe('MCP', () => {
       data: { title: 'Page' },
     })
     expect(draft.result?.isError, said(draft)).toBeFalsy()
+
+    // English is published only with an English description, and the German one does not count for it.
+    const publish = (data: object) =>
+      call('updateDocument', {
+        slug: 'pages',
+        id: made.id,
+        locale: 'en',
+        data: { title: 'Page', _status: 'published', ...data },
+      })
+    expect((await publish({})).result?.isError).toBe(true)
+    const english = await publish({ description: 'A sentence.' })
+    expect(english.result?.isError, said(english)).toBeFalsy()
   })
 
   it('writes the menu of Site in German alone, and leaves the English menu and foot as they are', async () => {

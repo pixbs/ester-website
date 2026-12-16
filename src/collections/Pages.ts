@@ -59,7 +59,7 @@ export const Pages: CollectionConfig = {
     `- The page with the slug "${HOME}" is the first page, at /.`,
     '- A page starts with a hero or a title block; without one its title is shown. A fact follows a title.',
     '- Use each block for what its name says, and leave out what there is no fact for.',
-    '- searchTitle and description are for search results and shared links: no two pages share either, in any language.',
+    '- searchTitle and description are for search results and shared links: no two pages share either, in any language. The first page needs a searchTitle, or its title in results is the bare name.',
     `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
   ),
   fields: [

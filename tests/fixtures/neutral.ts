@@ -93,7 +93,7 @@ const fields = (language: Language) =>
     { blockType: 'textarea', name: 'message', label: labels[language][1], required: true },
   ] as NonNullable<Form['fields']>
 
-// The smallest picture there is.
+// The smallest picture there is, and a whole one, since its cut for shared links is made from it.
 const dot = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
   'base64',
