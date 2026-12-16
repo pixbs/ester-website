@@ -2,7 +2,7 @@ import { useId } from 'react'
 
 import type { FormField } from '@/blocks/form/view'
 
-// One field of a form. Its label lies in it, and moves up once something is written. A fault is named beside it.
+// One field of a form. Its label lies in it, and moves up once something is written.
 export function Field(props: { field: FormField; fault?: string; choose: string }) {
   const { field, fault } = props
   const id = useId()

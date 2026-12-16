@@ -122,7 +122,8 @@ export function Form(props: {
           </div>
         </form>
       )}
-      <div className="form__status" role="status">
+      {/* Once sent, focus reads the answer, so it is not said a second time. */}
+      <div className="form__status" role={state === 'sent' ? undefined : 'status'}>
         {state === 'sent' ? (
           <div className="done" ref={answer} tabIndex={-1}>
             <p className="title">{words.sentTitle}</p>

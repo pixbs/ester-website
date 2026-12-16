@@ -25,13 +25,14 @@ export function CookieSettings(props: {
   // Once it closes, focus goes back to what opened it, or, where that is gone with the answer, near it.
   useEffect(() => {
     if (open) {
+      // Kept once per opening, and never from inside the dialog, so that running twice changes nothing.
       const from = document.activeElement
-      if (from) opener.current = { from, keyboard: from.matches(':focus-visible') }
+      if (from && !opener.current && !dialog.current?.contains(from))
+        opener.current = { from, keyboard: from.matches(':focus-visible') }
       dialog.current?.showModal()
     } else {
       dialog.current?.close()
-      if (opener.current)
-        focusBack(opener.current.from, opener.current.from, opener.current.keyboard)
+      if (opener.current?.keyboard) focusBack(opener.current.from, opener.current.from)
       opener.current = null
     }
   }, [open])

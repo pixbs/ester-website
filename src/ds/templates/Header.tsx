@@ -37,7 +37,11 @@ export function Header(props: {
       <header
         className="header"
         // An open menu would lie over what focus moves on to.
-        onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(false)}
+        onBlur={(event) =>
+          document.hasFocus() &&
+          !event.currentTarget.contains(event.relatedTarget) &&
+          setOpen(false)
+        }
       >
         <a className="link header__name" href={toAddress(language, '/')}>
           {name}

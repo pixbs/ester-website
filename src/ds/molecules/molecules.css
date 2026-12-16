@@ -320,8 +320,15 @@
   pointer-events: none;
 }
 
+.check {
+  position: relative;
+}
+
 .check .fault {
-  margin-left: auto;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
   font: var(--f-note);
   font-weight: bold;
 }

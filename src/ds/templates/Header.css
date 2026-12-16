@@ -23,6 +23,11 @@
   clip-path: inset(50%);
 }
 
+/* What the skip link leads to takes focus only so that every reader starts there. */
+#content:focus {
+  outline: 0;
+}
+
 .header__name {
   font: var(--f-role);
 }

@@ -21,7 +21,7 @@ export function CookieBanner(props: {
   const banner = useRef<HTMLElement>(null)
   const before = useRef<HTMLElement>(null)
 
-  // While it is open, what focus reaches is scrolled clear of it, and the foot of the page can rise above it.
+  // The banner lies over the foot of the window, so the page needs to know how much of it is covered.
   useEffect(() => {
     const root = document.documentElement
     if (!open || !banner.current) return
@@ -40,12 +40,12 @@ export function CookieBanner(props: {
       before.current = relatedTarget
   }
 
-  // An answer closes the banner, and focus that was in it goes back where it came from.
+  // The answer makes the banner inert, which would leave focus nowhere; a click leaves the page as it is.
   function answer(then: () => void, event: MouseEvent) {
     const here = banner.current
     then()
-    // A press of a key shows where focus went; a click leaves the page where it is.
-    if (here?.contains(document.activeElement)) focusBack(before.current, here, event.detail === 0)
+    if (event.detail === 0 && here?.contains(document.activeElement))
+      focusBack(before.current, here)
   }
 
   return (

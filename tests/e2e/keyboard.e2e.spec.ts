@@ -218,7 +218,7 @@ test.describe('With the keyboard alone', () => {
         const box = (await link.boundingBox())!
         const x = box.x + box.width / 2
         const middle = box.y + box.height / 2
-        for (const y of [middle - 11.5, middle + 11.5])
+        for (const y of [middle - 11.9, middle + 11.9])
           expect(await hits(link, x, y), `${await link.textContent()} at ${y - middle}`).toBe(true)
       }
     })
@@ -228,16 +228,26 @@ test.describe('The cookie question with the keyboard alone', () => {
   test.use({ asked: true })
   test.skip(!process.env.NEXT_PUBLIC_POSTHOG_KEY, 'Nothing asks without statistics.')
 
-  test('lets focus be seen above it, and gives focus back once answered', async ({ page }) => {
+  for (const size of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ])
+    test(`lets focus be seen above it, at ${size.width}`, async ({ page }) => {
+      await page.setViewportSize(size)
+      await page.goto('/', { waitUntil: 'networkidle' })
+      for (const name of ['A page', 'Back to top']) {
+        const link = page.getByRole('contentinfo').getByRole('link', { name })
+        await link.focus()
+        const box = (await link.boundingBox())!
+        for (const y of [box.y + 1, box.y + box.height - 1])
+          expect(await hits(link, box.x + box.width / 2, y), name).toBe(true)
+      }
+    })
+
+  test('gives focus back once answered', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     const top = page.getByRole('link', { name: 'Back to top' })
-    for (const name of ['A page', 'Back to top']) {
-      const link = page.getByRole('contentinfo').getByRole('link', { name })
-      await link.focus()
-      const box = (await link.boundingBox())!
-      expect(await hits(link, box.x + box.width / 2, box.y + box.height / 2), name).toBe(true)
-    }
-
+    await top.focus()
     await page.keyboard.press('Tab')
     await expect(page.getByRole('button', { name: 'Accept' })).toBeFocused()
     await page.keyboard.press('Tab')

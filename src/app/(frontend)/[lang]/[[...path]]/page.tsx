@@ -97,6 +97,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
       <Header language={language} menu={site.menu} name={site.name} slug={slug} words={t} />
       <main
         id="content"
+        tabIndex={-1}
         lang={page && page.language !== language ? tags[page.language] : undefined}
       >
         {!hero && first?.blockType !== 'title' && <Title heading={title} />}
