@@ -41,7 +41,7 @@ Publishing and taking back
 - Pages have drafts: draft true saves without publishing, and data._status "published" publishes the language written.
 - To take a language of a page off the site: updateDocument in that locale with data {"_status":"draft"} and without draft. Its words stay, to be published again.
 - An earlier state comes back with findVersions (where parent equals the page's id), findVersionByID and restoreVersion. A restore brings back every language as it was then: pick a version that holds them all, or write the correction instead.
-- Nothing is deleted over MCP. Media, forms and Site keep no versions: correct them by writing again.`
+- Nothing is deleted over MCP. Media, forms, Site and Words keep no versions: correct them by writing again.`
 
 // What an agent reads with a collection's schema: how to write, then that collection's own lines.
 export const forAgents = (...lines: string[]) => [writing, lines.join('\n')].join('\n\n')
@@ -154,8 +154,8 @@ const explainUpload: typeof describeBlocks = ({ response, toolName }) => {
 // What a client reads when it connects, before any tool.
 const start = `This server fills one website in English (en), German (de) and Traditional Chinese (zh).
 
-1. getConfigInfo names what there is. Read getCollectionSchema of media, forms and pages, and getGlobalSchema of site, before writing them: each brings the rules for it.
-2. Pictures first, into media; then the forms; then the pages, English first and published; then site, which holds the name, the links, the menu, the foot and the mascot.
+1. getConfigInfo names what there is. Read getCollectionSchema of media, forms and pages, and getGlobalSchema of site and words, before writing them: each brings the rules for it.
+2. Pictures first, into media; then the forms; then the pages, English first and published; then site, which holds the name, the links, the menu, the foot and the mascot. Words holds the words of the interface, and is written only to change one.
 3. The page with the slug "home" is the first page, at /.`
 
 // Every built-in tool by name; the MCP test fails if Payload adds one that these leave open.
