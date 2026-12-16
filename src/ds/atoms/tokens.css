@@ -1,9 +1,8 @@
 /* The only file that holds raw values. Everything else refers to these by name. Lengths follow one series, 8 13 21 34
    55 89 144 at a window 1440 wide, and grow with the window. */
 
-/* While the face loads, stand-ins sized to its widths keep a title in the same lines. Next.js names its own stand-in
-   for the normal width "Instrument Sans Fallback", on Arial; the condensed bold joins that family. Arial's metric twins
-   stand in on Linux, Roboto on Android. */
+/* Stand-ins sized to the face, the condensed bold joining the one Next.js makes for the normal width, keep a title in
+   the same lines while the face loads, on Windows, Apple systems, Linux and Android. */
 @font-face {
   font-family: 'Instrument Sans Fallback';
   src:
