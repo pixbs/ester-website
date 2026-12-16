@@ -3,7 +3,7 @@ import 'server-only'
 import config from '@payload-config'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { draftMode, headers } from 'next/headers'
-import { getPayload, type User } from 'payload'
+import { getPayload, type Payload, type User } from 'payload'
 import { cache } from 'react'
 
 import type { Upload } from '@/ds/molecules/Picture'
@@ -99,6 +99,21 @@ export const forSharing = (upload: null | number | Media | undefined) => {
     : null
 }
 
+// A page not written in a language is shown in English there, so the privacy page is read as English is, and one
+// that is not published leads nowhere.
+async function getPrivacy(payload: Payload) {
+  const { privacy } = await payload.findGlobal({
+    slug: 'site',
+    depth: 1,
+    locale: languages[0],
+    select: { privacy: true },
+    populate: { pages: { slug: true } },
+    ...site,
+  })
+  if (typeof privacy !== 'object' || !privacy) return null
+  return privacy.slug === HOME ? '/' : `/${privacy.slug}`
+}
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
@@ -126,6 +141,7 @@ export const getSite = unstable_cache(
       links: links ?? [],
       menu: menu ?? [],
       foot: foot ?? [],
+      privacy: await getPrivacy(payload),
       share: forSharing(share),
       mascot: {
         figure: drawn(mascot?.figure),

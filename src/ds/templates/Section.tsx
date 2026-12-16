@@ -1,8 +1,9 @@
-import type { Language } from '@/i18n/address'
+import { type Language, toAddress } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 import type { Page, Site } from '@/payload-types'
 
 import { type Upload, uploaded } from '../molecules/Picture'
+import { Privacy } from '../molecules/Privacy'
 
 import { Answers } from './Answers'
 import { Call } from './Call'
@@ -50,12 +51,13 @@ export const firstPictured = (sections: Block[]) =>
 export function Section(props: {
   language: Language
   links: NonNullable<Site['links']>
+  privacy: null | string
   section: Block
   title: string
   words: Dictionary
   first?: boolean
 }) {
-  const { language, links, section, title, words, first } = props
+  const { language, links, privacy, section, title, words, first } = props
   switch (section.blockType) {
     case 'hero':
       return <Hero first={first} language={language} section={section} />
@@ -80,7 +82,15 @@ export function Section(props: {
     case 'text':
       return <Text first={first} language={language} section={section} words={words} />
     case 'form':
-      return <Form language={language} links={links} section={section} words={words.form} />
+      return (
+        <Form
+          language={language}
+          links={links}
+          privacy={<Privacy href={privacy && toAddress(language, privacy)} label={words.privacy} />}
+          section={section}
+          words={words.form}
+        />
+      )
     case 'next':
       return <Next first={first} language={language} section={section} />
     case 'call':

@@ -8,6 +8,7 @@ const zh: Dictionary = {
   menu: '選單',
   skip: '跳到主要內容',
   contents: '本頁內容',
+  privacy: '您的資料會如何處理',
   top: '回到頂端',
   form: {
     send: '送出',

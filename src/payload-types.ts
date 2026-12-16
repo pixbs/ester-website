@@ -1708,6 +1708,10 @@ export interface Site {
       }[]
     | null;
   /**
+   * The page on what happens to data, linked beside every form and in the cookie question. Without it, no link.
+   */
+  privacy?: (number | null) | Page;
+  /**
    * The picture of a shared link for a page without its own, cut to 1200 by 630.
    */
   share?: (number | null) | Media;
@@ -1765,6 +1769,10 @@ export interface Word {
    * The heading of the contents beside a long text. Empty: “On this page”
    */
   contents?: string | null;
+  /**
+   * The link to the privacy page, beside every form and in the cookie question. Empty: “What happens to your data”
+   */
+  privacy?: string | null;
   /**
    * The last link at the foot. Empty: “Back to top”
    */
@@ -1976,6 +1984,7 @@ export interface SiteSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  privacy?: T;
   share?: T;
   mascot?:
     | T
@@ -2000,6 +2009,7 @@ export interface WordsSelect<T extends boolean = true> {
   menu?: T;
   skip?: T;
   contents?: T;
+  privacy?: T;
   top?: T;
   form?:
     | T

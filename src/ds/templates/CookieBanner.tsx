@@ -15,6 +15,7 @@ export function CookieBanner(props: {
   onDecline: () => void
   onSettings: () => void
   open: boolean
+  privacy?: ReactNode
   text: string
   title: string
   words: { accept: string; decline: string; settings: string }
@@ -73,6 +74,7 @@ export function CookieBanner(props: {
         <button className="link" onClick={props.onSettings} type="button">
           {words.settings}
         </button>
+        {props.privacy}
       </div>
     </section>
   )

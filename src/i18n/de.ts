@@ -8,6 +8,7 @@ const de: Dictionary = {
   menu: 'Menü',
   skip: 'Zum Inhalt springen',
   contents: 'Auf dieser Seite',
+  privacy: 'Was mit Ihren Daten geschieht',
   top: 'Nach oben',
   form: {
     send: 'Senden',

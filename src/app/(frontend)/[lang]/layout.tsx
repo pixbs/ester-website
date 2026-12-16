@@ -7,9 +7,10 @@ import { Consent } from '@/consent/Consent'
 import { getEditor, getSite, getSpoken } from '@/data/pages'
 import { theme } from '@/ds/atoms/browser'
 import { Motion } from '@/ds/atoms/Motion'
+import { Privacy } from '@/ds/molecules/Privacy'
 import { Paper } from '@/ds/atoms/Paper'
 import { Draft } from '@/ds/templates/Draft'
-import { hasLanguage, languages, origin, tags } from '@/i18n/address'
+import { hasLanguage, languages, origin, tags, toAddress } from '@/i18n/address'
 import { Speak } from '@/i18n/Spoken'
 import { wordsOf } from '@/i18n/words'
 
@@ -46,6 +47,12 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
           <Consent
             crumb={site?.mascot.crumb}
             figure={site?.mascot.figure}
+            privacy={
+              <Privacy
+                href={site?.privacy ? toAddress(language, site.privacy) : null}
+                label={dictionary.privacy}
+              />
+            }
             entries={entries}
             version={version}
             words={dictionary.consent}

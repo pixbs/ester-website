@@ -15,6 +15,7 @@ export function CookieSettings(props: {
   onClose: () => void
   onSave: (on: string[]) => void
   open: boolean
+  privacy?: ReactNode
   words: Record<'always' | 'close' | 'kept' | 'needed' | 'save' | 'settings', string>
 }) {
   const { entries, open, words } = props
@@ -79,6 +80,7 @@ export function CookieSettings(props: {
         </div>
         <div className="settings__foot">
           <Button onClick={() => props.onSave(on)}>{words.save}</Button>
+          {props.privacy}
         </div>
       </div>
     </dialog>

@@ -116,6 +116,7 @@ afterAll(async () => {
         links: [],
         menu: [],
         foot: [],
+        privacy: null,
         share: null,
         mascot: { figure: null, crumb: null, clouds: null },
       },

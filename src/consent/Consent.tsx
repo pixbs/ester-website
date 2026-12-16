@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { type ReactNode, useEffect, useState } from 'react'
 
 import { CookieBanner } from '@/ds/templates/CookieBanner'
 import { CookieSettings } from '@/ds/templates/CookieSettings'
@@ -20,6 +20,7 @@ const all = registry.map(({ id }) => id)
 export function Consent(props: {
   crumb: Upload
   figure: Upload
+  privacy: ReactNode
   entries: Entry<string>[]
   version: string
   words: Dictionary['consent']
@@ -61,6 +62,7 @@ export function Consent(props: {
         onDecline={() => answer([])}
         onSettings={openSettings}
         open={asking}
+        privacy={props.privacy}
         text={first.purpose}
         title={first.title}
         words={words}
@@ -76,6 +78,7 @@ export function Consent(props: {
           onClose={() => setOpen(false)}
           onSave={answer}
           open={open}
+          privacy={props.privacy}
           words={words}
         >
           {mascot}
