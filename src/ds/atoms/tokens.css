@@ -113,6 +113,8 @@
   --tick: 1.5rem;
   --arrow: 1rem;
   --mark: 2.5rem;
+  /* the least a pointer has to hit */
+  --target: 1.5rem;
 
   /* the first screen */
   --unit: min(1vw, 1.6vh);

@@ -11,6 +11,23 @@
   font: var(--f-link);
 }
 
+/* Seen only while it holds focus. */
+.skip {
+  position: absolute;
+  top: var(--s-2);
+  left: var(--edge);
+  z-index: 5;
+}
+
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+/* What the skip link leads to takes focus only so that every reader starts there. */
+#content:focus {
+  outline: 0;
+}
+
 .header__name {
   font: var(--f-role);
 }

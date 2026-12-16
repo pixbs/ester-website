@@ -6,6 +6,7 @@ const de: Dictionary = {
   links: 'Links',
   main: 'Hauptmenü',
   menu: 'Menü',
+  skip: 'Zum Inhalt springen',
   contents: 'Auf dieser Seite',
   top: 'Nach oben',
   form: {
@@ -18,6 +19,8 @@ const de: Dictionary = {
     limited: 'Zu viele Nachrichten von hier. Versuchen Sie es in einer Stunde erneut.',
     failed: 'Die Nachricht wurde nicht gesendet. Versuchen Sie es erneut.',
     choose: 'Auswählen',
+    required: 'Pflichtfeld',
+    incomplete: 'Unvollständig',
   },
   lost: {
     title: 'Diese Seite ist davongeflogen',

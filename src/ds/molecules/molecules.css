@@ -4,6 +4,15 @@
   display: inline-block;
 }
 
+/* Room to hit that is not seen, so a short line of words is still a target large enough. */
+.link::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: max(100%, var(--target));
+  translate: 0 -50%;
+}
+
 .link::after {
   content: '';
   position: absolute;
@@ -297,6 +306,25 @@
 
 .field [aria-invalid] + label {
   right: calc(var(--mark) + var(--s-1));
+}
+
+/* The fault in words, in the corner the label leaves free, so that nothing moves. */
+.field .fault {
+  position: absolute;
+  top: var(--label-up);
+  right: calc(var(--mark) + var(--s-3));
+  font: var(--f-note);
+  font-weight: bold;
+  line-height: var(--lh-flat);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* Beside a box to tick, the words go before its mark. */
+.check .fault {
+  margin-left: auto;
+  font: var(--f-note);
+  font-weight: bold;
 }
 
 .field textarea {

@@ -74,3 +74,29 @@
     display: none;
   }
 }
+
+/* Focus is never scrolled under the banner, and the foot of the page can rise above it. */
+:root {
+  scroll-padding-bottom: var(--banner-room);
+}
+
+body {
+  padding-bottom: var(--banner-room);
+}
+
+@media (width <= 600px) {
+  :root {
+    scroll-padding-bottom: calc(var(--banner-room) + var(--banner-sky));
+  }
+
+  body {
+    padding-bottom: calc(var(--banner-room) + var(--banner-sky));
+  }
+}
+
+/* Paper has no banner to make room for. */
+@media print {
+  body {
+    padding-bottom: 0;
+  }
+}

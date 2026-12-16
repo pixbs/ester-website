@@ -6,6 +6,7 @@ const zh: Dictionary = {
   links: '連結',
   main: '主選單',
   menu: '選單',
+  skip: '跳到主要內容',
   contents: '本頁內容',
   top: '回到頂端',
   form: {
@@ -18,6 +19,8 @@ const zh: Dictionary = {
     limited: '訊息過多，請於一小時後再試。',
     failed: '訊息未能送出，請再試一次。',
     choose: '請選擇',
+    required: '必填',
+    incomplete: '不完整',
   },
   lost: {
     title: '這個頁面飛走了',
