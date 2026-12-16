@@ -6,6 +6,10 @@ import { anchor, heading, preview } from '@/fields/block'
 export const Entries: Block = {
   slug: 'entries',
   interfaceName: 'EntriesBlock',
+  custom: {
+    forAgents:
+      'Events one under the other, each with a title, when or where, and a few sentences, such as education or talks.',
+  },
   labels: { singular: 'Entries', plural: 'Entries' },
   admin: preview('entries'),
   fields: [

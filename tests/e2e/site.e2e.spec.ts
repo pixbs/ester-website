@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 
+import { content, languages } from '../fixtures/content'
 import { expect, test } from './test'
 
 const homes = [
@@ -59,18 +60,29 @@ test.describe('The site', () => {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })
 
-  test('draws every block with neutral words, and passes the accessibility check', async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/every-block')
-    for (const name of ['Topics', 'Cases', 'Roles', 'Lists', 'Entries', 'Story', 'Form', 'Closing'])
-      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
-    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    const part = await page.getByRole('link', { name: 'Second part' }).getAttribute('href')
-    await expect(page.locator(`[id="${part?.slice(1)}"]`)).toHaveText('Second part')
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-  })
+  for (const language of languages)
+    test(`draws every block in ${language} with what an agent wrote over the MCP, and passes the accessibility check`, async ({
+      page,
+    }) => {
+      const words = content[language]
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(`${language === 'en' ? '' : `/${language}`}/every-block`)
+      const { next, ...headings } = words.headings
+      for (const name of [...Object.values(headings), words.name])
+        await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible()
+      await expect(page.getByText(next, { exact: true })).toBeVisible()
+      await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+      const part = await page.getByRole('link', { name: words.parts[1] }).getAttribute('href')
+      await expect(page.locator(`[id="${part?.slice(1)}"]`)).toHaveText(words.parts[1])
+      for (const label of Object.values(words.labels))
+        await expect(page.locator('#form').getByLabel(label)).toBeAttached()
+      await expect(page.getByRole('button', { name: words.send })).toBeVisible()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+      await page.goto(`${language === 'en' ? '' : `/${language}`}/a-title`)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(words.title)
+      await expect(page.getByText('1,000')).toBeVisible()
+    })
 
   test('loads the first picture of a page ahead, and no other', async ({ page }) => {
     await page.goto('/every-block')

@@ -6,6 +6,10 @@ import { button, percent, picture, preview } from '@/fields/block'
 export const Hero: Block = {
   slug: 'hero',
   interfaceName: 'HeroBlock',
+  custom: {
+    forAgents:
+      'The first screen of the site, and only as the first block of a page: a heading of one or two short lines, a few sentences, a person or a thing cut out of its ground, and one button. The block after it slides over it.',
+  },
   admin: preview('hero'),
   fields: [
     {

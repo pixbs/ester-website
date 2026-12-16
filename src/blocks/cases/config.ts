@@ -6,6 +6,10 @@ import { anchor, heading, picture, preview, url } from '@/fields/block'
 export const Cases: Block = {
   slug: 'cases',
   interfaceName: 'CasesBlock',
+  custom: {
+    forAgents:
+      'Pieces of work, each with a picture, a few sentences and a link to its page; four make one round of wide and narrow ones.',
+  },
   labels: { singular: 'Cases', plural: 'Cases' },
   admin: preview('cases'),
   fields: [
@@ -20,7 +24,7 @@ export const Cases: Block = {
       fields: [
         { name: 'title', type: 'text', required: true },
         { name: 'text', type: 'textarea' },
-        url(),
+        url({ description: 'Where the piece of work is told; a page of this site starts with /.' }),
         picture(),
       ],
     },

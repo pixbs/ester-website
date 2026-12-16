@@ -6,6 +6,10 @@ import { preview } from '@/fields/block'
 export const Title: Block = {
   slug: 'title',
   interfaceName: 'TitleBlock',
+  custom: {
+    forAgents:
+      'The head of a page that has no hero: its title on a field of colour. A fact may follow it.',
+  },
   admin: preview('title'),
   fields: [
     {
@@ -18,6 +22,9 @@ export const Title: Block = {
       type: 'select',
       required: true,
       defaultValue: '2',
+      admin: {
+        description: 'The colour, from dark to pale: 1 blue, 2 sky, 3 light sky, 4 pale sky.',
+      },
       options: [
         { label: 'Blue', value: '1' },
         { label: 'Sky', value: '2' },

@@ -6,6 +6,10 @@ import { picture, url } from '@/fields/block'
 export const Credits: Block = {
   slug: 'credits',
   interfaceName: 'CreditsBlock',
+  custom: {
+    forAgents:
+      'Within running text: each picture by someone else, with what its licence asks to be said.',
+  },
   fields: [
     {
       name: 'items',
