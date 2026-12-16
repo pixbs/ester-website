@@ -1,55 +1,81 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import { Button } from '@/ds/molecules/Button'
+import { CookieBanner } from '@/ds/templates/CookieBanner'
+import { CookieSettings } from '@/ds/templates/CookieSettings'
+import { Mascot } from '@/ds/organisms/Mascot'
+import type { Upload } from '@/ds/molecules/Picture'
 import type { Language } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 
 import { Analytics, isSetUp } from './Analytics'
 import { decide, useChoice } from './choice'
 import { registry } from './registry'
+import { onSettings, openSettings } from './Settings'
 
-// Asks once, and stays at the foot of the page so that the answer can be changed. Until statistics are set up it
-// shows nothing.
-export function Consent(props: { language: Language; words: Dictionary['consent'] }) {
-  const { language, words } = props
+const all = registry.map(({ id }) => id)
+
+// Asks once, and opens again from the foot of the page so that the answer can be changed. Until statistics are set up
+// it shows nothing.
+export function Consent(props: {
+  crumb: Upload
+  figure: Upload
+  language: Language
+  words: Dictionary['consent']
+}) {
+  const { crumb, figure, language, words } = props
   const choice = useChoice()
   const [open, setOpen] = useState(false)
+  // Each opening starts from the saved answer, not from switches left unsaved.
+  const [opened, setOpened] = useState(0)
+  useEffect(
+    () =>
+      onSettings(() => {
+        setOpened((times) => times + 1)
+        setOpen(true)
+      }),
+    [],
+  )
   if (!isSetUp || choice === undefined) return null
 
   const answer = (on: string[]) => {
     decide(on)
     setOpen(false)
   }
+  const mascot = <Mascot crumb={crumb} figure={figure} />
+  const [first] = registry
   return (
     <>
       <Analytics />
-      {choice && !open ? (
-        <div className="notice__foot">
-          <Button onClick={() => setOpen(true)} quiet>
-            {words.settings}
-          </Button>
-        </div>
-      ) : (
-        <section aria-label={words.settings} className="notice">
-          {registry.map(({ id, title, purpose, details }) => (
-            <div key={id}>
-              <h2 className="heading">{title[language]}</h2>
-              <p>{purpose[language]}</p>
-              <p>{details[language]}</p>
-            </div>
-          ))}
-          <div className="bar">
-            <Button onClick={() => answer([])} quiet>
-              {words.decline}
-            </Button>
-            <Button onClick={() => answer(registry.map(({ id }) => id))} quiet>
-              {words.accept}
-            </Button>
-          </div>
-        </section>
-      )}
+      <CookieBanner
+        label={words.settings}
+        onAccept={() => answer(all)}
+        onDecline={() => answer([])}
+        onSettings={openSettings}
+        open={!choice && !open}
+        text={first.purpose[language]}
+        title={first.title[language]}
+        words={words}
+      >
+        {mascot}
+      </CookieBanner>
+      <CookieSettings
+        entries={registry.map(({ id, details, purpose, title }) => ({
+          id,
+          details: details[language],
+          purpose: purpose[language],
+          title: title[language],
+        }))}
+        key={opened}
+        on={choice?.on ?? []}
+        onClose={() => setOpen(false)}
+        onSave={answer}
+        open={open}
+        words={words}
+      >
+        {mascot}
+      </CookieSettings>
     </>
   )
 }
