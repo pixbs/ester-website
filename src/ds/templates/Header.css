@@ -16,7 +16,7 @@
   position: absolute;
   top: var(--s-2);
   left: var(--edge);
-  z-index: 5;
+  z-index: var(--z-skip);
 }
 
 .skip:not(:focus) {
