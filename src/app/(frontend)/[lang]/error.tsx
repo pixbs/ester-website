@@ -4,18 +4,15 @@ import { usePathname } from 'next/navigation'
 
 import { Lost } from '@/ds/templates/Lost'
 import { fromAddress, toAddress } from '@/i18n/address'
-import de from '@/i18n/de'
-import en from '@/i18n/en'
-import zh from '@/i18n/zh'
+import { useSpoken } from '@/i18n/Spoken'
 
-const words = { en: en.error, de: de.error, zh: zh.error }
-
-// Whatever failed, this page needs nothing that may have failed with it: its words come along, and it has no pictures.
+// Whatever failed, this page needs nothing that may have failed with it: the frame's words or the code's, and no pictures.
 export default function Failed({ retry }: { retry: () => void }) {
   const { language } = fromAddress(usePathname())
+  const words = useSpoken(language).error
   return (
     <>
-      <title>{words[language].title}</title>
+      <title>{words.title}</title>
       <Lost
         clouds={null}
         code="500"
@@ -23,7 +20,7 @@ export default function Failed({ retry }: { retry: () => void }) {
         figure={null}
         home={toAddress(language, '/')}
         onRetry={retry}
-        words={words[language]}
+        words={words}
       />
     </>
   )

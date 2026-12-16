@@ -3,6 +3,8 @@ import { getAuthorizedMCP } from '@payloadcms/plugin-mcp/internal'
 import { createPayloadRequest, getPayload, handleEndpoints, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 
+import { registry, version } from '@/consent/registry'
+import { code, wordsOf } from '@/i18n/words'
 import type { User } from '@/payload-types'
 
 import { lexical } from '../fixtures/neutral'
@@ -20,7 +22,7 @@ const admin = key('mcp-admin')
 const content = key('mcp-content')
 const slug = 'mcp-seite'
 const rule = 'MCP, a rule only the admin holds.'
-const exposed = ['forms', 'media', 'pages', 'site']
+const exposed = ['forms', 'media', 'pages', 'site', 'words']
 
 type Answer = {
   status: number
@@ -108,7 +110,7 @@ afterAll(async () => {
 })
 
 describe('MCP', () => {
-  it('gives Pages, Media, Forms and Site alone, to the admin too, and no tool that deletes', async () => {
+  it('gives Pages, Media, Forms, Site and Words alone, to the admin too, and no tool that deletes', async () => {
     for (const headers of [admin, content]) {
       const req = await createPayloadRequest({ payload, req: { headers: new Headers(headers) } })
       const { items } = await getAuthorizedMCP({ overrideAccess: false, req })
@@ -127,7 +129,7 @@ describe('MCP', () => {
       expect(tools).toContain('updateDocument')
       expect(tools).not.toContain('deleteDocuments')
       expect(said(await call('getConfigInfo', {}, headers))).toBe(
-        'Collections: pages, media, forms\nGlobals: site',
+        'Collections: pages, media, forms\nGlobals: site, words',
       )
     }
 
@@ -258,6 +260,53 @@ describe('MCP', () => {
       menu: [{ label: 'Ein Teil', url: '/#teil' }],
       foot: [],
     })
+  })
+
+  it('writes a word of each group in German alone, and the question it changes is asked anew', async () => {
+    const [{ id }] = registry
+    const data = {
+      menu: 'Menü!',
+      form: { send: 'Abschicken!' },
+      lost: { title: 'Weg!' },
+      consent: { accept: 'Ja!' },
+      cookies: { [id]: { title: 'Statistik!' } },
+    }
+    try {
+      const answer = await call('updateGlobal', { slug: 'words', locale: 'de', data })
+      expect(answer.result?.isError, said(answer)).toBeFalsy()
+      const written = await payload.findGlobal({
+        slug: 'words',
+        depth: 0,
+        fallbackLocale: false,
+        locale: 'all',
+        overrideAccess: true,
+      })
+      const [de, en] = [wordsOf(written, 'de'), wordsOf(written, 'en')]
+      expect([de.dictionary.menu, de.dictionary.form.send, de.dictionary.lost.title]).toEqual([
+        'Menü!',
+        'Abschicken!',
+        'Weg!',
+      ])
+      expect([de.dictionary.consent.accept, de.entries[0].title]).toEqual(['Ja!', 'Statistik!'])
+      expect(en.dictionary).toEqual(code.en)
+      expect(en.entries[0].title).toBe(registry[0].title.en)
+      expect(en.version).not.toBe(version)
+    } finally {
+      await payload.updateGlobal({
+        slug: 'words',
+        data: {
+          menu: null,
+          form: { send: null },
+          lost: { title: null },
+          consent: { accept: null },
+          cookies: { [id]: { title: null } },
+        },
+        depth: 0,
+        fallbackLocale: false,
+        locale: 'de',
+        overrideAccess: true,
+      })
+    }
   })
 
   it('takes a file of 3 MB inline, and a larger one by address from the allowed host alone', async () => {

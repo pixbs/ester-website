@@ -206,10 +206,12 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'de' | 'zh') | ('en' | 'de' | 'zh')[];
   globals: {
     site: Site;
+    words: Word;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     site: SiteSelect<false> | SiteSelect<true>;
+    words: WordsSelect<false> | WordsSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: 'en' | 'de' | 'zh';
@@ -1731,6 +1733,203 @@ export interface Site {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "words".
+ */
+export interface Word {
+  id: number;
+  /**
+   * The sentence of the first page while it has no page. Empty: “A new website is on its way.”
+   */
+  soon?: string | null;
+  /**
+   * The list of languages in the menu, as a screen reader names it. Empty: “Languages”
+   */
+  languages?: string | null;
+  /**
+   * The links at the foot, as a screen reader names them. Empty: “Links”
+   */
+  links?: string | null;
+  /**
+   * The menu, as a screen reader names it. Empty: “Main menu”
+   */
+  main?: string | null;
+  /**
+   * The button that opens the menu on a phone. Empty: “Menu”
+   */
+  menu?: string | null;
+  /**
+   * The first link of a page, seen when moving with the keyboard. Empty: “Skip to content”
+   */
+  skip?: string | null;
+  /**
+   * The heading of the contents beside a long text. Empty: “On this page”
+   */
+  contents?: string | null;
+  /**
+   * The last link at the foot. Empty: “Back to top”
+   */
+  top?: string | null;
+  /**
+   * Every form: its button, its answers and its faults.
+   */
+  form?: {
+    /**
+     * The button. Empty: “Send”
+     */
+    send?: string | null;
+    /**
+     * The button while it sends. Empty: “Sending…”
+     */
+    sending?: string | null;
+    /**
+     * The heading after a message is sent. Empty: “Message sent”
+     */
+    sentTitle?: string | null;
+    /**
+     * The sentence after a message is sent. Empty: “I will get back to you.”
+     */
+    sent?: string | null;
+    /**
+     * The fault when fields are empty; {list} names them. Empty: “Fill in: {list}.”
+     */
+    missing?: string | null;
+    /**
+     * The fault when the email address is not complete. Empty: “The email address is not complete.”
+     */
+    address?: string | null;
+    /**
+     * The fault when too many messages come from one place. Empty: “Too many messages from here. Try again in an hour.”
+     */
+    limited?: string | null;
+    /**
+     * The fault when a message is not sent. Empty: “The message was not sent. Try again.”
+     */
+    failed?: string | null;
+    /**
+     * The first line of a list to choose from. Empty: “Choose”
+     */
+    choose?: string | null;
+    /**
+     * Beside a field that must be filled in. Empty: “Required”
+     */
+    required?: string | null;
+    /**
+     * Beside a field that is not complete. Empty: “Not complete”
+     */
+    incomplete?: string | null;
+  };
+  /**
+   * The page for a wrong address.
+   */
+  lost?: {
+    /**
+     * Its heading, and the title of the tab. Empty: “This page has flown away”
+     */
+    title?: string | null;
+    /**
+     * The sentence under the heading. Empty: “The address may be wrong, or the page has moved.”
+     */
+    text?: string | null;
+    /**
+     * The link to the first page. Empty: “Back to the website”
+     */
+    back?: string | null;
+  };
+  /**
+   * The cookie question and its settings.
+   */
+  consent?: {
+    /**
+     * The button that says yes. Empty: “Accept”
+     */
+    accept?: string | null;
+    /**
+     * The button that says no. Empty: “Decline”
+     */
+    decline?: string | null;
+    /**
+     * The button that opens the settings, at the foot and in the question. Empty: “Cookie settings”
+     */
+    settings?: string | null;
+    /**
+     * The button that closes the settings. Empty: “Close”
+     */
+    close?: string | null;
+    /**
+     * The button that saves the settings. Empty: “Save my choice”
+     */
+    save?: string | null;
+    /**
+     * The heading of what the website needs, in the settings. Empty: “Needed for the website”
+     */
+    needed?: string | null;
+    /**
+     * Beside what the website needs: it cannot be switched off. Empty: “Always on”
+     */
+    always?: string | null;
+    /**
+     * In the settings: how long the answer is kept. Empty: “Your answer here is kept for six months, on your device only.”
+     */
+    kept?: string | null;
+  };
+  /**
+   * The line the owner sees while looking at drafts.
+   */
+  draft?: {
+    /**
+     * The line itself. Empty: “You are looking at drafts, which visitors do not see.”
+     */
+    text?: string | null;
+    /**
+     * The link that leaves the drafts. Empty: “See the published website”
+     */
+    leave?: string | null;
+  };
+  /**
+   * The page when a page fails.
+   */
+  error?: {
+    /**
+     * Its heading, and the title of the tab. Empty: “Something went wrong”
+     */
+    title?: string | null;
+    /**
+     * The sentence under the heading. Empty: “This page could not be shown. Try again in a moment.”
+     */
+    text?: string | null;
+    /**
+     * The button that tries again. Empty: “Try again”
+     */
+    retry?: string | null;
+    /**
+     * The link to the first page. Empty: “Back to the website”
+     */
+    back?: string | null;
+  };
+  /**
+   * What the cookie question asks. A change here asks every visitor again.
+   */
+  cookies?: {
+    analytics?: {
+      /**
+       * The heading of the question. Empty: “Visitor statistics”
+       */
+      title?: string | null;
+      /**
+       * The question itself. Empty: “May I count visits and clicks? It shows me what people read. Nothing is sold or used for ads.”
+       */
+      purpose?: string | null;
+      /**
+       * In the settings: who does it and what it keeps. Empty: “PostHog, Inc. (USA) does this for me. The data is stored in Frankfurt. A cookie (ph_*) stays for 1 year.”
+       */
+      details?: string | null;
+    };
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
 export interface PayloadJobsStat {
@@ -1784,6 +1983,82 @@ export interface SiteSelect<T extends boolean = true> {
         figure?: T;
         crumb?: T;
         clouds?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "words_select".
+ */
+export interface WordsSelect<T extends boolean = true> {
+  soon?: T;
+  languages?: T;
+  links?: T;
+  main?: T;
+  menu?: T;
+  skip?: T;
+  contents?: T;
+  top?: T;
+  form?:
+    | T
+    | {
+        send?: T;
+        sending?: T;
+        sentTitle?: T;
+        sent?: T;
+        missing?: T;
+        address?: T;
+        limited?: T;
+        failed?: T;
+        choose?: T;
+        required?: T;
+        incomplete?: T;
+      };
+  lost?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        back?: T;
+      };
+  consent?:
+    | T
+    | {
+        accept?: T;
+        decline?: T;
+        settings?: T;
+        close?: T;
+        save?: T;
+        needed?: T;
+        always?: T;
+        kept?: T;
+      };
+  draft?:
+    | T
+    | {
+        text?: T;
+        leave?: T;
+      };
+  error?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        retry?: T;
+        back?: T;
+      };
+  cookies?:
+    | T
+    | {
+        analytics?:
+          | T
+          | {
+              title?: T;
+              purpose?: T;
+              details?: T;
+            };
       };
   updatedAt?: T;
   createdAt?: T;
