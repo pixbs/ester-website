@@ -21,6 +21,10 @@ import { anchor, heading, picture, preview } from '@/fields/block'
 export const Text: Block = {
   slug: 'text',
   interfaceName: 'TextBlock',
+  custom: {
+    forAgents:
+      'Running text with headings, lists, quotes and links, beside a picture or beside the list of its parts. It may hold credits for pictures and the button for the cookie settings, as on a page on privacy.',
+  },
   admin: preview('text'),
   fields: [
     heading,

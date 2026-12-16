@@ -6,6 +6,10 @@ import { anchor, heading, preview } from '@/fields/block'
 export const Topics: Block = {
   slug: 'topics',
   interfaceName: 'TopicsBlock',
+  custom: {
+    forAgents:
+      'Subjects side by side as fields of colour, each with a title, a few sentences and one large number or word.',
+  },
   labels: { singular: 'Topics', plural: 'Topics' },
   admin: preview('topics'),
   fields: [

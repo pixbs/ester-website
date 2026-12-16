@@ -6,6 +6,10 @@ import { anchor, heading, preview } from '@/fields/block'
 export const Roles: Block = {
   slug: 'roles',
   interfaceName: 'RolesBlock',
+  custom: {
+    forAgents:
+      'A career from the top down: the level of each step set very large and smaller than the one above, with its area, when or where, and a few sentences.',
+  },
   labels: { singular: 'Roles', plural: 'Roles' },
   admin: preview('roles'),
   fields: [

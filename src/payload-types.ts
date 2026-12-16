@@ -393,6 +393,9 @@ export interface TitleBlock {
    * Left empty, it is the title of the page.
    */
   heading?: string | null;
+  /**
+   * The colour, from dark to pale: 1 blue, 2 sky, 3 light sky, 4 pale sky.
+   */
   tone: '1' | '2' | '3' | '4';
   id?: string | null;
   blockName?: string | null;
@@ -435,7 +438,7 @@ export interface CasesBlock {
     title: string;
     text?: string | null;
     /**
-     * A page of this site starts with /.
+     * Where the piece of work is told; a page of this site starts with /.
      */
     url?: string | null;
     picture?: (number | null) | Media;
@@ -489,6 +492,9 @@ export interface ListsBlock {
   anchor?: string | null;
   items: {
     title: string;
+    /**
+     * One fact per line.
+     */
     lines: string[];
     id?: string | null;
   }[];
@@ -530,7 +536,13 @@ export interface StoryBlock {
    */
   anchor?: string | null;
   text?: string | null;
+  /**
+   * The wide picture.
+   */
   picture: number | Media;
+  /**
+   * The small picture.
+   */
   second?: (number | null) | Media;
   /**
    * Under the second picture.
@@ -549,7 +561,13 @@ export interface FactBlock {
    * Its name in a link: “work” is reached by /#work.
    */
   anchor?: string | null;
+  /**
+   * The number with its unit, set very large.
+   */
   figure: string;
+  /**
+   * What the number means, in a sentence.
+   */
   text: string;
   picture: number | Media;
   id?: string | null;
@@ -566,8 +584,17 @@ export interface AnswersBlock {
    */
   anchor?: string | null;
   items: {
+    /**
+     * The question.
+     */
     heading: string;
+    /**
+     * The answer.
+     */
     text: string;
+    /**
+     * Sets the answer large, for the ones that matter most.
+     */
     large?: boolean | null;
     id?: string | null;
   }[];
@@ -607,6 +634,9 @@ export interface FormBlock {
   anchor?: string | null;
   text?: string | null;
   picture?: (number | null) | Media;
+  /**
+   * The id of the form whose fields are shown.
+   */
   form: number | Form;
   id?: string | null;
   blockName?: string | null;
@@ -706,6 +736,9 @@ export interface Textarea {
  * via the `definition` "NextBlock".
  */
 export interface NextBlock {
+  /**
+   * The name of the page it leads to.
+   */
   title: string;
   /**
    * Such as: Next project
@@ -725,6 +758,9 @@ export interface NextBlock {
  * via the `definition` "CallBlock".
  */
 export interface CallBlock {
+  /**
+   * The one sentence.
+   */
   heading: string;
   button: {
     label: string;
@@ -742,13 +778,16 @@ export interface CallBlock {
  * via the `definition` "ClosingBlock".
  */
 export interface ClosingBlock {
+  /**
+   * A name of a word or two, set as wide as the window.
+   */
   heading: string;
   /**
    * A wide view without its sky, as WebP or PNG.
    */
   picture?: (number | null) | Media;
   /**
-   * A part of the picture that turns, such as the blades of a turbine.
+   * A part of the picture that turns, such as the blades of a turbine: x and y place its hub, axis tilts it in degrees, squash is the height of its circle.
    */
   turning?: {
     /**

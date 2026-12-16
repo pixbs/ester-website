@@ -21,13 +21,16 @@ export const anchor: Field = {
     !value || /^[a-z][a-z\d-]*$/.test(value) || 'Small letters, numbers and hyphens.',
 }
 
-export const url = ({ required = false } = {}): Field => ({
+export const url = ({
+  description = 'A page of this site starts with /.',
+  required = false,
+}: { description?: string; required?: boolean } = {}): Field => ({
   name: 'url',
   type: 'text',
   label: 'Address',
   required,
   validate: address,
-  admin: { description: 'A page of this site starts with /.' },
+  admin: { description },
 })
 
 export const button = ({ required = false } = {}): Field => ({

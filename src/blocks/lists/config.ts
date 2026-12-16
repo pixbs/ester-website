@@ -6,6 +6,10 @@ import { anchor, heading, preview } from '@/fields/block'
 export const Lists: Block = {
   slug: 'lists',
   interfaceName: 'ListsBlock',
+  custom: {
+    forAgents:
+      'Short facts in columns, each column under its title, one line per fact, such as skills or languages.',
+  },
   labels: { singular: 'Lists', plural: 'Lists' },
   admin: preview('lists'),
   fields: [
@@ -19,7 +23,13 @@ export const Lists: Block = {
       labels: { singular: 'Column', plural: 'Columns' },
       fields: [
         { name: 'title', type: 'text', required: true },
-        { name: 'lines', type: 'text', hasMany: true, required: true },
+        {
+          name: 'lines',
+          type: 'text',
+          hasMany: true,
+          required: true,
+          admin: { description: 'One fact per line.' },
+        },
       ],
     },
   ],
