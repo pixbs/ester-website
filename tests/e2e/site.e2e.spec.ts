@@ -91,4 +91,19 @@ test.describe('The site', () => {
     expect(sitemap).not.toContain('/de/english-alone')
     expect(await (await page.request.get('/robots.txt')).text()).toContain('Disallow: /admin')
   })
+
+  test('serves the licence of every font it serves', async ({ page }) => {
+    for (const [file, name] of [
+      ['instrument-sans', 'Instrument Sans'],
+      ['inter', 'Inter'],
+      ['roboto-mono', 'Roboto Mono'],
+    ]) {
+      const answer = await page.request.get(`/licenses/${file}.txt`)
+      expect(answer.status(), file).toBe(200)
+      expect(answer.headers()['content-type'], file).toContain('text/plain')
+      const text = await answer.text()
+      expect(text, file).toContain(`The ${name} Project Authors`)
+      expect(text, file).toContain('SIL OPEN FONT LICENSE Version 1.1')
+    }
+  })
 })
