@@ -12,6 +12,7 @@ Writing over MCP
 
 - Every write names one language: locale "en", "de" or "zh", never "all", and never publishAllLocales. A German write publishes German only.
 - Write English first, then the other languages section for section.
+- A link to a page of the site is written without a language: /imprint, never /de/imprint.
 - Rich text is Lexical JSON.
 - A field without a value is left out: a write refuses the null that a read shows.
 - Pictures up to about 3 MB go inline as base64; a larger one goes by externalURL from the allowed host.`

@@ -12,7 +12,10 @@ describe('an address', () => {
   it('leads back to its language and page', () => {
     for (const language of languages)
       for (const path of ['/', '/imprint'])
-        expect(fromAddress(toAddress(language, path))).toEqual({ language, path })
+        expect(fromAddress(toAddress(language, path))).toEqual({
+          language,
+          path,
+        })
   })
 
   it('written in the admin stays in its language, unless it leaves the pages', () => {
@@ -20,6 +23,29 @@ describe('an address', () => {
     expect(toHref('de', '/#part')).toBe('/de#part')
     for (const url of ['https://example.com/a', 'mailto:a@example.com', '/api/media/file/a.pdf'])
       expect(toHref('de', url)).toBe(url)
+  })
+
+  it('keeps the language that a link names, and leaves the app and other hosts alone', () => {
+    expect(toHref('de', '/de/imprint')).toBe('/de/imprint')
+    expect(toHref('de', '/de')).toBe('/de')
+    expect(toHref('de', '/de/imprint#part')).toBe('/de/imprint#part')
+    expect(toHref('zh', '/de/imprint')).toBe('/de/imprint')
+    expect(toHref('de', '/zh/imprint')).toBe('/zh/imprint')
+    expect(toHref('de', '/en/imprint')).toBe('/imprint')
+    expect(toHref('de', '/en')).toBe('/')
+    expect(toHref('en', '/de/imprint')).toBe('/de/imprint')
+    for (const url of [
+      '/admin',
+      '/admin/collections/pages',
+      '/api/pages',
+      '/send',
+      '#part',
+      '//example.com/a',
+    ])
+      expect(toHref('de', url)).toBe(url)
+    expect(toHref('de', '/administration')).toBe('/de/administration')
+    expect(toHref('de', '/german')).toBe('/de/german')
+    expect(toHref('de', '/imprint')).toBe('/de/imprint')
   })
 
   it('has one form: the English code in an address is a page that does not exist', () => {
