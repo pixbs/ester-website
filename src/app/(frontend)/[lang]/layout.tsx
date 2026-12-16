@@ -10,6 +10,8 @@ import { Motion } from '@/ds/atoms/Motion'
 import { hasLanguage, languages, origin, tags } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
+import { Failsafe } from './failsafe'
+
 export const metadata: Metadata = { metadataBase: origin() }
 export const viewport: Viewport = { themeColor: theme }
 
@@ -28,9 +30,16 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   return (
     <html className={latin.variable} id="top" lang={tags[language]}>
       <body>
-        {children}
-        <Consent crumb={mascot.crumb} figure={mascot.figure} language={language} words={consent} />
-        <Motion />
+        <Failsafe>
+          {children}
+          <Consent
+            crumb={mascot.crumb}
+            figure={mascot.figure}
+            language={language}
+            words={consent}
+          />
+          <Motion />
+        </Failsafe>
       </body>
     </html>
   )

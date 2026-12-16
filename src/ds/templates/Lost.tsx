@@ -5,19 +5,22 @@ import { type CSSProperties, useEffect, useRef } from 'react'
 
 import { fromAddress, type Language, toAddress } from '@/i18n/address'
 
-import { ButtonLink } from '../molecules/Button'
+import { Button, ButtonLink } from '../molecules/Button'
 import { CutOut, type Upload } from '../molecules/Picture'
 import { visit } from './visit'
 
-// An address that has nothing: a sky with the number, and the mascot hopping along it. A press on the sky feeds it.
+// An address that has nothing, or a page that failed: a sky with the number, and the mascot hopping along it. A press
+// on the sky feeds it.
 export function Lost(props: {
   clouds: Upload
   crumb: Upload
   figure: Upload
-  name: string
-  words: Record<Language, { back: string; text: string; title: string }>
+  name?: string
+  code?: string
+  onRetry?: () => void
+  words: Record<Language, { back: string; text: string; title: string; retry?: string }>
 }) {
-  const { clouds, crumb, figure, name } = props
+  const { clouds, code = '404', crumb, figure, name, onRetry } = props
   const { language } = fromAddress(usePathname())
   const words = props.words[language]
   const home = toAddress(language, '/')
@@ -31,10 +34,10 @@ export function Lost(props: {
 
   return (
     <main className="lost" ref={ref}>
-      <title>404</title>
+      <title>{code}</title>
       <CutOut className="lost__cloud" picture={clouds} sizes="120vw" />
       <div aria-hidden className="lost__number display">
-        {[...'404'].map((sign, at) => (
+        {[...code].map((sign, at) => (
           <span key={at} style={{ '--i': at } as CSSProperties}>
             {sign}
           </span>
@@ -49,13 +52,24 @@ export function Lost(props: {
           </span>
         </div>
       </div>
-      <a className="link lost__name role" href={home}>
-        {name}
-      </a>
+      {name && (
+        <a className="link lost__name role" href={home}>
+          {name}
+        </a>
+      )}
       <div className="lost__card stack">
         <h1 className="title">{words.title}</h1>
         <p>{words.text}</p>
-        <ButtonLink href={home}>{words.back}</ButtonLink>
+        {onRetry && words.retry ? (
+          <>
+            <Button onClick={onRetry}>{words.retry}</Button>
+            <a className="link" href={home}>
+              {words.back}
+            </a>
+          </>
+        ) : (
+          <ButtonLink href={home}>{words.back}</ButtonLink>
+        )}
       </div>
     </main>
   )
