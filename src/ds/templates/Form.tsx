@@ -28,7 +28,11 @@ export function Form(props: {
     >
       <Picture
         first={props.first}
-        frames={[{ below: 860, width: 0, height: 0 }, { width: 38, height: 60 }]}
+        frames={[
+          { below: 860, width: 0, height: 0 },
+          // As tall as the form beside it, which is about this tall.
+          { width: 38, height: 80 },
+        ]}
         picture={picture}
       />
       <div className="contact__body">

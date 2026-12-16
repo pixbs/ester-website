@@ -117,7 +117,10 @@ export function Text(props: {
       {beside === 'picture' && (
         <Picture
           first={first}
-          frames={[{ below: 860, width: 100, height: 61.8 }, { width: 38, height: 38.2 }]}
+          frames={[
+            { below: 860, width: 100, height: 61.8 },
+            { width: 38, height: 38.2 },
+          ]}
           picture={picture}
         />
       )}

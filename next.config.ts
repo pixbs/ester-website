@@ -54,8 +54,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   headers: async () => [{ source: '/:path*', headers: security }],
   images: {
-    // A picture is made at these widths alone and kept 31 days: the plan makes 5,000 sizes a month and then stops.
+    // A picture is made at these widths alone, as AVIF or WebP at one quality, and kept 31 days: the plan makes 5,000
+    // sizes a month and then stops.
     deviceSizes: [640, 960, 1280, 1920],
+    formats: ['image/avif', 'image/webp'],
+    qualities: [75],
     imageSizes: [],
     minimumCacheTTL: 2678400,
     localPatterns: [

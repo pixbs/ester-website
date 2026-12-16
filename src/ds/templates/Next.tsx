@@ -10,7 +10,10 @@ export function Next(props: { language: Language; section: NextBlock; first?: bo
     <a className="block next" href={toHref(language, section.url)}>
       <Picture
         first={first}
-        frames={[{ below: 860, width: 100, height: 89 }, { width: 100, height: 50 }]}
+        frames={[
+          { below: 860, width: 100, height: 89 },
+          { width: 100, height: 50 },
+        ]}
         picture={section.picture}
       />
       <span className="next__name stack" data-gap="2">

@@ -81,13 +81,15 @@ export function Section(props: {
     case 'text':
       return <Text first={first} language={language} section={section} words={words} />
     case 'form':
-      return <Form
+      return (
+        <Form
           first={first}
           language={language}
           links={links}
           section={section}
           words={words.form}
         />
+      )
     case 'next':
       return <Next first={first} language={language} section={section} />
     case 'call':

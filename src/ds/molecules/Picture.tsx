@@ -29,7 +29,12 @@ export const sizesIn = (frames: Frame[], ratio: number) =>
 
 // A picture in a frame it fills, cut around its focal point, drifting a little as the page scrolls. The first picture
 // of a page loads ahead of the rest.
-export function Picture(props: { picture: Upload; frames: Frame[]; first?: boolean; order?: number }) {
+export function Picture(props: {
+  picture: Upload
+  frames: Frame[]
+  first?: boolean
+  order?: number
+}) {
   const { picture, frames, first, order = 0 } = props
   const image = uploaded(picture)
   if (!image) return null
@@ -40,6 +45,7 @@ export function Picture(props: { picture: Upload; frames: Frame[]; first?: boole
         <Image
           {...image}
           alt={image.alt}
+          fetchPriority={first ? 'high' : undefined}
           preload={first}
           sizes={sizesIn(frames, (OVER * image.width) / image.height)}
           style={{ objectPosition: `${focalX ?? 50}% ${focalY ?? 50}%` }}
@@ -63,9 +69,12 @@ export function CutOut(props: {
         {...image}
         alt={image.alt}
         className={props.className}
+        fetchPriority={props.first ? 'high' : undefined}
         preload={props.first}
         sizes={
-          typeof props.sizes === 'string' ? props.sizes : sizesIn(props.sizes, image.width / image.height)
+          typeof props.sizes === 'string'
+            ? props.sizes
+            : sizesIn(props.sizes, image.width / image.height)
         }
       />
     )

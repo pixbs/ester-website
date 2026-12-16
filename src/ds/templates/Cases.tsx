@@ -17,8 +17,8 @@ const WIDE: Frame[] = [
 // Beside a card, a narrow picture grows as tall as the card beside it.
 const LEFT: Frame[] = [
   { below: 600, width: 100, height: 100 },
-  { below: 860, width: 38, height: 34 },
-  { width: 38, height: 34 },
+  { below: 860, width: 38, height: 56 },
+  { width: 38, height: 40 },
 ]
 const RIGHT: Frame[] = [
   { below: 600, width: 100, height: 84 },
