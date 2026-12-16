@@ -4,16 +4,15 @@ import { notFound } from 'next/navigation'
 import { getPage, getSite, getSlugs } from '@/data/pages'
 import { Footer } from '@/ds/templates/Footer'
 import { Header } from '@/ds/templates/Header'
-import { Section } from '@/ds/templates/Section'
+import { firstPictured, Section } from '@/ds/templates/Section'
 import { Title } from '@/ds/templates/Title'
 import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
-// Every page is static: it is made once, and again after a change in the admin.
-export const dynamic = 'force-static'
-
 const pathOf = (slug: string) => (slug === HOME ? '/' : `/${slug}`)
 
+// Pages are static and made at each request in draft mode alone, so no `dynamic` is set: force-static would hide who
+// is signed in, and even naming 'auto' makes every page dynamic.
 export async function generateStaticParams() {
   const slugs = await Promise.all(languages.map(getSlugs))
   return languages.flatMap((lang, at) =>
@@ -71,8 +70,10 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   const { language, page, slug } = shown
   const [t, site] = await Promise.all([getDictionary(language), getSite(language)])
   const title = page?.title ?? site.name
-  const sections = (page?.sections ?? []).map((section) => (
+  const lead = firstPictured(page?.sections ?? [])
+  const sections = (page?.sections ?? []).map((section, at) => (
     <Section
+      first={at === lead}
       key={section.id}
       language={language}
       links={site.links}

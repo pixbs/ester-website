@@ -2,6 +2,8 @@ import type { Language } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 import type { Page, Site } from '@/payload-types'
 
+import { type Upload, uploaded } from '../molecules/Picture'
+
 import { Answers } from './Answers'
 import { Call } from './Call'
 import { Cases } from './Cases'
@@ -14,28 +16,55 @@ import { Lists } from './Lists'
 import { Next } from './Next'
 import { Roles } from './Roles'
 import { Story } from './Story'
-import { Text } from './Text'
+import { besideOf, Text } from './Text'
 import { Title } from './Title'
 import { Topics } from './Topics'
+
+type Block = NonNullable<Page['sections']>[number]
+
+// The pictures a block draws, in the order it draws them; a form's picture is hidden on a phone, so it never leads.
+const picturesOf = (section: Block): Upload[] => {
+  switch (section.blockType) {
+    case 'hero':
+    case 'fact':
+    case 'next':
+      return [section.picture]
+    case 'story':
+      return [section.picture, section.second]
+    case 'closing':
+      return [section.picture, section.turning?.picture]
+    case 'cases':
+      return section.items.map((one) => one.picture)
+    case 'text':
+      return besideOf(section) === 'picture' ? [section.picture] : []
+    default:
+      return []
+  }
+}
+
+// Where the first picture of a page is, which alone loads ahead of the rest.
+export const firstPictured = (sections: Block[]) =>
+  sections.findIndex((section) => picturesOf(section).some(uploaded))
 
 // Draws a block of the admin with the template of its name.
 export function Section(props: {
   language: Language
   links: NonNullable<Site['links']>
-  section: NonNullable<Page['sections']>[number]
+  section: Block
   title: string
   words: Dictionary
+  first?: boolean
 }) {
-  const { language, links, section, title, words } = props
+  const { language, links, section, title, words, first } = props
   switch (section.blockType) {
     case 'hero':
-      return <Hero language={language} section={section} />
+      return <Hero first={first} language={language} section={section} />
     case 'title':
       return <Title heading={section.heading || title} tone={section.tone} />
     case 'topics':
       return <Topics section={section} />
     case 'cases':
-      return <Cases language={language} section={section} />
+      return <Cases first={first} language={language} section={section} />
     case 'roles':
       return <Roles section={section} />
     case 'lists':
@@ -43,20 +72,20 @@ export function Section(props: {
     case 'entries':
       return <Entries section={section} />
     case 'story':
-      return <Story section={section} />
+      return <Story first={first} section={section} />
     case 'fact':
-      return <Fact section={section} />
+      return <Fact first={first} section={section} />
     case 'answers':
       return <Answers section={section} />
     case 'text':
-      return <Text language={language} section={section} words={words} />
+      return <Text first={first} language={language} section={section} words={words} />
     case 'form':
       return <Form language={language} links={links} section={section} words={words.form} />
     case 'next':
-      return <Next language={language} section={section} />
+      return <Next first={first} language={language} section={section} />
     case 'call':
       return <Call language={language} section={section} />
     case 'closing':
-      return <Closing section={section} />
+      return <Closing first={first} section={section} />
   }
 }

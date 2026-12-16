@@ -25,7 +25,14 @@ export function Form(props: {
       data-plain={!uploaded(picture) || undefined}
       id={anchor ?? undefined}
     >
-      <Picture picture={picture} sizes="38vw" />
+      <Picture
+        frames={[
+          { below: 860, width: 0, height: 0 },
+          // As tall as the form beside it, which is about 80vw with the fields of a contact form.
+          { width: 38, height: 80 },
+        ]}
+        picture={picture}
+      />
       <div className="contact__body">
         {(heading || text) && (
           <div className="stack">

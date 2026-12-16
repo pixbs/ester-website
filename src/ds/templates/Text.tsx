@@ -74,16 +74,28 @@ const converters =
     },
   })
 
-// Running text, beside a picture or the list of its parts. Each heading of the second level starts a part.
-export function Text(props: { language: Language; section: TextBlock; words: TextWords }) {
-  const { language, section, words } = props
-  const { anchor, body, contents, heading, picture } = section
-  const parts = body.root.children.filter(
+const partsOf = (body: TextBlock['body']) =>
+  body.root.children.filter(
     (node) => node.type === 'heading' && (node as unknown as SerializedHeadingNode).tag === 'h2',
   )
+
+// What stands beside the text: the list of its parts where it asks for one and has some, else its picture.
+export const besideOf = ({ body, contents, picture }: TextBlock) =>
+  contents && partsOf(body).length > 0 ? 'contents' : uploaded(picture) ? 'picture' : null
+
+// Running text, beside a picture or the list of its parts. Each heading of the second level starts a part.
+export function Text(props: {
+  language: Language
+  section: TextBlock
+  words: TextWords
+  first?: boolean
+}) {
+  const { language, section, words, first } = props
+  const { anchor, body, heading, picture } = section
+  const parts = partsOf(body)
   // A page may hold several texts, so a part is named after its own.
   const partId = (node: unknown) => `part-${section.id}-${(parts as unknown[]).indexOf(node) + 1}`
-  const beside = contents && parts.length > 0 ? 'contents' : uploaded(picture) ? 'picture' : null
+  const beside = besideOf(section)
   return (
     <section
       className="block text"
@@ -102,7 +114,17 @@ export function Text(props: { language: Language; section: TextBlock; words: Tex
           ))}
         </nav>
       )}
-      {beside === 'picture' && <Picture picture={picture} sizes="(width <= 860px) 100vw, 38vw" />}
+      {beside === 'picture' && (
+        <Picture
+          first={first}
+          frames={[
+            // Heights are --h-3 at each width.
+            { below: 860, width: 100, height: 61.8 },
+            { width: 38, height: 38.2 },
+          ]}
+          picture={picture}
+        />
+      )}
       <div className="text__body">
         {heading && <Words>{heading}</Words>}
         <RichText className="prose" converters={converters(language, words, partId)} data={body} />
