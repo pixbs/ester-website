@@ -35,12 +35,19 @@ export function toAddress(language: Language, path: string): string {
   return language === unprefixed ? path : toRoute(language, path)
 }
 
-// A link written in the admin: one that starts with / stays in the language it is read in, unless it names a file,
-// whose address has a dot and stands outside the languages.
+// The first segments that belong to the app and not to a page.
+const system = ['admin', 'api', 'send']
+
+// A link written in the admin stays in the language it is read in, unless it names a language, a file (a dot), the app or another host.
 export function toHref(language: Language, url: string): string {
   const [path, part] = url.split('#')
-  if (!url.startsWith('/') || path.includes('.')) return url
-  return toAddress(language, path) + (part === undefined ? '' : `#${part}`)
+  const [route, query] = [path.split('?')[0], path.slice(path.split('?')[0].length)]
+  if (!url.startsWith('/') || url.startsWith('//') || route.includes('.')) return url
+  const hash = part === undefined ? '' : `#${part}`
+  const [, first, ...rest] = route.split('/')
+  if (system.includes(first)) return url
+  if (!hasLanguage(first)) return toAddress(language, path) + hash
+  return toAddress(first, `/${rest.join('/')}`) + query + hash
 }
 
 // Inside the app every language has its own segment: /en/imprint, /de/imprint.
