@@ -2,7 +2,9 @@ import 'server-only'
 
 import config from '@payload-config'
 import { revalidateTag, unstable_cache } from 'next/cache'
-import { getPayload } from 'payload'
+import { draftMode, headers } from 'next/headers'
+import { getPayload, type User } from 'payload'
+import { cache } from 'react'
 
 import type { Upload } from '@/ds/molecules/Picture'
 import { HOME, type Language, languages } from '@/i18n/address'
@@ -21,7 +23,13 @@ const site = {
   overrideAccess: false,
 } as const
 
-async function read(language: Language, slug: string) {
+// Someone signed in reads the latest draft, with their own access.
+const drafts = (user: User) =>
+  ({ draft: true, fallbackLocale: false, overrideAccess: false, user }) as const
+
+type Reader = ReturnType<typeof drafts> | typeof site
+
+async function read(language: Language, slug: string, reader: Reader) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'pages',
@@ -29,15 +37,16 @@ async function read(language: Language, slug: string) {
     limit: 1,
     locale: language,
     pagination: false,
-    where: { slug: { equals: slug } },
-    ...site,
+    // A draft has no title in a language it is not written in yet.
+    where: { slug: { equals: slug }, title: { exists: true } },
+    ...reader,
   })
   return docs[0] ?? null
 }
 
 // A page in a language, or in English where it is not written in that language yet; null where there is none.
-async function page(language: Language, slug: string) {
-  const all = await Promise.all(languages.map((one) => read(one, slug)))
+async function page(language: Language, slug: string, reader: Reader) {
+  const all = await Promise.all(languages.map((one) => read(one, slug, reader)))
   const own = all[languages.indexOf(language)]
   const found = own ?? all[0]
   return (
@@ -50,7 +59,25 @@ async function page(language: Language, slug: string) {
   )
 }
 
-export const getPage = unstable_cache(page, key, { tags: [TAG] })
+const published = unstable_cache(
+  (language: Language, slug: string) => page(language, slug, site),
+  key,
+  { tags: [TAG] },
+)
+
+// Who sends the request, by the admin's cookie or an API key; null for a guest.
+export const getUser = cache(async () => {
+  const payload = await getPayload({ config })
+  const { user } = await payload.auth({ headers: await headers() })
+  return user
+})
+
+// Draft mode, which only the preview route turns on, shows the latest drafts to someone signed in; a guest, and
+// every page made ahead, gets what is published.
+export async function getPage(language: Language, slug: string) {
+  const user = (await draftMode()).isEnabled && (await getUser())
+  return user ? page(language, slug, drafts(user)) : published(language, slug)
+}
 
 // The mascot is drawn in the browser, so of its pictures only what that needs leaves the server.
 const drawn = (upload: Upload) =>
