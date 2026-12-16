@@ -32,10 +32,11 @@ export function toAddress(language: Language, path: string): string {
   return language === unprefixed ? path : toRoute(language, path)
 }
 
-// A link written in the admin: one that starts with / stays in the language it is read in.
+// A link written in the admin: one that starts with / stays in the language it is read in, unless it names a file,
+// whose address has a dot and stands outside the languages.
 export function toHref(language: Language, url: string): string {
-  if (!url.startsWith('/')) return url
   const [path, part] = url.split('#')
+  if (!url.startsWith('/') || path.includes('.')) return url
   return toAddress(language, path) + (part === undefined ? '' : `#${part}`)
 }
 
