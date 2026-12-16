@@ -7,6 +7,7 @@ import { getPayload, type User } from 'payload'
 import { cache } from 'react'
 
 import type { Upload } from '@/ds/molecules/Picture'
+import type { Media } from '@/payload-types'
 import { HOME, type Language, languages } from '@/i18n/address'
 
 // One tag covers every page, because each one shows what Site holds.
@@ -85,14 +86,23 @@ const drawn = (upload: Upload) =>
     ? { alt: upload.alt, height: upload.height, url: upload.url, width: upload.width }
     : null
 
+// The cut of a picture that a shared link shows, or null where there is none.
+export const forSharing = (upload: null | number | Media | undefined) => {
+  if (!upload || typeof upload !== 'object') return null
+  const cut = upload.variants?.share
+  return cut?.url && cut.width && cut.height
+    ? { alt: upload.alt ?? undefined, height: cut.height, url: cut.url, width: cut.width }
+    : null
+}
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { name, links, menu, foot, mascot } = await payload.findGlobal({
+    const { name, links, menu, foot, share, mascot } = await payload.findGlobal({
       slug: 'site',
       depth: 1,
       locale: language,
-      select: { name: true, links: true, menu: true, foot: true, mascot: true },
+      select: { name: true, links: true, menu: true, foot: true, share: true, mascot: true },
       ...site,
     })
     return {
@@ -100,6 +110,7 @@ export const getSite = unstable_cache(
       links: links ?? [],
       menu: menu ?? [],
       foot: foot ?? [],
+      share: forSharing(share),
       mascot: {
         figure: drawn(mascot?.figure),
         crumb: drawn(mascot?.crumb),

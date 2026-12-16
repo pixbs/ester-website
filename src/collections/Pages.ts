@@ -1,4 +1,5 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, TextareaFieldValidation } from 'payload'
+import { textarea } from 'payload/shared'
 
 import { signedIn, signedInOrPublished } from '@/access'
 import { Answers } from '@/blocks/answers/config'
@@ -19,6 +20,13 @@ import { Topics } from '@/blocks/topics/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { HOME, languages, origin } from '@/i18n/address'
 import { forAgents } from '@/mcp'
+
+// A draft may be without a description; a page is published in a language only with one in that language.
+const description: TextareaFieldValidation = (value, options) =>
+  textarea(value, {
+    ...options,
+    required: (options.data as { _status?: string })._status === 'published',
+  })
 
 // The names a page's address may not take: the language codes and the site's own routes.
 const reserved: string[] = [...languages, 'admin', 'api', 'send']
@@ -51,7 +59,7 @@ export const Pages: CollectionConfig = {
     `- The page with the slug "${HOME}" is the first page, at /.`,
     '- A page starts with a hero or a title block; without one its title is shown. A fact follows a title.',
     '- Use each block for what its name says, and leave out what there is no fact for.',
-    '- The description is for search results and shared links: one or two sentences.',
+    '- searchTitle and description are for search results and shared links: no two pages share either, in any language.',
     `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
   ),
   fields: [
@@ -80,17 +88,33 @@ export const Pages: CollectionConfig = {
       ],
     },
     {
+      name: 'searchTitle',
+      type: 'text',
+      localized: true,
+      maxLength: 70,
+      admin: {
+        description:
+          'The whole title in search results and shared links, about 60 characters. Without it: the title and the name of the site.',
+      },
+    },
+    {
       name: 'description',
       type: 'textarea',
       localized: true,
       maxLength: 160,
-      admin: { description: 'For search results and shared links.' },
+      validate: description,
+      admin: {
+        description:
+          'For search results and shared links: up to 160 characters, needed to publish.',
+      },
     },
     {
       name: 'image',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'For shared links.' },
+      admin: {
+        description: 'For shared links, cut to 1200 by 630. Without it: the picture of Site.',
+      },
     },
     {
       name: 'slug',

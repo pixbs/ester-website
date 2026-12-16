@@ -107,8 +107,10 @@ export default buildConfig({
     transformers: [
       sharpTransformer({
         collections: {
-          // The picture a shared link shows.
-          media: { variants: [{ name: 'share', width: 1200, height: 630 }] },
+          // The picture a shared link shows, made from a smaller one too, so that every page has one of this size.
+          media: {
+            variants: [{ name: 'share', width: 1200, height: 630, withoutEnlargement: false }],
+          },
         },
       }),
     ],
