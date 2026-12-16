@@ -99,7 +99,7 @@ const describeBlocks: NonNullable<
   NonNullable<MCPPluginConfig['hooks']>['afterToolCall']
 >[number] = ({ input, req, response, toolName }) => {
   const content = response.structuredContent as Schema | undefined
-  const slug = (input as { slug?: string }).slug ?? ''
+  const slug = (input as { slug?: string } | undefined)?.slug ?? ''
   const collection = req.payload.collections[slug as 'pages']
   if (toolName !== 'getCollectionSchema' || !content?.schema || !collection) return response
   const before = JSON.stringify(content.schema)

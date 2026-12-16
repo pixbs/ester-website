@@ -67,8 +67,10 @@ test.describe('The site', () => {
       const words = content[language]
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(`${language === 'en' ? '' : `/${language}`}/every-block`)
-      for (const name of [...Object.values(words.headings), words.name])
-        await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
+      const { next, ...headings } = words.headings
+      for (const name of [...Object.values(headings), words.name])
+        await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeVisible()
+      await expect(page.getByText(next, { exact: true })).toBeVisible()
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
       const part = await page.getByRole('link', { name: words.parts[1] }).getAttribute('href')
       await expect(page.locator(`[id="${part?.slice(1)}"]`)).toHaveText(words.parts[1])
