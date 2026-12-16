@@ -1,22 +1,34 @@
 import '@/ds/index.css'
 
 import type { Metadata } from 'next'
+import { Instrument_Sans } from 'next/font/google'
 
 import { Consent } from '@/consent/Consent'
+import { getSite } from '@/data/pages'
+import { Motion } from '@/ds/atoms/Motion'
 import { hasLanguage, languages, origin, tags } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
 export const metadata: Metadata = { metadataBase: origin() }
 
+// Served from this site, so no visitor's address reaches another host.
+const latin = Instrument_Sans({
+  axes: ['wdth'],
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-latin',
+})
+
 export default async function RootLayout({ children, params }: LayoutProps<'/[lang]'>) {
   const { lang } = await params
   const language = hasLanguage(lang) ? lang : languages[0]
+  const [{ consent }, { mascot }] = await Promise.all([getDictionary(language), getSite(language)])
 
   return (
-    <html lang={tags[language]}>
+    <html className={latin.variable} id="top" lang={tags[language]}>
       <body>
         {children}
-        <Consent language={language} words={(await getDictionary(language)).consent} />
+        <Consent crumb={mascot.crumb} figure={mascot.figure} language={language} words={consent} />
+        <Motion />
       </body>
     </html>
   )

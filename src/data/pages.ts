@@ -4,6 +4,7 @@ import config from '@payload-config'
 import { revalidateTag, unstable_cache } from 'next/cache'
 import { getPayload } from 'payload'
 
+import type { Upload } from '@/ds/molecules/Picture'
 import { HOME, type Language, languages } from '@/i18n/address'
 
 // One tag covers every page, because each one shows what Site holds.
@@ -51,17 +52,36 @@ async function page(language: Language, slug: string) {
 
 export const getPage = unstable_cache(page, key, { tags: [TAG] })
 
+// The mascot is drawn in the browser, so of its pictures only what that needs leaves the server.
+const drawn = (upload: Upload) =>
+  upload && typeof upload === 'object'
+    ? { alt: upload.alt, height: upload.height, url: upload.url, width: upload.width }
+    : null
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { name, links } = await payload.findGlobal({
+    const { name, links, menu, foot, mascot } = await payload.findGlobal({
       slug: 'site',
-      depth: 0,
+      depth: 1,
       locale: language,
-      select: { name: true, links: true },
+      select: { name: true, links: true, menu: true, foot: true, mascot: true },
       ...site,
     })
-    return { name, links: links ?? [] }
+    // A link is left out of a language in which it has no name yet.
+    const named = <T extends { label: string }>(all?: null | T[]) =>
+      (all ?? []).filter(({ label }) => label)
+    return {
+      name,
+      links: named(links),
+      menu: named(menu),
+      foot: named(foot),
+      mascot: {
+        figure: drawn(mascot?.figure),
+        crumb: drawn(mascot?.crumb),
+        clouds: drawn(mascot?.clouds),
+      },
+    }
   },
   [...key, 'site'],
   { tags: [TAG] },

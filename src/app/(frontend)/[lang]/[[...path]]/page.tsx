@@ -2,9 +2,11 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import { getPage, getSite, getSlugs } from '@/data/pages'
-import { Form } from '@/ds/sections/Form'
-import { Text } from '@/ds/sections/Text'
-import { hasLanguage, HOME, type Language, languages, names, tags, toAddress } from '@/i18n/address'
+import { Footer } from '@/ds/templates/Footer'
+import { Header } from '@/ds/templates/Header'
+import { Section } from '@/ds/templates/Section'
+import { Title } from '@/ds/templates/Title'
+import { hasLanguage, HOME, type Language, languages, tags, toAddress } from '@/i18n/address'
 import { getDictionary } from '@/i18n/dictionaries'
 
 // Every page is static: it is made once, and again after a change in the admin.
@@ -68,47 +70,35 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   if (!shown) notFound()
   const { language, page, slug } = shown
   const [t, site] = await Promise.all([getDictionary(language), getSite(language)])
+  const title = page?.title ?? site.name
+  const sections = (page?.sections ?? []).map((section) => (
+    <Section
+      key={section.id}
+      language={language}
+      links={site.links}
+      section={section}
+      title={title}
+      words={t}
+    />
+  ))
+  const [first] = page?.sections ?? []
+  const hero = first?.blockType === 'hero'
 
   return (
-    <div className="page">
-      <header className="bar">
-        <a href={toAddress(language, '/')}>{site.name}</a>
-        <nav aria-label={t.languages} className="bar">
-          {languages.map((one) => (
-            <a
-              aria-current={one === language ? 'true' : undefined}
-              href={toAddress(one, pathOf(slug))}
-              hrefLang={tags[one]}
-              key={one}
-              lang={tags[one]}
-            >
-              {names[one]}
-            </a>
-          ))}
-        </nav>
-      </header>
+    <>
+      <Header language={language} menu={site.menu} name={site.name} slug={slug} words={t} />
       <main lang={page && page.language !== language ? tags[page.language] : undefined}>
-        <h1 className="title">{page?.title ?? site.name}</h1>
-        {!page && <p className="lead">{t.soon}</p>}
-        {page?.sections?.map((section) =>
-          section.blockType === 'text' ? (
-            <Text key={section.id} language={language} section={section} />
-          ) : (
-            <Form key={section.id} language={language} section={section} words={t.form} />
-          ),
+        {!hero && first?.blockType !== 'title' && <Title heading={title} />}
+        {!page && (
+          <section className="block" data-pad>
+            <p className="lead">{t.soon}</p>
+          </section>
         )}
+        {/* The first screen stays in place while the block after it, and that one alone, slides over it. */}
+        {hero && <div>{sections.slice(0, 2)}</div>}
+        {hero ? sections.slice(2) : sections}
       </main>
-      {site.links.length > 0 && (
-        <footer>
-          <nav aria-label={t.links} className="bar">
-            {site.links.map(({ id, label, url }) => (
-              <a href={url} key={id}>
-                {label}
-              </a>
-            ))}
-          </nav>
-        </footer>
-      )}
-    </div>
+      <Footer language={language} links={site.foot} name={site.name} words={t} />
+    </>
   )
 }

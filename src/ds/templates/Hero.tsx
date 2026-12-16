@@ -1,0 +1,60 @@
+import { type CSSProperties, Fragment } from 'react'
+
+import { type Language, toHref } from '@/i18n/address'
+import type { HeroBlock } from '@/payload-types'
+
+import { fit } from '../atoms/fit'
+import { ButtonLink } from '../molecules/Button'
+import { CutOut, uploaded } from '../molecules/Picture'
+import { Follow } from './Follow'
+
+// The first screen: a sky, the headline, and a person cut out of their photo in front of it. What matters in the
+// picture, such as a face, always stands between the headline and the foot of the window.
+export function Hero({ language, section }: { language: Language; section: HeroBlock }) {
+  const { heading, text, note, button, picture, subject } = section
+  const image = uploaded(picture)
+  const lines = heading.split('\n')
+  const ratio = image ? image.height / image.width : 1
+  let word = 0
+  return (
+    <section
+      className="hero"
+      style={
+        {
+          '--fit': fit(heading),
+          '--lines': lines.length,
+          '--subject-top': ((subject?.top ?? 20) / 100) * ratio,
+          '--subject-height': ((subject?.height ?? 20) / 100) * ratio,
+          '--subject-x': (subject?.x ?? 50) / 100,
+        } as CSSProperties
+      }
+    >
+      <Follow />
+      <h1 className="display hero__title">
+        <span>
+          {lines.map((line, at) => (
+            <Fragment key={at}>
+              {at > 0 && ' '}
+              <span className="hero__line">
+                {line.split(' ').map((one, place) => (
+                  <Fragment key={place}>
+                    {place > 0 && ' '}
+                    <span style={{ '--i': word++ } as CSSProperties}>{one}</span>
+                  </Fragment>
+                ))}
+              </span>
+            </Fragment>
+          ))}
+        </span>
+      </h1>
+      <CutOut className="hero__picture" eager picture={picture} sizes="148vw" />
+      <div className="hero__card stack">
+        {text && <p>{text}</p>}
+        {note && <p className="hero__note">{note}</p>}
+        {button?.label && button.url && (
+          <ButtonLink href={toHref(language, button.url)}>{button.label}</ButtonLink>
+        )}
+      </div>
+    </section>
+  )
+}

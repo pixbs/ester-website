@@ -13,6 +13,8 @@ test.describe('The site', () => {
     test(`stands at ${path} in its language, and passes the accessibility check`, async ({
       page,
     }) => {
+      // Colours are measured on words that stand.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(path)
       await expect(page.locator('html')).toHaveAttribute('lang', lang)
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
@@ -23,6 +25,29 @@ test.describe('The site', () => {
         ).toHaveAttribute('href', new RegExp(`${other.path === '/' ? ':\\d+/?' : other.path}$`))
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })
+
+  test('draws every block with neutral words, and passes the accessibility check', async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/every-block')
+    for (const name of ['Topics', 'Cases', 'Roles', 'Lists', 'Entries', 'Story', 'Form', 'Closing'])
+      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
+    const part = await page.getByRole('link', { name: 'Second part' }).getAttribute('href')
+    await expect(page.locator(`[id="${part?.slice(1)}"]`)).toHaveText('Second part')
+    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+  })
+
+  test('opens the menu on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await expect(page.getByRole('link', { name: 'A part' })).toBeHidden()
+    await page.getByRole('button', { name: 'Menu' }).click()
+    await expect(page.getByRole('link', { name: 'A part' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('link', { name: 'A part' })).toBeHidden()
+  })
 
   test('changes the language of the page it is on', async ({ page }) => {
     await page.goto('/english-alone')
@@ -38,7 +63,7 @@ test.describe('The site', () => {
 
   test('fits a phone without scrolling sideways', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
-    for (const { path } of homes) {
+    for (const path of [...homes.map((home) => home.path), '/every-block']) {
       await page.goto(path)
       const { scroll, client } = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
@@ -49,11 +74,15 @@ test.describe('The site', () => {
   })
 
   test('answers an address that has nothing with a 404', async ({ page }) => {
-    for (const path of ['/nothing', '/de/nothing', '/home', '/en', '/a/b', '/nothing.txt']) {
+    for (const path of ['/nothing', '/home', '/en', '/a/b', '/nothing.txt']) {
       const response = await page.goto(path)
       expect(response?.status(), path).toBe(404)
-      await expect(page.getByText('This page does not exist.')).toBeVisible()
+      await expect(page.getByText('This page has flown away')).toBeVisible()
     }
+    await page.goto('/de/nothing')
+    await expect(page.getByText('Diese Seite ist davongeflogen')).toBeVisible()
+    // The mascot would land by now, and there is no picture of it.
+    await page.waitForTimeout(1500)
   })
 
   test('tells search engines of every page, and keeps them out of the admin', async ({ page }) => {

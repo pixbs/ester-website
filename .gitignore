@@ -2,6 +2,8 @@
 /references/
 /design-kit/
 /content/
+# The pictures of the blocks in the admin show that content.
+/public/blocks/
 
 # Secrets. Nothing that starts with .env is committed, except the example.
 .env*

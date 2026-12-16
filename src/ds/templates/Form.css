@@ -1,0 +1,46 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  background: var(--paper);
+}
+
+.contact > .picture {
+  height: 100%;
+}
+
+.contact__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-7) var(--edge);
+}
+
+.contact[data-plain] .contact__body {
+  grid-column: 1 / -1;
+}
+
+/* Room for what hangs over the edge of the block above. */
+.story + .contact .contact__body {
+  padding-top: calc(var(--s-7) + var(--s-5));
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-4);
+  font-weight: var(--fw-typed);
+}
+
+@media (width <= 860px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact > .picture {
+    display: none;
+  }
+
+  .story + .contact .contact__body {
+    padding-top: var(--s-7);
+  }
+}

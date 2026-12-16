@@ -1,0 +1,84 @@
+.text {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  column-gap: var(--s-4);
+  align-items: start;
+  background: var(--paper);
+}
+
+.text > .picture {
+  height: var(--h-3);
+}
+
+.text__contents {
+  position: sticky;
+  top: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.text[data-plain] > .text__body {
+  grid-column: 1 / -1;
+}
+
+.text__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.prose > * + * {
+  margin-top: var(--s-3);
+}
+
+.prose > * + h2 {
+  margin-top: var(--s-6);
+}
+
+.prose > h2 {
+  scroll-margin-top: var(--s-5);
+}
+
+.prose :is(p, ul, ol, blockquote) {
+  max-width: var(--w-text);
+}
+
+.prose li {
+  position: relative;
+  padding-left: var(--s-4);
+}
+
+.prose ul > li::before {
+  content: '';
+  position: absolute;
+  inset: 0.65em auto auto 0;
+  width: var(--s-2);
+  height: var(--s-1);
+  background: var(--accent);
+}
+
+.prose ol {
+  list-style: decimal inside;
+}
+
+.prose ol > li {
+  padding-left: 0;
+}
+
+.prose blockquote {
+  padding: var(--s-3);
+  background: var(--sky-1);
+  font: var(--f-lead);
+}
+
+@media (width <= 860px) {
+  .text {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-5);
+  }
+
+  .text__contents {
+    position: static;
+  }
+}

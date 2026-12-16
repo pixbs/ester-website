@@ -60,9 +60,10 @@ test.describe('Statistics', () => {
     await expect.poll(() => sent.length).toBeGreaterThan(0)
     expect(await cookies(page)).not.toHaveLength(0)
 
-    await page.getByRole('button', { name: 'Cookie settings' }).click()
+    await page.getByRole('contentinfo').getByRole('button', { name: 'Cookie settings' }).click()
     const reloaded = page.waitForEvent('load')
-    await page.getByRole('button', { name: 'Decline' }).click()
+    await page.getByRole('switch', { name: 'Visitor statistics' }).click()
+    await page.getByRole('button', { name: 'Save my choice' }).click()
     await reloaded
     await page.waitForLoadState('networkidle')
     const before = sent.length

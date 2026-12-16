@@ -1,6 +1,6 @@
 import type { Form } from '@/payload-types'
 
-type Base = { name: string; label: string; required: boolean }
+type Base = { name: string; label: string; required: boolean; half: boolean }
 
 // What the form organism draws for each field of the form builder.
 export type FormField =
@@ -14,6 +14,8 @@ export const formFields = (form: Form): FormField[] =>
       name: field.name,
       label: field.label || field.name,
       required: Boolean(field.required),
+      // Two fields of half a width share a row.
+      half: field.width === 50,
     }
     return field.blockType === 'select'
       ? {

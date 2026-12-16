@@ -1,0 +1,21 @@
+.answers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+
+.answers__row {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  gap: var(--s-3) var(--s-4);
+}
+
+.answers p:not(.lead) {
+  max-width: var(--w-text);
+}
+
+@media (width <= 860px) {
+  .answers__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

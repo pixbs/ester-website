@@ -1,6 +1,6 @@
 'use client'
 
-import { type FormEvent, useEffect, useRef, useState } from 'react'
+import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 
 import type { FormField } from '@/blocks/form/view'
 import { type Language, tags } from '@/i18n/address'
@@ -15,12 +15,14 @@ type Wrong = { missing: string[]; invalid: string[] }
 const fine: Wrong = { missing: [], invalid: [] }
 
 // The fields of the form builder in their order. The server checks them, and what was typed stays until it is sent.
+// Once it is sent, the answer takes the place of the form.
 export function Form(props: {
   form: number
   fields: FormField[]
   submit: string | null
   language: Language
   words: FormWords
+  children?: ReactNode
 }) {
   const { fields, words } = props
   const [state, setState] = useState<'idle' | 'sending' | 'limited' | 'failed' | 'sent'>('idle')
@@ -76,7 +78,11 @@ export function Form(props: {
         ]
           .filter(Boolean)
           .join(' ')
-      : words[state]
+      : state === 'sent'
+        ? ''
+        : words[state]
+
+  const sending = state === 'sending'
 
   return (
     <>
@@ -92,10 +98,25 @@ export function Form(props: {
           ))}
           {/* Only a machine fills what nobody sees. */}
           <input aria-hidden className="form__trap" name="website" tabIndex={-1} type="text" />
-          <Button type="submit">{props.submit || words.send}</Button>
+          <div className="form__foot">
+            <Button aria-disabled={sending} type="submit">
+              {props.submit || words.send}
+            </Button>
+            {props.children}
+          </div>
         </form>
       )}
-      <p role="status">{status}</p>
+      <div className="form__status" role="status">
+        {state === 'sent' ? (
+          <div className="done">
+            <p className="title">{words.sentTitle}</p>
+            <p className="lead">{words.sent}</p>
+          </div>
+        ) : (
+          status && <p className="role">{status}</p>
+        )}
+      </div>
+      {state === 'sent' && props.children}
     </>
   )
 }

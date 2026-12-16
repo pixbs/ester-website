@@ -1,0 +1,152 @@
+/* --letters is the size of the headline, --stack where the subject of the picture may begin, --wide the width of the
+   picture, and --top where its subject begins. */
+.hero {
+  --letters: min(var(--hero-text), (100vw - 2 * var(--edge)) / var(--fit));
+  --stack: calc(var(--bar) + var(--unit) * 0.2 + var(--letters) * 0.81 * var(--lines));
+  --room: calc(var(--view) - var(--hero-gap) - var(--hero-card-h, 0vw) - var(--stack));
+  --wide: clamp(var(--hero-min), var(--room) / var(--subject-height), var(--hero-max));
+  --top: min(
+    var(--stack),
+    var(--view) - var(--hero-gap) - var(--hero-card-h, 0vw) - var(--subject-height) * var(--wide)
+  );
+
+  position: sticky;
+  top: min(0vw, 100vh - var(--fold) - var(--sink));
+  z-index: 0;
+  overflow: clip;
+  height: calc(var(--fold) + var(--sink));
+  background: var(--sky-5);
+}
+
+.hero__title {
+  position: absolute;
+  top: calc(var(--bar) + var(--unit) * 0.2);
+  left: calc(var(--edge) + var(--pull));
+  z-index: 1;
+  color: var(--paper);
+  font-size: var(--letters);
+  line-height: var(--lh-hero);
+  translate: calc(var(--lean-x, 0) * -1.1vw) calc(var(--lean-y, 0) * -0.5vw);
+}
+
+.hero__title > span,
+.hero__line {
+  display: block;
+}
+
+.hero__line > span {
+  display: inline-block;
+}
+
+.hero__picture {
+  position: absolute;
+  top: calc(var(--top) - var(--subject-top) * var(--wide));
+  right: -1.5vw;
+  z-index: 2;
+  width: var(--wide);
+  height: auto;
+  translate: calc(var(--lean-x, 0) * 0.9vw) calc(var(--lean-y, 0) * 0.4vw);
+}
+
+.hero__card {
+  position: absolute;
+  top: calc(var(--bar) + var(--letters) * (0.88 * var(--lines) + 0.19));
+  left: var(--edge);
+  z-index: 3;
+  width: var(--hero-card);
+  padding: var(--hero-card-pad);
+  background: var(--paper);
+  font: var(--f-hero-card);
+}
+
+.hero__card:empty {
+  display: none;
+}
+
+.hero__note {
+  font-weight: bold;
+  line-height: var(--lh-note);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__line > span {
+    animation: dawn var(--d-4) var(--ease-arrive) calc(var(--i) * var(--step-1)) both;
+  }
+
+  .hero__card {
+    animation: rise var(--d-4) var(--ease-arrive) var(--d-2) both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media not ((width <= 860px) and (aspect-ratio <= 1/1)) {
+      .hero__title > span {
+        animation: sink linear both;
+        animation-timeline: scroll();
+        animation-range: 0 70vh;
+      }
+
+      .hero__card {
+        animation:
+          rise var(--d-4) var(--ease-arrive) var(--d-2) both,
+          sink linear both;
+        animation-timeline: auto, scroll();
+        animation-range:
+          normal,
+          0 70vh;
+      }
+    }
+  }
+}
+
+@media (width <= 860px) and (aspect-ratio <= 1/1) {
+  .hero {
+    position: relative;
+    top: 0;
+    height: var(--view);
+  }
+
+  .hero__title {
+    top: calc(var(--bar) + 0.6vw);
+  }
+
+  .hero__picture {
+    right: auto;
+    left: calc(72vw - var(--wide) * var(--subject-x));
+  }
+
+  .hero__card {
+    top: auto;
+    bottom: var(--edge);
+  }
+}
+
+@media (width <= 600px) and (aspect-ratio <= 1/1) {
+  .hero__picture {
+    left: calc(58vw - var(--wide) * var(--subject-x));
+  }
+
+  .hero__card {
+    --gap: var(--hero-card-gap);
+  }
+
+  .hero__card .button {
+    width: 100%;
+  }
+}
+
+@media (height <= 560px) and (aspect-ratio >= 1/1) {
+  .hero__card {
+    --gap: var(--s-1);
+
+    flex-flow: row wrap;
+    align-items: center;
+  }
+
+  .hero__card > :first-child {
+    flex: 1 0 100%;
+  }
+
+  .hero__note {
+    flex: 1;
+  }
+}

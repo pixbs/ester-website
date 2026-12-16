@@ -1,0 +1,72 @@
+.story {
+  z-index: 2;
+  background: var(--paper);
+}
+
+/* Room for what hangs over the foot, where the next block leaves none. */
+.story:has(+ .block:not([data-pad], .contact, .roles)) {
+  margin-bottom: var(--s-7);
+}
+
+.story > .picture {
+  height: var(--h-1);
+}
+
+.story__text {
+  position: absolute;
+  bottom: calc(var(--s-5) * -1);
+  left: var(--edge);
+  z-index: 2;
+  width: var(--h-3);
+  padding: var(--s-4);
+  background: var(--paper);
+}
+
+.story__second {
+  position: absolute;
+  right: var(--edge);
+  bottom: calc(var(--s-6) * -1);
+  z-index: 2;
+  width: var(--w-small);
+}
+
+.story__second > .picture {
+  height: var(--h-5);
+}
+
+.story__second > .note {
+  position: absolute;
+  inset: calc(100% + var(--s-1)) auto auto 0;
+}
+
+@media (width <= 860px) {
+  .story__text,
+  .story__second {
+    position: relative;
+    inset: auto;
+    width: auto;
+  }
+
+  .story__text {
+    margin: calc(var(--s-7) * -1) var(--edge) 0;
+  }
+
+  .story__second {
+    margin: var(--s-3) var(--edge) 0;
+  }
+
+  .story__second > .note {
+    position: static;
+    padding-top: var(--s-1);
+  }
+}
+
+@media (width <= 600px) {
+  .story__text {
+    margin: calc(var(--s-6) * -1) var(--s-6) 0 0;
+  }
+
+  .story__second {
+    margin: 0 0 0 var(--s-6);
+  }
+}

@@ -1,0 +1,77 @@
+.closing {
+  overflow: clip;
+  height: calc(var(--closing) + var(--s-7));
+}
+
+.closing > .display {
+  position: absolute;
+  top: calc(var(--s-7) + 10.6vw);
+  left: calc(var(--edge) + var(--pull));
+  z-index: 1;
+  font-size: min(var(--t-closing), (100vw - 2 * var(--edge)) / var(--fit));
+  line-height: var(--lh-figure);
+}
+
+.closing > .display > span {
+  display: inline-block;
+  white-space: pre;
+}
+
+.closing__picture {
+  position: absolute;
+  bottom: -7.6vw;
+  left: -3.6vw;
+  z-index: 2;
+  width: var(--closing-picture);
+  height: auto;
+  pointer-events: none;
+}
+
+.closing__turning {
+  transform-origin: var(--x) var(--y);
+}
+
+.closing__turning > img {
+  width: 100%;
+  height: auto;
+}
+
+/* A wheel seen from the side: pressed flat along its axis, turned, and stretched again. */
+@keyframes turn {
+  from {
+    transform: rotate(var(--axis)) scaleY(var(--squash)) rotate(0deg)
+      scaleY(calc(1 / var(--squash))) rotate(calc(var(--axis) * -1));
+  }
+
+  to {
+    transform: rotate(var(--axis)) scaleY(var(--squash)) rotate(360deg)
+      scaleY(calc(1 / var(--squash))) rotate(calc(var(--axis) * -1));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closing__turning {
+    animation: turn var(--d-turn) linear infinite;
+  }
+}
+
+@media (width <= 860px) {
+  .closing > .display {
+    top: calc(var(--s-7) + 21vw);
+  }
+
+  .closing__picture {
+    bottom: -5vw;
+  }
+}
+
+@media (width <= 600px) {
+  .closing > .display {
+    top: calc(var(--s-7) + 36.6vw);
+  }
+
+  .closing__picture {
+    bottom: 0;
+    left: -5.6vw;
+  }
+}

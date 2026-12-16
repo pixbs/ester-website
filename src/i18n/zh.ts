@@ -4,10 +4,15 @@ const zh: Dictionary = {
   soon: '新網站即將上線。',
   languages: '語言',
   links: '連結',
+  main: '主選單',
+  menu: '選單',
+  contents: '本頁內容',
+  top: '回到頂端',
   form: {
     send: '送出',
     sending: '傳送中…',
-    sent: '訊息已送出，我會盡快回覆您。',
+    sentTitle: '訊息已送出',
+    sent: '我會盡快回覆您。',
     missing: '請填寫：{list}。',
     address: '電子郵件地址不完整。',
     limited: '訊息過多，請於一小時後再試。',
@@ -18,6 +23,11 @@ const zh: Dictionary = {
     accept: '同意',
     decline: '拒絕',
     settings: 'Cookie 設定',
+    close: '關閉',
+    save: '儲存我的選擇',
+    needed: '網站必要功能',
+    always: '永遠開啟',
+    kept: '您的選擇只保存在您的裝置上，為期六個月。',
   },
 }
 
