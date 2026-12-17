@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { type CSSProperties, Fragment } from 'react'
 
 import { type Language, toHref } from '@/i18n/address'
@@ -18,6 +19,7 @@ export function Hero(props: { language: Language; section: HeroBlock; first?: bo
   const { language, section, first } = props
   const { heading, text, note, button, picture, subject } = section
   const image = uploaded(picture)
+  const sky = uploaded(section.sky)
   const lines = heading.split('\n')
   const ratio = image ? image.height / image.width : 1
   let word = 0
@@ -53,6 +55,9 @@ export function Hero(props: { language: Language; section: HeroBlock; first?: bo
         </span>
       </h1>
       <CutOut className="hero__picture" first={first} picture={picture} sizes={WIDE} />
+      {/* After the picture, which alone is loaded ahead; a sky is soft, so the window's width is enough where a tall
+          window cuts it narrower. */}
+      {sky && <Image {...sky} alt="" className="hero__sky" sizes="100vw" />}
       <div className="hero__card stack">
         {text && <p>{text}</p>}
         {note && <p className="hero__note">{note}</p>}

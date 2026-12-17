@@ -331,6 +331,10 @@ export interface HeroBlock {
     top?: number | null;
     height?: number | null;
   };
+  /**
+   * A sky behind it all. Without one the sky is a flat blue.
+   */
+  sky?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -1155,6 +1159,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
         top?: T;
         height?: T;
       };
+  sky?: T;
   id?: T;
   blockName?: T;
 }
