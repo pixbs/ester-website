@@ -21,6 +21,7 @@ const key = (name: string) => ({ Authorization: `users API-Key a-local-api-key-f
 const admin = key('mcp-admin')
 const content = key('mcp-content')
 const slug = 'mcp-seite'
+const every = 'mcp-every-language'
 const rule = 'MCP, a rule only the admin holds.'
 const exposed = ['forms', 'media', 'pages', 'site', 'words']
 
@@ -65,7 +66,7 @@ const clear = async () => {
     depth: 0,
     locale: 'en',
     overrideAccess: true,
-    where: { slug: { equals: slug } },
+    where: { slug: { in: [slug, every] } },
   })
   await payload.delete({
     collection: 'media',
@@ -222,6 +223,87 @@ describe('MCP', () => {
     expect(english.result?.isError, said(english)).toBeFalsy()
   })
 
+  it('publishes no language at once without its description, and names the language that lacks one', async () => {
+    const write = (locale: 'de' | 'zh', data: object) =>
+      payload.update({
+        collection: 'pages',
+        where: { slug: { equals: every } },
+        data,
+        depth: 0,
+        draft: true,
+        fallbackLocale: false,
+        locale,
+        overrideAccess: true,
+      })
+    const made = await payload.create({
+      collection: 'pages',
+      data: { title: 'Every', slug: every, description: 'A sentence.' },
+      depth: 0,
+      draft: true,
+      fallbackLocale: false,
+      locale: 'en',
+      overrideAccess: true,
+    })
+    await write('de', { title: 'Jede' })
+    const needed = 'write the description with locale "de" first'
+    await write('zh', { title: '每一', description: '一句話。' })
+
+    // Every way to publish every language at once: the MCP's tool, and the REST API that the admin uses.
+    const tool = (args: object) =>
+      call('updateDocument', {
+        slug: 'pages',
+        id: made.id,
+        data: { _status: 'published' },
+        ...args,
+      })
+    const patch = (query: string) =>
+      rest(`/pages/${made.id}?${query}`, {
+        method: 'PATCH',
+        headers: { ...content, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ _status: 'published' }),
+      })
+    for (const answer of [
+      await tool({ locale: 'en', publishAllLocales: true }),
+      await tool({ locale: 'all' }),
+    ]) {
+      expect(answer.result?.isError, said(answer)).toBe(true)
+      expect(said(answer)).toContain(needed)
+    }
+    for (const response of [
+      await patch('locale=en&publishAllLocales=true'),
+      await patch('locale=all'),
+    ]) {
+      const text = await response.text()
+      expect(response.status, text).toBe(400)
+      expect(text).toContain(JSON.stringify(needed).slice(1, -1))
+    }
+    const published = await payload.findByID({
+      collection: 'pages',
+      id: made.id,
+      depth: 0,
+      draft: false,
+      fallbackLocale: false,
+      locale: 'all',
+      overrideAccess: true,
+    })
+    expect(JSON.stringify(published._status)).not.toContain('published')
+
+    // With the German description written, the same call publishes every language.
+    await write('de', { description: 'Ein Satz.' })
+    const answer = await tool({ locale: 'en', publishAllLocales: true })
+    expect(answer.result?.isError, said(answer)).toBeFalsy()
+    const after = await payload.findByID({
+      collection: 'pages',
+      id: made.id,
+      depth: 0,
+      draft: false,
+      fallbackLocale: false,
+      locale: 'all',
+      overrideAccess: true,
+    })
+    expect(after.description).toMatchObject({ de: 'Ein Satz.', en: 'A sentence.' })
+  })
+
   it('writes the menu of Site in German alone, and leaves the English menu and foot as they are', async () => {
     const english = {
       menu: [{ label: 'A part', url: '/#part' }],
@@ -233,6 +315,15 @@ describe('MCP', () => {
       depth: 0,
       fallbackLocale: false,
       locale: 'en',
+      overrideAccess: true,
+    })
+    // The name has no default, so each language holds its own.
+    await payload.updateGlobal({
+      slug: 'site',
+      data: { name: 'Ein Name' },
+      depth: 0,
+      fallbackLocale: false,
+      locale: 'de',
       overrideAccess: true,
     })
 

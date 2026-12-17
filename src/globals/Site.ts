@@ -43,6 +43,7 @@ export const Site: GlobalConfig = {
     'Site',
     '',
     '- Never write the email address into a page.',
+    '- The name is needed in each language: write it with the first write in that language.',
     '- The menu and the foot are written in each language on their own: leave out the id of a row read in another language.',
   ),
   fields: [
@@ -51,7 +52,6 @@ export const Site: GlobalConfig = {
       type: 'text',
       localized: true,
       required: true,
-      defaultValue: 'Ester Xiao',
     },
     {
       name: 'jobTitle',
@@ -81,7 +81,7 @@ export const Site: GlobalConfig = {
       labels: { singular: 'Link', plural: 'Links' },
       admin: {
         description:
-          'Other ways to reach Ester, beside every form, the same in every language. Those that are web addresses are profiles to search engines.',
+          'Other ways to reach the owner, beside every form, the same in every language. Those that are web addresses are profiles to search engines.',
       },
       fields: [
         {

@@ -42,9 +42,14 @@ export function Header(props: {
           setOpen(false)
         }
       >
-        <a className="link header__name" href={toAddress(language, '/')}>
-          {name}
-        </a>
+        {/* Without a name, an empty place keeps the menu where it stands. */}
+        {name ? (
+          <a className="link header__name" href={toAddress(language, '/')}>
+            {name}
+          </a>
+        ) : (
+          <span />
+        )}
         <button
           aria-controls="menu"
           aria-expanded={open}

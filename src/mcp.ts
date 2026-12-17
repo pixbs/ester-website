@@ -4,9 +4,9 @@ import type { Block, Field, FlattenedField } from 'payload'
 // How an agent writes, whatever it writes.
 const writing = `How to write
 
-- Ester is the owner of the site and speaks as "I". The reader is a manager or a C-level officer deciding whether to hire Ester.
+- The owner of the site speaks as "I". The reader is a manager or a C-level officer deciding whether to hire the owner.
 - Plain words and short sentences. Say what was done and what it changed, with the number.
-- Every fact comes from Ester. Never invent a figure, a client, a date or a quote, and never name a client.
+- Every fact comes from the owner. Never invent a figure, a client, a date or a quote, and never name a client.
 - German uses "Sie". Chinese is Traditional Chinese as written in Taiwan.
 
 Writing over MCP
@@ -30,7 +30,7 @@ Rich text
 
 Pictures
 
-- Each picture is a document of media, with alt in every language, credit where it is not Ester's own, and focalX and focalY: the point, in percent from the left and the top, that stays in view when the picture is cut.
+- Each picture is a document of media, with alt in every language, credit where it is not the owner's own, and focalX and focalY: the point, in percent from the left and the top, that stays in view when the picture is cut.
 - A file up to about 3 MB goes inline: file {"source":"base64"}.
 - A larger one, such as an original photograph of 10 to 20 MB: getUploadInstructions with filename, filesize in bytes and mimeType, send the bytes as its answer says, then within the hour give createDocuments file {"source":"uploadReference","file":<the file of that answer>}.
 - A file already online at the one host the site allows: file {"source":"externalURL","url":...}.

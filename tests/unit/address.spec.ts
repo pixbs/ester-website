@@ -1,6 +1,9 @@
+import { NextRequest } from 'next/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { fromAddress, languages, origin, toAddress, toHref, toRoute } from '@/i18n/address'
+import { Pages } from '@/collections/Pages'
+import { fromAddress, languages, origin, system, toAddress, toHref, toRoute } from '@/i18n/address'
+import { config, proxy } from '@/proxy'
 
 describe('an address', () => {
   it('has no language in English, and a language in German and Chinese', () => {
@@ -50,6 +53,41 @@ describe('an address', () => {
 
   it('has one form: the English code in an address is a page that does not exist', () => {
     expect(toRoute('en', fromAddress('/en').path)).toBe('/en/en')
+  })
+})
+
+describe('the addresses of the system', () => {
+  const field = Pages.fields.find((one) => 'name' in one && one.name === 'slug')
+  const slug = (value: string) =>
+    (field as { validate: (value: string) => string | true }).validate(value)
+  const matched = (path: string) => new RegExp(`^${config.matcher[0]}$`).test(path)
+  const routed = (path: string) => {
+    const answer = proxy(new NextRequest(new URL(path, 'http://localhost')))
+    const to = answer.headers.get('x-middleware-rewrite')
+    return to ? new URL(to).pathname : path
+  }
+
+  it('are no page’s name, pass the proxy untouched and keep their links', () => {
+    for (const name of [...languages, ...system]) expect(slug(name), name).not.toBe(true)
+    for (const name of system) {
+      expect(matched(`/${name}`), name).toBe(false)
+      expect(toHref('de', `/${name}/a`), name).toBe(`/${name}/a`)
+    }
+    expect(matched('/imprint')).toBe(true)
+    // The matcher is written out for Next.js, and names the same list.
+    expect(config.matcher[0]).toBe(`/((?!(?:${system.join('|')})(?:/|$)).*)`)
+  })
+
+  it('leave licenses and blocks, folders of files, to a page of that name', () => {
+    for (const name of ['licenses', 'blocks']) {
+      expect(slug(name), name).toBe(true)
+      expect(routed(`/${name}`), name).toBe(`/en/${name}`)
+      expect(routed(`/de/${name}`), name).toBe(`/de/${name}`)
+      expect(toHref('de', `/${name}`), name).toBe(`/de/${name}`)
+      // The files in them have a dot, which no slug has, and stay where they are.
+      expect(routed(`/${name}/a.txt`), name).toBe(`/${name}/a.txt`)
+      expect(toHref('de', `/${name}/a.txt`), name).toBe(`/${name}/a.txt`)
+    }
   })
 })
 

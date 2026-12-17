@@ -43,6 +43,17 @@ describe('structured data', () => {
     expect(Object.keys(profile.mainEntity).sort()).toEqual(['@type', 'name', 'url'])
   })
 
+  it('names no person and no way back before the admin names the site', () => {
+    const unnamed = { ...site, name: '' }
+    for (const slug of ['home', 'imprint']) {
+      const graph = structuredData({ language: 'en', slug, title: 'B', site: unnamed })[
+        '@graph'
+      ] as Record<string, unknown>[]
+      expect(graph, slug).toEqual([expect.objectContaining({ '@type': 'WebSite' })])
+      expect(graph[0], slug).not.toHaveProperty('name')
+    }
+  })
+
   it('leads back to the first page from any other', () => {
     const [, trail] = structuredData({ language: 'zh', slug: 'imprint', title: 'B', site })[
       '@graph'

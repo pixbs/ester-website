@@ -10,7 +10,8 @@ const filled = (thing: Thing): Thing =>
     ),
   )
 
-// What search engines read of a page: the site on every page, the person on the first page, the way back elsewhere.
+// What search engines read of a page: the site on every page, and once the admin names it, the person on the first
+// page and the way back elsewhere, since neither stands without a name.
 export function structuredData(props: {
   language: Language
   slug: string
@@ -34,7 +35,8 @@ export function structuredData(props: {
   })
   const page =
     slug === HOME
-      ? filled({
+      ? site.name &&
+        filled({
           '@type': 'ProfilePage',
           url: home,
           inLanguage: tags[language],
@@ -51,14 +53,14 @@ export function structuredData(props: {
             url: home,
           }),
         })
-      : {
+      : site.name && {
           '@type': 'BreadcrumbList',
           itemListElement: [
             filled({ '@type': 'ListItem', position: 1, name: site.name, item: home }),
             filled({ '@type': 'ListItem', position: 2, name: title, item: absolute(`/${slug}`) }),
           ],
         }
-  return { '@context': 'https://schema.org', '@graph': [website, page] }
+  return { '@context': 'https://schema.org', '@graph': page ? [website, page] : [website] }
 }
 
 // Text from the admin may hold </script>, which must not end the script it stands in.

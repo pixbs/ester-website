@@ -114,6 +114,19 @@ async function getPrivacy(payload: Payload) {
   return privacy.slug === HOME ? '/' : `/${privacy.slug}`
 }
 
+// A language not yet written in Site shows the English name, as a page not written in it shows the English page.
+async function getName(payload: Payload, language: Language, own?: null | string) {
+  if (own || language === languages[0]) return own ?? ''
+  const { name } = await payload.findGlobal({
+    slug: 'site',
+    depth: 0,
+    locale: languages[0],
+    select: { name: true },
+    ...site,
+  })
+  return name ?? ''
+}
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
@@ -135,7 +148,8 @@ export const getSite = unstable_cache(
         ...site,
       })
     return {
-      name,
+      // Empty until it is written in the admin.
+      name: await getName(payload, language, name),
       jobTitle,
       knowsLanguage: knowsLanguage ?? [],
       links: links ?? [],

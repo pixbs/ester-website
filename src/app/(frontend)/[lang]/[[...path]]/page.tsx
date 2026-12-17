@@ -23,6 +23,10 @@ import { asScript, structuredData } from './structured'
 
 const pathOf = (slug: string) => (slug === HOME ? '/' : `/${slug}`)
 
+// A title in a tab and a search result, followed by the name of the site once the admin holds one.
+const named = (title: string, name: string) =>
+  name && title !== name ? `${title} · ${name}` : title
+
 // Pages are static and made at each request in draft mode alone, so no `dynamic` is set: force-static would hide who
 // is signed in, and even naming 'auto' makes every page dynamic.
 export async function generateStaticParams() {
@@ -49,16 +53,18 @@ export async function generateMetadata({
   if (!shown) {
     const language = hasLanguage(lang) ? lang : languages[0]
     const [{ dictionary }, { name }] = await Promise.all([getSpoken(language), getSite(language)])
-    return { title: `${dictionary.lost.title} · ${name}`, robots: { index: false } }
+    return { title: named(dictionary.lost.title, name), robots: { index: false } }
   }
   const { language, page, slug } = shown
   // A page not written in this language shows the English one, which is also the one to share.
   const shownIn = page?.language ?? language
-  const { name, share } = await getSite(shownIn)
+  const [{ name, share }, { dictionary }] = await Promise.all([
+    getSite(shownIn),
+    getSpoken(shownIn),
+  ])
   const written: Language[] = page?.written ?? [...languages]
   const address = (one: Language) => toAddress(one, pathOf(slug))
-  const title =
-    page?.searchTitle || (page && page.title !== name ? `${page.title} · ${name}` : name)
+  const title = page?.searchTitle || (page ? named(page.title, name) : name || dictionary.soon)
   const description = page?.description ?? undefined
   const picture = forSharing(page?.image) ?? share
   return {
@@ -73,7 +79,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: 'website',
-      siteName: name,
+      siteName: name || undefined,
       title,
       description,
       url: address(shownIn),
@@ -91,7 +97,8 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   if (!shown) return <Gone lang={lang} />
   const { language, page, slug } = shown
   const [{ dictionary: t }, site] = await Promise.all([getSpoken(language), getSite(language)])
-  const title = page?.title ?? site.name
+  // Before the first page, the name of the site is its heading; before the name too, the words that say it is coming.
+  const title = page?.title ?? (site.name || t.soon)
   const lead = firstPictured(page?.sections ?? [])
   const sections = (page?.sections ?? []).map((section, at) => (
     <Section
@@ -128,7 +135,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
         lang={page && page.language !== language ? tags[page.language] : undefined}
       >
         {!hero && first?.blockType !== 'title' && <Title heading={title} />}
-        {!page && (
+        {!page && site.name && (
           <section className="block" data-pad>
             <p className="lead">{t.soon}</p>
           </section>
