@@ -1,6 +1,6 @@
 import { expect, test } from './test'
 
-type Watched = Window & { largest: number; shifts: number }
+type Watched = Window & { largest: number; element: string; shifts: number }
 
 test.describe('The largest paint', () => {
   for (const width of [390, 1440])
@@ -30,9 +30,13 @@ test.describe('The largest paint', () => {
         await page.addInitScript(() => {
           const watched = window as unknown as Watched
           watched.largest = 0
+          watched.element = ''
           watched.shifts = 0
           new PerformanceObserver((list) => {
-            for (const entry of list.getEntries()) watched.largest = entry.startTime
+            for (const entry of list.getEntries() as LargestContentfulPaint[]) {
+              watched.largest = entry.startTime
+              watched.element = entry.element?.closest('.hero__card') ? 'card' : ''
+            }
           }).observe({ type: 'largest-contentful-paint', buffered: true })
           new PerformanceObserver((list) => {
             for (const entry of list.getEntries())
@@ -40,13 +44,14 @@ test.describe('The largest paint', () => {
           }).observe({ type: 'layout-shift', buffered: true })
         })
         await page.goto(path, { waitUntil: 'commit' })
-        // The face arrives a second after the first paint, however long this machine takes to it.
+        // The face arrives a second after the first paint, however long this machine takes to reach it.
         await page.waitForFunction(
           () => performance.getEntriesByName('first-contentful-paint').length > 0,
         )
+        expect(await page.evaluate(() => document.fonts.check('1em "Instrument Sans"'))).toBe(false)
         await new Promise((done) => setTimeout(done, 1000))
         arrive()
-        const { first, largest, shifts } = await page.evaluate(async () => {
+        const { first, largest, element, shifts } = await page.evaluate(async () => {
           await document.fonts.load('700 condensed 1em "Instrument Sans"', 'A')
           await document.fonts.load('1em "Instrument Sans"', 'A')
           await new Promise((done) => setTimeout(done, 1500))
@@ -54,10 +59,14 @@ test.describe('The largest paint', () => {
           return {
             first: performance.getEntriesByName('first-contentful-paint')[0].startTime,
             largest: watched.largest,
+            element: watched.element,
             shifts: watched.shifts,
           }
         })
         // Measured against the same load, so a slow machine moves both paints alike.
+        // Where there is a first screen, its enlarged card is what the largest paint weighs.
+        if (path === '/every-block') expect(element).toBe('card')
+        expect(largest).toBeGreaterThanOrEqual(first)
         expect(largest - first).toBeLessThan(100)
         expect(shifts).toBeLessThan(0.02)
       })
