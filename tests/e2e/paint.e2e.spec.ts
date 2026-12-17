@@ -11,7 +11,7 @@ const pages: Record<string, { style?: string; part?: string; picture?: boolean; 
     '/every-block': { style: '.hero__card p { font-size: 3em }', part: '.hero__card' },
     // The neutral picture is a dot, so a photograph's worth of noise stands in for it.
     '/a-title': { part: '.fact .picture', picture: true },
-    // Its number is set wider in the face than in the fallback, which the face's own issue settles.
+    // Its number is wider in the face than in the fallback: a shift of the typeface, not of an entrance.
     '/an-address-with-nothing': {
       style: '.lost__card p { font-size: 3em }',
       part: '.lost__card',
