@@ -1,13 +1,12 @@
 import config from '@payload-config'
 import { type Field, getPayload, type Payload } from 'payload'
-import { randomBytes } from 'node:crypto'
-import { crc32, deflateSync } from 'node:zlib'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { blocksIn } from '@/mcp'
 
 import { content, type Language, languages } from '../fixtures/content'
 import { agent, agentKey, fill } from '../fixtures/neutral'
+import { noise } from '../fixtures/noise'
 
 let payload: Payload
 let mcp: ReturnType<typeof agent>
@@ -69,31 +68,6 @@ const blocksOf = (value: unknown, found: Doc[] = []): Doc[] => {
     Object.values(object).forEach((one) => blocksOf(one, found))
   }
   return found
-}
-
-// A picture of noise, which no format makes small, as a PNG whose rows are stored as they are.
-const noise = (width: number, height: number) => {
-  const chunk = (type: string, data: Buffer) => {
-    const body = Buffer.concat([Buffer.from(type), data])
-    const size = Buffer.alloc(4)
-    size.writeUInt32BE(data.length)
-    const sum = Buffer.alloc(4)
-    sum.writeUInt32BE(crc32(body))
-    return Buffer.concat([size, body, sum])
-  }
-  const head = Buffer.alloc(13)
-  head.writeUInt32BE(width, 0)
-  head.writeUInt32BE(height, 4)
-  head.set([8, 2, 0, 0, 0], 8)
-  const rows = Array.from({ length: height }, () =>
-    Buffer.concat([Buffer.from([0]), randomBytes(width * 3)]),
-  )
-  return Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk('IHDR', head),
-    chunk('IDAT', deflateSync(Buffer.concat(rows), { level: 0 })),
-    chunk('IEND', Buffer.alloc(0)),
-  ])
 }
 
 beforeAll(async () => {

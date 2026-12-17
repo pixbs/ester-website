@@ -130,8 +130,9 @@
     animation-duration: calc(var(--d-drift) * 0.618);
   }
 
+  /* The card moves but never fades in, so that its words count at their first paint. */
   .lost__card {
-    animation: rise var(--d-4) var(--ease-arrive) var(--d-4) both;
+    animation: lift var(--d-4) var(--ease-arrive) var(--d-4) both;
   }
 }
 

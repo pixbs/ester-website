@@ -126,6 +126,22 @@
     animation: dawn var(--d-5) var(--ease-arrive) calc(var(--i, 0) * var(--step-2)) both;
   }
 
+  /* In the window at load a part moves but is never hidden: Chrome counts what it first paints unseen or clipped shut
+     only when it is painted again, which is when the typeface arrives. */
+  [data-motion] [data-first][data-in='picture'] > span {
+    animation-name: none, settle;
+  }
+
+  [data-motion] [data-first][data-in='rise'],
+  [data-motion] [data-first][data-in='list'] > * {
+    animation-name: lift;
+  }
+
+  [data-motion] [data-first][data-in='card'],
+  [data-motion] [data-first][data-in='tiles'] > * {
+    animation-name: none;
+  }
+
   [data-motion] [data-in]:not([data-seen]),
   [data-motion] [data-in]:not([data-seen]) *:not([data-always]) {
     animation-play-state: paused !important;
