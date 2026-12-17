@@ -18,6 +18,15 @@
   background: var(--sky-5);
 }
 
+.hero__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
 .hero__title {
   position: absolute;
   top: calc(var(--bar) + var(--unit) * 0.2);
@@ -160,6 +169,10 @@
     top: 0;
     height: var(--view);
     background: none;
+  }
+
+  .hero__sky {
+    display: none;
   }
 
   .hero__title {

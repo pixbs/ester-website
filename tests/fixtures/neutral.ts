@@ -205,6 +205,7 @@ const every = (
       button: { label: t.button, url: '/#topics' },
       picture,
       subject: { x: 40, top: 10, height: 30 },
+      sky: second,
     },
     {
       blockType: 'topics',
