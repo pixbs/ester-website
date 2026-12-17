@@ -21,8 +21,8 @@ import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidat
 import { HOME, languages, origin, system } from '@/i18n/address'
 import { forAgents } from '@/mcp'
 
-// A draft may be without a description; a page is published in a language only with one in that language. Payload
-// checks each language it publishes on its own, also all at once, and the answer names that language.
+// A page is published in a language only with a description in it, and the answer names that language, which Payload
+// sets for each one it checks, also when it publishes all at once.
 const description: TextareaFieldValidation = (value, options) => {
   const { data, req } = options
   if ((data as { _status?: string })._status === 'published' && !value?.trim()) {

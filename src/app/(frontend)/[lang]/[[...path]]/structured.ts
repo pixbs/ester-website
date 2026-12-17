@@ -10,8 +10,8 @@ const filled = (thing: Thing): Thing =>
     ),
   )
 
-// What search engines read of a page: the site on every page; the person on the first page and the way back elsewhere
-// once the admin names the site, since neither stands without a name.
+// What search engines read of a page: the site on every page, and once the admin names it, the person on the first
+// page and the way back elsewhere, since neither stands without a name.
 export function structuredData(props: {
   language: Language
   slug: string
@@ -35,24 +35,23 @@ export function structuredData(props: {
   })
   const page =
     slug === HOME
-      ? filled({
+      ? site.name &&
+        filled({
           '@type': 'ProfilePage',
           url: home,
           inLanguage: tags[language],
           description: shown?.description,
           dateModified: shown?.updatedAt,
           isPartOf: { '@id': website['@id'] as string },
-          mainEntity: site.name
-            ? filled({
-                '@type': 'Person',
-                name: site.name,
-                jobTitle: site.jobTitle,
-                knowsLanguage: site.knowsLanguage,
-                // A profile is a web address; a form or a phone number is not one.
-                sameAs: site.links.map(({ url }) => url).filter((url) => /^https?:\/\//i.test(url)),
-                url: home,
-              })
-            : undefined,
+          mainEntity: filled({
+            '@type': 'Person',
+            name: site.name,
+            jobTitle: site.jobTitle,
+            knowsLanguage: site.knowsLanguage,
+            // A profile is a web address; a form or a phone number is not one.
+            sameAs: site.links.map(({ url }) => url).filter((url) => /^https?:\/\//i.test(url)),
+            url: home,
+          }),
         })
       : site.name && {
           '@type': 'BreadcrumbList',

@@ -74,6 +74,8 @@ describe('the addresses of the system', () => {
       expect(toHref('de', `/${name}/a`), name).toBe(`/${name}/a`)
     }
     expect(matched('/imprint')).toBe(true)
+    // The matcher is written out for Next.js, and names the same list.
+    expect(config.matcher[0]).toBe(`/((?!(?:${system.join('|')})(?:/|$)).*)`)
   })
 
   it('leave licenses and blocks, folders of files, to a page of that name', () => {

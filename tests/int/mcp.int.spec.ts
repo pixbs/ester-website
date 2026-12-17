@@ -286,12 +286,22 @@ describe('MCP', () => {
       locale: 'all',
       overrideAccess: true,
     })
-    expect(published._status).not.toMatchObject({ de: 'published' })
+    expect(JSON.stringify(published._status)).not.toContain('published')
 
     // With the German description written, the same call publishes every language.
     await write('de', { description: 'Ein Satz.' })
     const answer = await tool({ locale: 'en', publishAllLocales: true })
     expect(answer.result?.isError, said(answer)).toBeFalsy()
+    const after = await payload.findByID({
+      collection: 'pages',
+      id: made.id,
+      depth: 0,
+      draft: false,
+      fallbackLocale: false,
+      locale: 'all',
+      overrideAccess: true,
+    })
+    expect(after.description).toMatchObject({ de: 'Ein Satz.', en: 'A sentence.' })
   })
 
   it('writes the menu of Site in German alone, and leaves the English menu and foot as they are', async () => {
