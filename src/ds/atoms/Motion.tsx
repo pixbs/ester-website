@@ -16,7 +16,12 @@ export function Motion() {
       },
       { rootMargin: '0px 0px 15% 0px' },
     )
-    for (const part of document.querySelectorAll('[data-in]')) near.observe(part)
+    for (const part of document.querySelectorAll('[data-in]')) {
+      // What the window already shows arrives without being hidden, so that the browser counts it at its first paint.
+      const { top, bottom } = part.getBoundingClientRect()
+      if (top < innerHeight && bottom > 0) part.setAttribute('data-first', '')
+      near.observe(part)
+    }
     document.documentElement.setAttribute('data-motion', '')
     return () => near.disconnect()
   }, [])
