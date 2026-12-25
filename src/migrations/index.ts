@@ -8,6 +8,7 @@ import * as migration_20261216_224221_words from './20261216_224221_words';
 import * as migration_20261216_230908_privacy from './20261216_230908_privacy';
 import * as migration_20261216_235150_name_without_default from './20261216_235150_name_without_default';
 import * as migration_20261217_164831_hero_sky from './20261217_164831_hero_sky';
+import * as migration_20261225_205439_areas from './20261225_205439_areas';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261217_164831_hero_sky.up,
     down: migration_20261217_164831_hero_sky.down,
-    name: '20261217_164831_hero_sky'
+    name: '20261217_164831_hero_sky',
+  },
+  {
+    up: migration_20261225_205439_areas.up,
+    down: migration_20261225_205439_areas.down,
+    name: '20261225_205439_areas'
   },
 ];

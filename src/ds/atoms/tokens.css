@@ -119,6 +119,8 @@
   --w-line: 22em;
   --w-page: 11.5em;
   --w-narrow: 38.2%;
+  /* An open strip is as wide as this many closed ones. */
+  --area-open: 1.9;
 
   /* corner and line: everything is square, and a line only shows a control or its focus */
   --radius: 0;
@@ -133,6 +135,7 @@
   --h-3: 38.2vw;
   --h-4: 34vw;
   --h-5: 27vw;
+  --h-area: 30.9vw;
   --h-next: 50vw;
   --title-top: 4.4rem;
   /* A picture is taller than its frame by what it drifts. */
@@ -232,6 +235,7 @@
     --h-2: 61.8vw;
     --h-3: 61.8vw;
     --h-5: 61.8vw;
+    --h-area: 38.2vw;
     --h-next: 89vw;
     --closing: 72vw;
     --fact-lift: -34vw;
@@ -256,6 +260,7 @@
     --h-2: 88vw;
     --h-4: 100vw;
     --h-5: 84vw;
+    --h-area: 61.8vw;
     --closing: 98vw;
     --closing-picture: 150vw;
   }

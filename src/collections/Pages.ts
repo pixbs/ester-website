@@ -3,6 +3,7 @@ import { textarea } from 'payload/shared'
 
 import { signedIn, signedInOrPublished } from '@/access'
 import { Answers } from '@/blocks/answers/config'
+import { Areas } from '@/blocks/areas/config'
 import { Call } from '@/blocks/call/config'
 import { Cases } from '@/blocks/cases/config'
 import { Closing } from '@/blocks/closing/config'
@@ -77,6 +78,7 @@ export const Pages: CollectionConfig = {
         Hero,
         Title,
         Topics,
+        Areas,
         Cases,
         Roles,
         Lists,
