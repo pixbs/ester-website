@@ -218,6 +218,18 @@ const every = (
       })),
     },
     {
+      blockType: 'areas',
+      anchor: 'areas',
+      heading: t.headings.areas,
+      items: many(3, (at) => ({
+        title: `${t.headings.areas} ${at}`,
+        result: t.note,
+        text: `${t.words}\n\n${t.note}`,
+        place: t.note,
+        ...(at === 1 ? {} : { picture }),
+      })),
+    },
+    {
       blockType: 'cases',
       anchor: 'cases',
       heading: t.headings.cases,

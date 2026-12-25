@@ -6,6 +6,7 @@ import { type Upload, uploaded } from '../molecules/Picture'
 import { Privacy } from '../molecules/Privacy'
 
 import { Answers } from './Answers'
+import { Areas } from './Areas'
 import { Call } from './Call'
 import { Cases } from './Cases'
 import { Closing } from './Closing'
@@ -35,6 +36,7 @@ const picturesOf = (section: Block): Upload[] => {
     case 'closing':
       return [section.picture, section.turning?.picture]
     case 'cases':
+    case 'areas':
       return section.items.map((one) => one.picture)
     case 'text':
       return besideOf(section) === 'picture' ? [section.picture] : []
@@ -65,6 +67,8 @@ export function Section(props: {
       return <Title heading={section.heading || title} tone={section.tone} />
     case 'topics':
       return <Topics section={section} />
+    case 'areas':
+      return <Areas first={first} section={section} />
     case 'cases':
       return <Cases first={first} language={language} section={section} />
     case 'roles':

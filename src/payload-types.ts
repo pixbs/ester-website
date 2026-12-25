@@ -264,6 +264,7 @@ export interface Page {
         | HeroBlock
         | TitleBlock
         | TopicsBlock
+        | AreasBlock
         | CasesBlock
         | RolesBlock
         | ListsBlock
@@ -429,6 +430,34 @@ export interface TopicsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'topics';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AreasBlock".
+ */
+export interface AreasBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    title: string;
+    /**
+     * One result of the work, in a line.
+     */
+    result?: string | null;
+    text?: string | null;
+    picture?: (number | null) | Media;
+    /**
+     * Where the picture was taken.
+     */
+    place?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'areas';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1116,6 +1145,7 @@ export interface PagesSelect<T extends boolean = true> {
         hero?: T | HeroBlockSelect<T>;
         title?: T | TitleBlockSelect<T>;
         topics?: T | TopicsBlockSelect<T>;
+        areas?: T | AreasBlockSelect<T>;
         cases?: T | CasesBlockSelect<T>;
         roles?: T | RolesBlockSelect<T>;
         lists?: T | ListsBlockSelect<T>;
@@ -1186,6 +1216,26 @@ export interface TopicsBlockSelect<T extends boolean = true> {
         title?: T;
         text?: T;
         figure?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AreasBlock_select".
+ */
+export interface AreasBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        result?: T;
+        text?: T;
+        picture?: T;
+        place?: T;
         id?: T;
       };
   id?: T;

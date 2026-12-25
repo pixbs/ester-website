@@ -48,6 +48,45 @@
   transform: scale(1.034);
 }
 
+/* One area of work as a strip on the dark ground. */
+.area {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.area > .picture {
+  grid-area: 1 / 1;
+  height: var(--h-area);
+}
+
+.area__words {
+  grid-area: 2 / 1;
+  padding: var(--s-4);
+}
+
+.area .name button {
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-align: inherit;
+}
+
+.area__text > p {
+  max-width: var(--w-text);
+}
+
+.area__place {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  color: var(--sky-2);
+  text-wrap: balance;
+}
+
 /* A card lies over the picture it belongs to. */
 .card {
   position: relative;
@@ -393,16 +432,88 @@
 }
 
 /* Paper drops backgrounds unless told, and the highlighted step and the fields of colour mean something. */
+/* On a wide window one strip stands open: it grows, fills with the accent from below and shows its text, which is set
+   as wide as the open strip from the start, so it keeps its lines while the strip grows. */
+@media screen and (width > 860px) {
+  .area {
+    flex: 1 1 0;
+    min-width: 0;
+    transition:
+      flex-grow var(--d-4) var(--ease-arrive),
+      color var(--d-3) var(--ease-arrive);
+  }
+
+  .area[data-open] {
+    flex-grow: var(--area-open);
+    color: var(--ink);
+  }
+
+  .area::before {
+    content: '';
+    grid-area: 2 / 1;
+    z-index: -1;
+    background: var(--accent);
+    transform: translateY(101%);
+    transition: transform var(--d-4) var(--ease-arrive);
+  }
+
+  .area[data-open]::before {
+    transform: none;
+  }
+
+  .area[data-open] .area__place {
+    color: inherit;
+  }
+
+  .area .name {
+    transition: translate var(--d-3) var(--ease-arrive);
+  }
+
+  .area:hover .name {
+    translate: var(--s-1) 0;
+  }
+
+  .area .name button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  .area:hover .picture > span,
+  .area[data-open] .picture > span {
+    transform: scale(1.055);
+  }
+
+  .area__text {
+    width: calc(100vw * var(--area-open) / (var(--area-open) + var(--areas) - 1) - 2 * var(--s-4));
+    transition: opacity var(--d-3) var(--ease-arrive) var(--d-2);
+  }
+
+  .area:not([data-open]) .area__text {
+    opacity: 0;
+    transition: opacity var(--d-2) var(--ease-arrive);
+  }
+}
+
+@media (width <= 860px) {
+  .area .name {
+    font-size: var(--t-4);
+  }
+}
+
 @media print {
   .step,
   .tile,
+  .area,
   .card,
   .credits__row {
     break-inside: avoid;
   }
 
   .step[data-highlight],
-  .tile {
+  .tile,
+  .area {
     print-color-adjust: exact;
   }
 

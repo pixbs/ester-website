@@ -17,7 +17,16 @@ type Words = {
   parts: [string, string]
   // A heading for each block that has one, which the browser tests look for.
   headings: Record<
-    'topics' | 'cases' | 'roles' | 'lists' | 'entries' | 'story' | 'form' | 'next' | 'call',
+    | 'topics'
+    | 'areas'
+    | 'cases'
+    | 'roles'
+    | 'lists'
+    | 'entries'
+    | 'story'
+    | 'form'
+    | 'next'
+    | 'call',
     string
   >
   name: string
@@ -44,6 +53,7 @@ export const content: Record<Language, Words> = {
     parts: ['First part', 'Second part'],
     headings: {
       topics: 'Topics',
+      areas: 'Areas',
       cases: 'Cases',
       roles: 'Roles',
       lists: 'Lists',
@@ -86,6 +96,7 @@ export const content: Record<Language, Words> = {
     parts: ['Erster Teil', 'Zweiter Teil'],
     headings: {
       topics: 'Themen',
+      areas: 'Bereiche',
       cases: 'Arbeiten',
       roles: 'Rollen',
       lists: 'Listen',
@@ -128,6 +139,7 @@ export const content: Record<Language, Words> = {
     parts: ['第一部分', '第二部分'],
     headings: {
       topics: '主題',
+      areas: '領域',
       cases: '作品',
       roles: '角色',
       lists: '清單',
