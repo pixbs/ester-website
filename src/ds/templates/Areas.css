@@ -18,7 +18,7 @@
   }
 }
 
-@media (width > 860px) {
+@media screen and (width > 860px) {
   .areas__row {
     display: flex;
   }

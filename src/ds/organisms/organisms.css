@@ -434,7 +434,7 @@
 /* Paper drops backgrounds unless told, and the highlighted step and the fields of colour mean something. */
 /* On a wide window one strip stands open: it grows, fills with the accent from below and shows its text, which is set
    as wide as the open strip from the start, so it keeps its lines while the strip grows. */
-@media (width > 860px) {
+@media screen and (width > 860px) {
   .area {
     flex: 1 1 0;
     min-width: 0;
