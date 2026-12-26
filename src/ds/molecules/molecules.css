@@ -73,6 +73,16 @@
   outline-color: var(--ground);
 }
 
+.button[data-dark] {
+  --ground: var(--ink);
+  --sweep: var(--sky-1);
+  --text-over: var(--ink);
+}
+
+.button[data-dark]:not(:hover) {
+  color: var(--paper);
+}
+
 .button::before {
   content: '';
   position: absolute;

@@ -14,5 +14,6 @@ export const Call: Block = {
   fields: [
     { name: 'heading', type: 'text', required: true, admin: { description: 'The one sentence.' } },
     button({ required: true }),
+    { name: 'highlight', type: 'checkbox', admin: { description: 'On a band of orange.' } },
   ],
 }

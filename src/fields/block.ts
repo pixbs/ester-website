@@ -33,8 +33,8 @@ export const url = ({
   admin: { description },
 })
 
-export const button = ({ required = false } = {}): Field => ({
-  name: 'button',
+export const button = ({ name = 'button', required = false } = {}): Field => ({
+  name,
   type: 'group',
   fields: [{ type: 'row', fields: [{ name: 'label', type: 'text', required }, url({ required })] }],
 })

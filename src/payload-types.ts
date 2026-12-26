@@ -471,6 +471,10 @@ export interface CasesBlock {
   anchor?: string | null;
   items: {
     title: string;
+    /**
+     * One result of the work, in a line.
+     */
+    result?: string | null;
     text?: string | null;
     /**
      * Where the piece of work is told; a page of this site starts with /.
@@ -554,6 +558,13 @@ export interface EntriesBlock {
      */
     note?: string | null;
     text?: string | null;
+    link?: {
+      label?: string | null;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+    };
     id?: string | null;
   }[];
   id?: string | null;
@@ -804,6 +815,10 @@ export interface CallBlock {
      */
     url: string;
   };
+  /**
+   * On a band of orange.
+   */
+  highlight?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'call';
@@ -1252,6 +1267,7 @@ export interface CasesBlockSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        result?: T;
         text?: T;
         url?: T;
         picture?: T;
@@ -1311,6 +1327,12 @@ export interface EntriesBlockSelect<T extends boolean = true> {
         title?: T;
         note?: T;
         text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
         id?: T;
       };
   id?: T;
@@ -1409,6 +1431,7 @@ export interface CallBlockSelect<T extends boolean = true> {
         label?: T;
         url?: T;
       };
+  highlight?: T;
   id?: T;
   blockName?: T;
 }

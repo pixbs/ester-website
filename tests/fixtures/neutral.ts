@@ -235,6 +235,7 @@ const every = (
       heading: t.headings.cases,
       items: many(7, (at) => ({
         title: `${t.case} ${at}`,
+        ...(at === 0 ? { result: t.note } : {}),
         text: t.words,
         url: '/',
         ...(at % 2 ? { picture } : {}),
@@ -267,6 +268,7 @@ const every = (
         title: `${t.headings.entries} ${at}`,
         note: t.note,
         text: t.words,
+        ...(at === 0 ? { link: { label: t.button, url: '/' } } : {}),
       })),
     },
     {
@@ -302,7 +304,12 @@ const every = (
       form: ids.form,
     },
     { blockType: 'next', title: t.headings.next, note: t.note, url: '/', picture },
-    { blockType: 'call', heading: t.headings.call, button: { label: t.button, url: '/' } },
+    {
+      blockType: 'call',
+      heading: t.headings.call,
+      button: { label: t.button, url: '/' },
+      highlight: true,
+    },
     {
       blockType: 'closing',
       heading: t.name,

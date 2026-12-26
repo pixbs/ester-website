@@ -76,7 +76,7 @@ export function Section(props: {
     case 'lists':
       return <Lists section={section} />
     case 'entries':
-      return <Entries section={section} />
+      return <Entries language={language} section={section} />
     case 'story':
       return <Story first={first} section={section} />
     case 'fact':

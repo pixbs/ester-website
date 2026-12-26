@@ -7,6 +7,11 @@
   padding: var(--s-6) var(--edge);
 }
 
+.call[data-highlight] {
+  background: var(--accent);
+  print-color-adjust: exact;
+}
+
 @media (width <= 600px) {
   .call .button {
     width: 100%;

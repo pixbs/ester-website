@@ -1,6 +1,6 @@
 import type { Block } from 'payload'
 
-import { anchor, heading, preview } from '@/fields/block'
+import { anchor, button, heading, preview } from '@/fields/block'
 
 // Events one under the other.
 export const Entries: Block = {
@@ -8,7 +8,7 @@ export const Entries: Block = {
   interfaceName: 'EntriesBlock',
   custom: {
     forAgents:
-      'Events one under the other, each with a title, when or where, and a few sentences, such as education or talks.',
+      'Events one under the other, each with a title, when or where, a few sentences and a link to more, such as education, talks or writing.',
   },
   labels: { singular: 'Entries', plural: 'Entries' },
   admin: preview('entries'),
@@ -25,6 +25,7 @@ export const Entries: Block = {
         { name: 'title', type: 'text', required: true },
         { name: 'note', type: 'text', admin: { description: 'When, or where.' } },
         { name: 'text', type: 'textarea' },
+        button({ name: 'link' }),
       ],
     },
   ],

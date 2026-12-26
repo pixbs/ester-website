@@ -9,6 +9,7 @@ import * as migration_20261216_230908_privacy from './20261216_230908_privacy';
 import * as migration_20261216_235150_name_without_default from './20261216_235150_name_without_default';
 import * as migration_20261217_164831_hero_sky from './20261217_164831_hero_sky';
 import * as migration_20261225_205439_areas from './20261225_205439_areas';
+import * as migration_20261225_234837_highlights from './20261225_234837_highlights';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261225_205439_areas.up,
     down: migration_20261225_205439_areas.down,
-    name: '20261225_205439_areas'
+    name: '20261225_205439_areas',
+  },
+  {
+    up: migration_20261225_234837_highlights.up,
+    down: migration_20261225_234837_highlights.down,
+    name: '20261225_234837_highlights'
   },
 ];

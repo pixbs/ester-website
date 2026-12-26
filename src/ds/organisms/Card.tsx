@@ -2,11 +2,16 @@ import { type Language, toHref } from '@/i18n/address'
 
 import { Paragraphs } from '../molecules/Paragraphs'
 
-export type Work = { title: string; text?: null | string; url?: null | string }
+export type Work = {
+  title: string
+  result?: null | string
+  text?: null | string
+  url?: null | string
+}
 
 // What a piece of work is, with a way to more of it where there is one.
 export function Card(props: { work: Work; language: Language }) {
-  const { title, text, url } = props.work
+  const { title, result, text, url } = props.work
   return (
     <>
       <h3 className="name">
@@ -18,6 +23,7 @@ export function Card(props: { work: Work; language: Language }) {
           title
         )}
       </h3>
+      {result && <p className="role">{result}</p>}
       <Paragraphs text={text} />
     </>
   )
