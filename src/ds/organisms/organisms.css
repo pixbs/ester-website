@@ -519,6 +519,42 @@
   }
 }
 
+/* A row of slides: a finger, the arrows and the keyboard scroll it, and it comes to rest at a slide. */
+.slides {
+  display: flex;
+  overflow: auto hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides > * {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.slides:focus-visible {
+  outline-offset: calc(var(--border-focus) * -1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slides {
+    scroll-behavior: smooth;
+  }
+
+  /* A slide comes in by moving, so only the first one arrives as other parts do. */
+  .slides > :not(:first-child) [data-in],
+  .slides > :not(:first-child) [data-in] > span {
+    animation: none !important;
+  }
+}
+
+/* Without a script the bar shows that the row scrolls. */
+@media (scripting: none) {
+  .slides {
+    scrollbar-width: auto;
+  }
+}
+
 @media print {
   .step,
   .tile,
@@ -548,5 +584,14 @@
   .picture + .card,
   .picture + .cases__pair .card {
     margin-top: 0;
+  }
+}
+
+/* Paper cannot scroll, so the slides stand below each other. */
+@media print {
+  .slides {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: visible;
   }
 }

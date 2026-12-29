@@ -8,6 +8,11 @@ const en = {
   contents: 'On this page',
   privacy: 'What happens to your data',
   top: 'Back to top',
+  slides: {
+    label: 'Pictures',
+    back: 'Previous picture',
+    on: 'Next picture',
+  },
   form: {
     send: 'Send',
     sending: 'Sending…',

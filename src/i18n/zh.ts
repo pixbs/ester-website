@@ -10,6 +10,11 @@ const zh: Dictionary = {
   contents: '本頁內容',
   privacy: '您的資料會如何處理',
   top: '回到頂端',
+  slides: {
+    label: '圖片',
+    back: '上一張圖片',
+    on: '下一張圖片',
+  },
   form: {
     send: '送出',
     sending: '傳送中…',

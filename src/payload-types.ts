@@ -2062,6 +2062,23 @@ export interface Word {
    */
   top?: string | null;
   /**
+   * A row of pictures that moves sideways, as a screen reader names it.
+   */
+  slides?: {
+    /**
+     * The row, where it has no heading. Empty: “Pictures”
+     */
+    label?: string | null;
+    /**
+     * The arrow to the picture before. Empty: “Previous picture”
+     */
+    back?: string | null;
+    /**
+     * The arrow to the picture after. Empty: “Next picture”
+     */
+    on?: string | null;
+  };
+  /**
    * Every form: its button, its answers and its faults.
    */
   form?: {
@@ -2295,6 +2312,13 @@ export interface WordsSelect<T extends boolean = true> {
   contents?: T;
   privacy?: T;
   top?: T;
+  slides?:
+    | T
+    | {
+        label?: T;
+        back?: T;
+        on?: T;
+      };
   form?:
     | T
     | {

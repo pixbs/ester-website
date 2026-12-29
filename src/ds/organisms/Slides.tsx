@@ -1,0 +1,70 @@
+'use client'
+
+import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+
+import type { Dictionary } from '@/i18n/en'
+
+import { Pager } from '../molecules/Pager'
+
+// How far the row is scrolled when each slide stands at its start; the last one stops where the row ends.
+const placesIn = (row: HTMLElement) => {
+  const slides = [...row.children] as HTMLElement[]
+  const end = row.scrollWidth - row.clientWidth
+  return slides.map((one) => Math.min(one.offsetLeft - slides[0].offsetLeft, end))
+}
+
+const shownIn = (row: HTMLElement) => {
+  const away = placesIn(row).map((place) => Math.abs(place - row.scrollLeft))
+  return away.indexOf(Math.min(...away))
+}
+
+const steps: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 }
+
+// A row of slides that scrolls sideways, and its pager. Where the row is scrolled to is the only truth about which slide
+// shows, so a finger, the keyboard and the arrows never disagree.
+export function Slides(props: {
+  children: ReactNode
+  count: number
+  words: Dictionary['slides']
+  label?: null | string
+}) {
+  const { children, count, words, label } = props
+  const ref = useRef<HTMLUListElement>(null)
+  const [at, setAt] = useState(0)
+  const follow = () => {
+    if (ref.current) setAt(shownIn(ref.current))
+  }
+  const move = (by: number) => {
+    const row = ref.current
+    const left = row && placesIn(row)[shownIn(row) + by]
+    if (typeof left === 'number') row?.scrollTo({ left })
+  }
+  // The browser may bring a page back with its rows scrolled.
+  useEffect(follow, [])
+  // Only the slide that shows is on the way of the Tab key, so the focus never goes where nobody looks.
+  useEffect(() => {
+    for (const [place, slide] of [...(ref.current?.children ?? [])].entries())
+      for (const link of slide.querySelectorAll('a')) link.tabIndex = place === at ? 0 : -1
+  }, [at])
+  const press = (event: KeyboardEvent) => {
+    const by = steps[event.key]
+    if (!by || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    move(by)
+  }
+  return (
+    <>
+      <ul
+        aria-label={label || words.label}
+        className="slides"
+        onKeyDown={press}
+        onScroll={follow}
+        ref={ref}
+        tabIndex={count > 1 ? 0 : undefined}
+      >
+        {children}
+      </ul>
+      <Pager at={at} count={count} move={move} words={words} />
+    </>
+  )
+}

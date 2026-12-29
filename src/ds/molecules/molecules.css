@@ -454,3 +454,55 @@
     appearance: auto;
   }
 }
+
+/* Which slide of a row shows, and the arrows to the next ones. */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  white-space: nowrap;
+}
+
+.pager__arrows {
+  display: flex;
+  gap: var(--s-1);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  background: var(--ink);
+  color: var(--paper);
+  transition:
+    background-color var(--d-2) ease,
+    color var(--d-2) ease;
+}
+
+.arrow > svg {
+  width: var(--tick);
+}
+
+.arrow:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.arrow:focus-visible {
+  outline-color: var(--ink);
+}
+
+.arrow[aria-disabled='true'] {
+  background: var(--sky-1);
+  color: var(--sky-4);
+  cursor: default;
+}
+
+/* Without a script, and on paper, the arrows do nothing. */
+@media print, (scripting: none) {
+  .pager {
+    display: none;
+  }
+}
