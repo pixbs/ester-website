@@ -30,14 +30,23 @@ export function Slides(props: {
 }) {
   const { children, count, words, label } = props
   const ref = useRef<HTMLUListElement>(null)
+  // The slide an arrow is still gliding to, so a second quick press counts from there.
+  const goal = useRef<null | number>(null)
   const [at, setAt] = useState(0)
   const follow = () => {
-    if (ref.current) setAt(shownIn(ref.current))
+    if (!ref.current) return
+    const shown = shownIn(ref.current)
+    if (shown === goal.current) goal.current = null
+    setAt(shown)
   }
   const move = (by: number) => {
     const row = ref.current
-    const left = row && placesIn(row)[shownIn(row) + by]
-    if (typeof left === 'number') row?.scrollTo({ left })
+    if (!row) return
+    const next = (goal.current ?? shownIn(row)) + by
+    const left = placesIn(row)[next]
+    if (left === undefined) return
+    goal.current = next
+    row.scrollTo({ left })
   }
   // The browser may bring a page back with its rows scrolled.
   useEffect(follow, [])
@@ -64,6 +73,9 @@ export function Slides(props: {
         className="slides"
         onKeyDown={press}
         onScroll={follow}
+        onScrollEnd={() => {
+          goal.current = null
+        }}
         ref={ref}
         tabIndex={count > 1 ? 0 : undefined}
       >

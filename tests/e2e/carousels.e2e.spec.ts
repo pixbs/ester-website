@@ -46,6 +46,10 @@ for (const anchor of ['rail', 'stage'] as const) {
     await expect(on).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(count).toHaveText('3 / 3')
+
+    // Two quick presses are two slides.
+    await back.dblclick()
+    await expect(count).toHaveText('1 / 3')
   })
 
   test(`counts the slides of the ${anchor} when it is scrolled by hand`, async ({ page }) => {
