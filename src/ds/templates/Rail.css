@@ -39,27 +39,19 @@
 }
 
 @media (width <= 600px) {
-  .rail {
-    padding: var(--s-6) 0;
-  }
-
   .rail > .slides {
     gap: var(--s-2);
   }
 
-  .rail > .slides:not(:only-child) {
+  .rail > .slides:first-child {
     margin-top: 0;
-  }
-
-  .rail > .rail__head + .slides {
-    margin-top: var(--s-4);
   }
 
   .rail > .pager {
     grid-area: 3 / 1 / auto / -1;
     align-self: auto;
     padding: 0 var(--edge);
-    margin-top: var(--s-4);
+    margin-top: var(--s-5);
   }
 }
 
