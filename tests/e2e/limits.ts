@@ -15,8 +15,8 @@ export const limits = {
     paint: runner(2_000), // medians 1540 to 1636 ms
     blocking: runner(1_000), // medians 88 to 362 ms, fourfold between runners
     shift: 0.01, // 0.0002 everywhere
-    script: 170_500, // 169 038 bytes transferred
-    unpacked: 520_500, // 515 850 bytes of script once unpacked
+    script: 169_000, // 167 488 bytes transferred
+    unpacked: 516_000, // 511 294 bytes of script once unpacked
     pictures: 6_100, // 5 666 bytes, the sky of the first screen and the strips among them
     total: 263_000, // 260 113 bytes before the first scroll
   },
