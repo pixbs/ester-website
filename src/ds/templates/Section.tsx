@@ -17,6 +17,7 @@ import { Form } from './Form'
 import { Hero } from './Hero'
 import { Lists } from './Lists'
 import { Next } from './Next'
+import { Passage } from './Passage'
 import { Pictures } from './Pictures'
 import { Roles } from './Roles'
 import { SmallPictures } from './SmallPictures'
@@ -33,6 +34,7 @@ const picturesOf = (section: Block): Upload[] => {
     case 'hero':
     case 'fact':
     case 'next':
+    case 'passage':
       return [section.picture]
     case 'story':
       return [section.picture, section.second]
@@ -84,6 +86,8 @@ export function Section(props: {
       return <Entries section={section} />
     case 'description':
       return <Description section={section} />
+    case 'passage':
+      return <Passage first={first} section={section} />
     case 'story':
       return <Story first={first} section={section} />
     case 'pictures':

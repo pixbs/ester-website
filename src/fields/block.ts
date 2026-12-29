@@ -60,6 +60,23 @@ export const percent = (name: string, label: string, defaultValue: number): Fiel
   defaultValue,
 })
 
+// The field of colour a block stands on.
+export const tone: Field = {
+  name: 'tone',
+  type: 'select',
+  required: true,
+  defaultValue: '2',
+  admin: {
+    description: 'The colour, from dark to pale: 1 blue, 2 sky, 3 light sky, 4 pale sky.',
+  },
+  options: [
+    { label: 'Blue', value: '1' },
+    { label: 'Sky', value: '2' },
+    { label: 'Light sky', value: '3' },
+    { label: 'Pale sky', value: '4' },
+  ],
+}
+
 // A photo fills its frame; a screenshot is shown whole, and a phone may show a detail of it in its place.
 export const shown: Field[] = [
   picture({ required: true }),

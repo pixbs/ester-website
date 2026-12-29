@@ -30,3 +30,25 @@ test('draws a description with four parts, one or none, and leaves no gap for wh
   await expect(page.locator('#description-none ul')).toHaveCount(0)
   await expect(page.locator('#description-none .description__text > *')).toHaveCount(2)
 })
+
+test('sets the pictures of two passages on opposite sides, and each above its text on a phone', async ({
+  page,
+}) => {
+  await page.goto('/every-block')
+  const places = (id: string) =>
+    Promise.all(
+      ['figure', '.passage__text'].map((of) => page.locator(`#${id} > ${of}`).boundingBox()),
+    )
+  await page.setViewportSize({ width: 1440, height: 900 })
+  const [picture, text] = await places('passage')
+  expect(picture!.x).toBeLessThan(text!.x)
+  const [turned, beside] = await places('passage-turned')
+  expect(turned!.x).toBeGreaterThan(beside!.x)
+  expect(turned!.y).toBe(beside!.y)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  for (const id of ['passage', 'passage-turned']) {
+    const [above, below] = await places(id)
+    expect(below!.y).toBeGreaterThanOrEqual(above!.y + above!.height)
+  }
+})

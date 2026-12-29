@@ -14,6 +14,7 @@ import { Form } from '@/blocks/form/config'
 import { Hero } from '@/blocks/hero/config'
 import { Lists } from '@/blocks/lists/config'
 import { Next } from '@/blocks/next/config'
+import { Passage } from '@/blocks/passage/config'
 import { Pictures } from '@/blocks/pictures/config'
 import { Roles } from '@/blocks/roles/config'
 import { SmallPictures } from '@/blocks/smallPictures/config'
@@ -87,6 +88,7 @@ export const Pages: CollectionConfig = {
         Lists,
         Entries,
         Description,
+        Passage,
         Story,
         Pictures,
         SmallPictures,
