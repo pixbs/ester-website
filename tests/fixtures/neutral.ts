@@ -145,6 +145,29 @@ async function users(payload: Payload) {
   })
 }
 
+// Pictures with every kind of words: a caption, a title with a link to another host, a screenshot with a link to this
+// site, and none.
+const plates = (language: Language, count: number, ids: { picture: number; second: number }) => {
+  const t = content[language]
+  return [
+    { picture: ids.picture, text: t.note },
+    {
+      picture: ids.second,
+      title: t.case,
+      text: t.words,
+      link: { label: t.link, url: 'https://example.com' },
+    },
+    {
+      picture: ids.picture,
+      whole: true,
+      phonePicture: ids.second,
+      link: { label: t.button, url: '/' },
+    },
+    { picture: ids.second },
+    { picture: ids.picture, whole: true, text: t.words },
+  ].slice(0, count)
+}
+
 // Every block of a page with a hero, with as many items as break a pattern of two or four; a fact follows a title,
 // so it stands on its own page.
 const every = (
@@ -277,6 +300,20 @@ const every = (
       picture,
       second,
       caption: t.note,
+    },
+    {
+      blockType: 'pictures',
+      anchor: 'pictures',
+      heading: t.headings.pictures,
+      flush: true,
+      items: plates(language, 3, ids),
+    },
+    {
+      blockType: 'smallPictures',
+      anchor: 'small-pictures',
+      heading: t.headings.smallPictures,
+      text: t.words,
+      items: plates(language, 5, ids),
     },
     {
       blockType: 'answers',
@@ -436,6 +473,18 @@ export async function fill(payload: Payload) {
     { title: content.en.every, slug: 'every-block' },
     { draft: true },
   )
+  // A page with every number of pictures.
+  await create('pages', 'en', {
+    title: content.en.headings.pictures,
+    slug: 'pictures',
+    description: 'A page of pictures.',
+    _status: 'published',
+    sections: [1, 2, 3, 4, 5].map((count) => ({
+      blockType: 'pictures',
+      anchor: `pictures-${count}`,
+      items: plates('en', count, { picture, second }),
+    })),
+  })
   for (const locale of languages) {
     const t = content[locale]
     await update('pages', home, locale, {

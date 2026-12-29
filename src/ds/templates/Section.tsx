@@ -16,7 +16,9 @@ import { Form } from './Form'
 import { Hero } from './Hero'
 import { Lists } from './Lists'
 import { Next } from './Next'
+import { Pictures } from './Pictures'
 import { Roles } from './Roles'
+import { SmallPictures } from './SmallPictures'
 import { Story } from './Story'
 import { besideOf, Text } from './Text'
 import { Title } from './Title'
@@ -37,6 +39,8 @@ const picturesOf = (section: Block): Upload[] => {
       return [section.picture, section.turning?.picture]
     case 'cases':
     case 'areas':
+    case 'pictures':
+    case 'smallPictures':
       return section.items.map((one) => one.picture)
     case 'text':
       return besideOf(section) === 'picture' ? [section.picture] : []
@@ -79,6 +83,10 @@ export function Section(props: {
       return <Entries section={section} />
     case 'story':
       return <Story first={first} section={section} />
+    case 'pictures':
+      return <Pictures first={first} language={language} section={section} />
+    case 'smallPictures':
+      return <SmallPictures first={first} language={language} section={section} />
     case 'fact':
       return <Fact first={first} section={section} />
     case 'answers':

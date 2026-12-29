@@ -1,0 +1,124 @@
+.pictures {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  background: var(--paper);
+}
+
+.pictures[data-flush] > .head {
+  padding: var(--s-7) var(--edge) 0;
+}
+
+.pictures[data-flush] .plate__words {
+  padding: var(--s-2) var(--edge) var(--s-4);
+}
+
+.pictures__rows,
+.pictures__row {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.pictures[data-flush] :is(.pictures__rows, .pictures__row) {
+  gap: 0;
+}
+
+.pictures__row :is(.picture, .screenshot) {
+  height: var(--h);
+}
+
+.pictures__row > .plate {
+  --h: var(--h-pair);
+}
+
+.pictures__row[data-count='1'] > .plate {
+  --h: var(--h-2);
+}
+
+.pictures__row[data-count='3'] > .plate:first-child {
+  --h: var(--h-group);
+}
+
+@media (width > 600px) {
+  .pictures__row[data-count='2'] {
+    grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
+  }
+
+  .pictures[data-flush] .pictures__row[data-count='2'] > .plate {
+    --h: var(--h-flush);
+  }
+
+  .pictures__row[data-turned] {
+    grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  }
+
+  /* The two stacked pictures share what the words between them leave of the tall one's height, and it grows where they
+     would get too low, so the feet line up. */
+  .pictures__row[data-count='3'] {
+    --row: minmax(var(--h-small), 1fr);
+
+    grid-template-rows: var(--row) auto var(--s-4) var(--row) auto;
+    grid-template-columns: minmax(0, 61.8fr) minmax(0, 38.2fr);
+    row-gap: 0;
+  }
+
+  .pictures[data-flush] .pictures__row[data-count='3'] {
+    grid-template-rows: var(--row) auto 0 var(--row) auto;
+  }
+
+  .pictures__row[data-count='3'] > .plate {
+    display: contents;
+  }
+
+  .pictures__row[data-count='3'] :is(.picture, .screenshot) {
+    height: auto;
+  }
+
+  .pictures__row[data-count='3'] > :first-child > :is(.picture, .screenshot) {
+    grid-area: 1 / 1 / 5;
+    min-height: var(--h);
+  }
+
+  .pictures__row[data-count='3'] > :first-child > .plate__words {
+    grid-area: 5 / 1;
+  }
+
+  .pictures__row[data-count='3'] > :nth-child(2) > :is(.picture, .screenshot) {
+    grid-area: 1 / 2;
+  }
+
+  .pictures__row[data-count='3'] > :nth-child(2) > .plate__words {
+    grid-area: 2 / 2;
+  }
+
+  .pictures__row[data-count='3'] > :last-child > :is(.picture, .screenshot) {
+    grid-area: 4 / 2;
+  }
+
+  .pictures__row[data-count='3'] > :last-child > .plate__words {
+    grid-area: 5 / 2;
+  }
+}
+
+/* On a phone the pictures follow each other, and the narrow one of a row stands taller than the wide one. */
+@media (width <= 600px) {
+  .pictures__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pictures__row[data-count='2']:not([data-turned]) > .plate:last-child,
+  .pictures__row[data-turned] > .plate:first-child {
+    --h: var(--h-group);
+  }
+
+  .pictures[data-flush] .pictures__row[data-count='2']:not([data-turned]) > .plate:last-child,
+  .pictures[data-flush] .pictures__row[data-turned] > .plate:first-child {
+    --h: var(--h-4);
+  }
+}
+
+@media print {
+  .pictures__row {
+    break-inside: avoid;
+  }
+}
