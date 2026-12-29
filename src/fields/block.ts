@@ -4,12 +4,10 @@ import { address } from './address'
 
 // What the blocks of a page share.
 
-// The picture of the block in the drawer of the admin. The pictures show the owner's content, so they are kept outside
-// the repository, and without their address the drawer shows the name alone.
-export const preview = (slug: string): Block['admin'] =>
-  process.env.BLOCK_PREVIEWS
-    ? { images: { thumbnail: `${process.env.BLOCK_PREVIEWS}/${slug}.webp` } }
-    : undefined
+// The picture of the block in the drawer of the admin.
+export const preview = (slug: string): Block['admin'] => ({
+  images: { thumbnail: `/blocks/${slug}.webp` },
+})
 
 export const heading: Field = { name: 'heading', type: 'text' }
 
