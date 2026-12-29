@@ -128,7 +128,14 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: asScript(data) }} type="application/ld+json" />
-      <Header language={language} menu={site.menu} name={site.name} slug={slug} words={t} />
+      {/* The header runs in the browser, so it gets its own words and not the whole dictionary. */}
+      <Header
+        language={language}
+        menu={site.menu}
+        name={site.name}
+        slug={slug}
+        words={{ languages: t.languages, main: t.main, menu: t.menu, skip: t.skip }}
+      />
       <main
         id="content"
         tabIndex={-1}

@@ -34,7 +34,7 @@ export function SmallPictures(props: {
       {told && (
         <div className="small-pictures__text stack">
           {heading && <Words className="title">{heading}</Words>}
-          <Paragraphs text={text} />
+          <Paragraphs className="measure" text={text} />
         </div>
       )}
       <div className="small-pictures__rows">

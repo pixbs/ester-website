@@ -50,7 +50,6 @@
 .link-on svg {
   flex: none;
   width: var(--arrow);
-  height: var(--arrow);
   fill: none;
   stroke: currentColor;
   stroke-width: var(--stroke);
@@ -453,4 +452,44 @@
   .field select {
     appearance: auto;
   }
+}
+
+/* Which slide of a row shows, and the arrows to the next ones; organisms.css shows them where they work. */
+.pager {
+  display: none;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.pager > p {
+  flex: 1;
+  padding-right: var(--s-2);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  background: var(--ink);
+  color: var(--paper);
+  outline-color: var(--ink);
+  transition:
+    background-color var(--d-2) ease,
+    color var(--d-2) ease;
+}
+
+.arrow > svg {
+  width: var(--tick);
+}
+
+.arrow:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.arrow[aria-disabled] {
+  background: var(--sky-1);
+  color: var(--sky-4);
+  cursor: default;
 }

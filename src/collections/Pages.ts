@@ -16,8 +16,10 @@ import { Lists } from '@/blocks/lists/config'
 import { Next } from '@/blocks/next/config'
 import { Passage } from '@/blocks/passage/config'
 import { Pictures } from '@/blocks/pictures/config'
+import { Rail } from '@/blocks/rail/config'
 import { Roles } from '@/blocks/roles/config'
 import { SmallPictures } from '@/blocks/smallPictures/config'
+import { Stage } from '@/blocks/stage/config'
 import { Story } from '@/blocks/story/config'
 import { Text } from '@/blocks/text/config'
 import { Title } from '@/blocks/title/config'
@@ -93,6 +95,8 @@ export const Pages: CollectionConfig = {
         Pictures,
         SmallPictures,
         Fact,
+        Rail,
+        Stage,
         Answers,
         Text,
         Form,

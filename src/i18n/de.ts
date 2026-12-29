@@ -10,6 +10,11 @@ const de: Dictionary = {
   contents: 'Auf dieser Seite',
   privacy: 'Was mit Ihren Daten geschieht',
   top: 'Nach oben',
+  slides: {
+    label: 'Bilder',
+    back: 'Vorheriges Bild',
+    on: 'Nächstes Bild',
+  },
   form: {
     send: 'Senden',
     sending: 'Wird gesendet…',

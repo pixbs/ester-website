@@ -1,0 +1,37 @@
+.rail {
+  --h: var(--h-2);
+  --w: var(--w-rail);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: var(--s-5);
+  align-items: end;
+  background: var(--paper);
+}
+
+/* From edge to edge of the window, with room for the focus of a link in the last line. */
+.rail > .slides {
+  grid-column: 1 / -1;
+  gap: var(--s-4);
+  padding: 0 var(--edge) var(--s-1);
+  margin: 0 calc(var(--edge) * -1) calc(var(--s-1) * -1);
+  scroll-padding: 0 var(--edge);
+}
+
+.rail > .pager {
+  grid-area: 1 / 2;
+}
+
+@media (width <= 600px) {
+  .rail {
+    --h: var(--w-rail);
+  }
+
+  .rail > .slides {
+    gap: var(--s-2);
+  }
+
+  .rail > .pager {
+    grid-area: auto / 1 / auto / -1;
+  }
+}

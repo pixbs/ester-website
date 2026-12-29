@@ -275,6 +275,8 @@ export interface Page {
         | PicturesBlock
         | SmallPicturesBlock
         | FactBlock
+        | RailBlock
+        | StageBlock
         | AnswersBlock
         | TextBlock
         | FormBlock
@@ -743,6 +745,67 @@ export interface FactBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'fact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RailBlock".
+ */
+export interface RailBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    picture: number | Media;
+    whole?: boolean | null;
+    /**
+     * A detail for the phone, where a whole screen is too small to read.
+     */
+    phonePicture?: (number | null) | Media;
+    title?: string | null;
+    /**
+     * Without a title it is a caption.
+     */
+    text?: string | null;
+    link?: {
+      label?: string | null;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'rail';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StageBlock".
+ */
+export interface StageBlock {
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  items: {
+    picture: number | Media;
+    title: string;
+    text?: string | null;
+    link?: {
+      label?: string | null;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'stage';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1291,6 +1354,8 @@ export interface PagesSelect<T extends boolean = true> {
         pictures?: T | PicturesBlockSelect<T>;
         smallPictures?: T | SmallPicturesBlockSelect<T>;
         fact?: T | FactBlockSelect<T>;
+        rail?: T | RailBlockSelect<T>;
+        stage?: T | StageBlockSelect<T>;
         answers?: T | AnswersBlockSelect<T>;
         text?: T | TextBlockSelect<T>;
         form?: T | FormBlockSelect<T>;
@@ -1568,6 +1633,55 @@ export interface FactBlockSelect<T extends boolean = true> {
   figure?: T;
   text?: T;
   picture?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RailBlock_select".
+ */
+export interface RailBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  items?:
+    | T
+    | {
+        picture?: T;
+        whole?: T;
+        phonePicture?: T;
+        title?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StageBlock_select".
+ */
+export interface StageBlockSelect<T extends boolean = true> {
+  anchor?: T;
+  items?:
+    | T
+    | {
+        picture?: T;
+        title?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -2062,6 +2176,23 @@ export interface Word {
    */
   top?: string | null;
   /**
+   * A row of pictures that moves sideways, as a screen reader names it.
+   */
+  slides?: {
+    /**
+     * The row, where it has no heading. Empty: “Pictures”
+     */
+    label?: string | null;
+    /**
+     * The arrow to the picture before. Empty: “Previous picture”
+     */
+    back?: string | null;
+    /**
+     * The arrow to the picture after. Empty: “Next picture”
+     */
+    on?: string | null;
+  };
+  /**
    * Every form: its button, its answers and its faults.
    */
   form?: {
@@ -2295,6 +2426,13 @@ export interface WordsSelect<T extends boolean = true> {
   contents?: T;
   privacy?: T;
   top?: T;
+  slides?:
+    | T
+    | {
+        label?: T;
+        back?: T;
+        on?: T;
+      };
   form?:
     | T
     | {

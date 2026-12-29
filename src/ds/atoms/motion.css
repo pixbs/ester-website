@@ -84,6 +84,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .slides {
+    scroll-behavior: smooth;
+  }
+
   [data-motion] [data-in='words'] .word > span {
     animation: up var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-1)) both;
   }

@@ -359,6 +359,28 @@ const every = (
       items: plates(language, 5, ids),
     },
     {
+      blockType: 'rail',
+      anchor: 'rail',
+      heading: t.headings.rail,
+      items: many(3, (at) => ({
+        picture,
+        ...(at === 0 && { whole: true, phonePicture: second }),
+        title: `${t.headings.rail} ${at}`,
+        text: t.words,
+        link: { label: `${t.headings.rail} ${at}`, url: at === 0 ? 'https://example.com' : '/' },
+      })),
+    },
+    {
+      blockType: 'stage',
+      anchor: 'stage',
+      items: many(3, (at) => ({
+        picture: at === 1 ? second : picture,
+        title: `${t.job} ${at}`,
+        text: many(at + 1, () => t.words).join(' '),
+        link: { label: `${t.job} ${at}`, url: at === 0 ? 'https://example.com' : '/' },
+      })),
+    },
+    {
       blockType: 'answers',
       anchor: 'answers',
       items: many(2, (at) => ({ heading: `${t.note} ${at}`, text: t.words, large: at === 0 })),
@@ -497,6 +519,11 @@ export async function fill(payload: Payload) {
     slug: 'english-alone',
     description: 'A page written in English alone.',
     _status: 'published',
+    sections: ['rail', 'stage'].map((blockType) => ({
+      blockType,
+      anchor: blockType,
+      items: [{ picture, title: content.en.note }],
+    })),
   })
   const home = await create(
     'pages',

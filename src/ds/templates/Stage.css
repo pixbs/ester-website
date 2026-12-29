@@ -1,0 +1,50 @@
+.stage {
+  background: var(--paper);
+}
+
+.stage li {
+  display: grid;
+}
+
+.stage .picture {
+  grid-area: 1 / 1;
+  min-height: var(--h-1);
+}
+
+.stage__card,
+.stage > .pager {
+  width: var(--h-3);
+  padding: var(--s-4);
+  margin-left: var(--edge);
+  background: var(--paper);
+}
+
+.stage__card {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: end;
+  padding-bottom: var(--foot, var(--s-4));
+}
+
+/* The pager lies in the foot of the card and stays there while the slides move. */
+.stage > .pager {
+  position: absolute;
+  bottom: 0;
+  padding-top: 0;
+}
+
+@media (width <= 600px) {
+  .stage li {
+    display: block;
+  }
+
+  .stage .picture + .stage__card {
+    margin-top: calc(var(--s-6) * -1);
+  }
+
+  .stage__card,
+  .stage > .pager {
+    width: calc(100% - var(--s-6));
+    margin-left: 0;
+  }
+}

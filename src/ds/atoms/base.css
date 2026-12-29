@@ -112,6 +112,11 @@ img {
   --gap: var(--s-2);
 }
 
+/* A text no line of which is too long to read. */
+.measure {
+  max-width: var(--w-text);
+}
+
 /* A block of a page: over the first screen, as wide as the window. */
 .block {
   position: relative;

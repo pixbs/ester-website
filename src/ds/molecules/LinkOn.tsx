@@ -12,6 +12,8 @@ export function LinkOn(props: { label: string; language: Language; url: string; 
     <a
       className={note ? 'link link-on note' : 'link link-on'}
       href={toHref(language, url)}
+      // In a row of slides a script has taken it off the way of the Tab key.
+      suppressHydrationWarning
       {...(outside && { rel: 'noopener noreferrer', target: '_blank' })}
     >
       {words}

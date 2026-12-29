@@ -12,14 +12,14 @@
   min-height: var(--h-2);
 }
 
+/* In the last column, which on a tablet is the only one. */
 .passage[data-side='right'] > figure {
-  grid-area: 1 / 2;
+  grid-area: 1 / -2;
 }
 
 .passage__text {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  display: grid;
+  align-content: end;
   gap: var(--s-3);
   padding: var(--s-4);
 }
@@ -28,27 +28,16 @@
   grid-column: 1 / -1;
 }
 
-.passage__text p {
-  max-width: var(--w-text);
-}
-
 @media (width <= 860px) {
   .passage[data-side] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .passage[data-side] > figure {
-    grid-area: auto;
+  .passage > figure {
     min-height: var(--h-5);
   }
 
   .passage__text {
     padding: var(--s-5) var(--edge) var(--s-6);
-  }
-}
-
-@media print {
-  .passage {
-    break-inside: avoid;
   }
 }

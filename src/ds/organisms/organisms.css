@@ -88,16 +88,16 @@
 }
 
 /* A picture and its words, whose height the template sets. */
+.plate > figure {
+  height: var(--h);
+}
+
 .plate__words {
   padding-top: var(--s-1);
 }
 
 .plate__words[data-titled] {
   padding-top: var(--s-3);
-}
-
-.plate__words > p {
-  max-width: var(--w-text);
 }
 
 .plate__words[data-titled] > .link {
@@ -519,10 +519,41 @@
   }
 }
 
+/* A row of slides: a finger, the arrows and the keyboard scroll it, and it comes to rest at a slide. */
+.slides {
+  display: flex;
+  overflow: auto hidden;
+  outline-offset: calc(var(--border-focus) * -1);
+  scroll-snap-type: x mandatory;
+}
+
+.slides > * {
+  flex: none;
+  width: var(--w, 100%);
+  scroll-snap-align: start;
+}
+
+/* Without a script, and on paper, arrows do nothing, and the bar shows that the row scrolls. */
+@media screen and (scripting: enabled) {
+  .slides {
+    scrollbar-width: none;
+  }
+
+  .slides:not(:only-child) {
+    --foot: calc(2 * var(--s-4) + var(--control));
+  }
+
+  .pager {
+    display: flex;
+  }
+}
+
 @media print {
   .step,
   .tile,
   .area,
+  .passage,
+  .pictures__row,
   .plate,
   .card,
   .credits__row {
@@ -548,5 +579,15 @@
   .picture + .card,
   .picture + .cases__pair .card {
     margin-top: 0;
+  }
+}
+
+/* Paper cannot scroll, so the slides stand below each other. */
+@media print {
+  .slides {
+    --w: 100%;
+
+    flex-flow: column;
+    overflow: visible;
   }
 }

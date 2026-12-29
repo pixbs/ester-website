@@ -33,13 +33,18 @@ export function Picture(props: {
   frames: Frame[]
   first?: boolean
   order?: number
+  still?: boolean
 }) {
-  const { picture, frames, first, order = 0 } = props
+  const { picture, frames, first, order = 0, still } = props
   const image = uploaded(picture)
   if (!image) return null
   const { focalX, focalY } = picture as Media
   return (
-    <figure className="picture" data-in="picture" style={{ '--i': order } as CSSProperties}>
+    <figure
+      className="picture"
+      data-in={still ? undefined : 'picture'}
+      style={{ '--i': order } as CSSProperties}
+    >
       <span>
         <Image
           {...image}
