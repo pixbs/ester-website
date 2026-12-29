@@ -1,15 +1,10 @@
 import type { Dictionary } from '@/i18n/en'
 
-// Off, an arrow still holds the focus: whoever reaches the end with the keyboard is not thrown out of the row.
-function Arrow(props: { label: string; off: boolean; onClick: () => void; back?: boolean }) {
+import { Paging } from './Paging'
+
+function Arrow(props: { label: string; back?: boolean }) {
   return (
-    <button
-      aria-disabled={props.off || undefined}
-      aria-label={props.label}
-      className="arrow"
-      onClick={props.onClick}
-      type="button"
-    >
+    <button aria-disabled={props.back} aria-label={props.label} className="arrow" type="button">
       <svg aria-hidden fill="none" viewBox="0 0 24 24">
         <path
           d={props.back ? 'M21 12H4M11 4.5L3.5 12L11 19.5' : 'M3 12H20M13 4.5L20.5 12L13 19.5'}
@@ -21,24 +16,16 @@ function Arrow(props: { label: string; off: boolean; onClick: () => void; back?:
   )
 }
 
-// Which slide shows, and the ways to the one before and after. One slide alone needs none.
-export function Pager(props: {
-  at: number
-  count: number
-  move: (by: number) => void
-  words: Dictionary['slides']
-}) {
-  const { at, count, move, words } = props
-  if (count < 2) return null
+// Which slide shows, and the ways to the one before and after, as they stand at the first slide.
+export function Pager(props: { count: number; words: Dictionary['slides'] }) {
+  const { count, words } = props
   return (
-    <div className="pager">
-      <p aria-live="polite" className="role">
-        {at + 1} / {count}
-      </p>
+    <Paging>
+      <p aria-live="polite" className="role">{`1 / ${count}`}</p>
       <div className="pager__arrows">
-        <Arrow back label={words.back} off={at === 0} onClick={() => move(-1)} />
-        <Arrow label={words.on} off={at === count - 1} onClick={() => move(1)} />
+        <Arrow back label={words.back} />
+        <Arrow label={words.on} />
       </div>
-    </div>
+    </Paging>
   )
 }
