@@ -24,7 +24,7 @@ export function Shown(props: { of: Showing; frames: Frame[]; first?: boolean; or
     />
   )
   return (
-    <figure className="screenshot" data-in="picture" style={{ '--i': order } as CSSProperties}>
+    <figure className="screenshot" data-in="whole" style={{ '--i': order } as CSSProperties}>
       <span>
         {detail ? (
           <>
