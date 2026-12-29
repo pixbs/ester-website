@@ -63,12 +63,12 @@ export const Pages: CollectionConfig = {
     preview: (doc, { locale }) =>
       typeof doc.slug === 'string' ? preview + draftOf(doc.slug, locale) : null,
     livePreview: {
-      // The panel is offered once the page has something to show: a slug, and a title in this language or in English,
-      // which stands in for it. Its address is relative, so the panel is always of the admin's own origin.
+      // The panel is offered once there is a page to show, with a slug and a title here or in English, even an emptied one,
+      // and a relative address keeps it on the admin's own origin.
       url: async ({ data, locale, req }) => {
         if (!data.slug) return null
         const written =
-          data.title ||
+          data.title ??
           (
             await req.payload.findByID({
               id: data.id,
@@ -83,7 +83,7 @@ export const Pages: CollectionConfig = {
               user: req.user,
             })
           )?.title
-        return written ? `/api/preview${draftOf(data.slug, locale.code)}` : null
+        return typeof written === 'string' ? `/api/preview${draftOf(data.slug, locale.code)}` : null
       },
     },
   },

@@ -22,8 +22,9 @@ function settle(records: MutationRecord[], drawn: MutationObserver) {
     copy.text = script.text
     script.after(copy)
     copy.remove()
-    // It starts at the first slide, and the row may stand at another.
-    script.parentElement!.previousElementSibling!.dispatchEvent(new Event('scroll'))
+    // It starts at the first slide, where the row may stand at another, unless the panel is hidden and has no width.
+    const row = script.parentElement!.previousElementSibling!
+    if (row.scrollWidth) row.dispatchEvent(new Event('scroll'))
   }
   drawn.takeRecords()
 }

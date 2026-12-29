@@ -205,7 +205,7 @@ const rows = (fields: Field[]): object =>
 
 test.describe('The panel beside the fields', () => {
   const clear = async (api: APIRequestContext) => {
-    const found = await api.get(`/api/pages?where[slug][equals]=${live}&depth=0&draft=true`)
+    const found = await api.get(`/api/pages?where[slug][like]=${live}&depth=0&draft=true`)
     for (const { id } of (await found.json()).docs) await api.delete(`/api/pages/${id}`)
   }
   const panel = (page: Page) => page.frameLocator('#live-preview-iframe')
@@ -234,7 +234,7 @@ test.describe('The panel beside the fields', () => {
       sections: [
         { blockType: 'title', heading: 'The first' },
         { blockType: 'topics', heading: 'The second', items: [{ title: 'One', text: 'Two' }] },
-        { blockType: 'rail', heading: 'The third', items: [{ title: 'One' }, { title: 'Two' }] },
+        { blockType: 'rail', heading: 'The third', items: [{ title: 'One' }] },
       ],
     })
     await page.goto(`/admin/collections/pages/${id}?locale=en`)
@@ -260,7 +260,7 @@ test.describe('The panel beside the fields', () => {
     await page.locator('#sections-row-1 .array-actions__button').first().click()
     await page.getByRole('menuitem', { name: 'Move Down' }).click()
     await expect(titles).toHaveText(['The third', 'Written anew'])
-    // Each stands at once, and the arrows of a carousel that has moved still work.
+    // Each stands at once.
     const arriving = await inside
       .locator('main')
       .evaluate(
@@ -271,12 +271,22 @@ test.describe('The panel beside the fields', () => {
             .length,
       )
     expect(arriving).toBe(0)
+    // The second slide brings the arrows, which work without a new load.
+    await page.getByRole('button', { name: 'Add Slide' }).click()
     await inside.getByRole('button', { name: en.slides.on }).click()
     await expect(inside.locator('.pager p')).toHaveText('2 / 2')
     await expect(root).toHaveAttribute('data-same')
 
+    // Another address is followed too.
+    await page.locator('.slug-field-component').getByRole('button', { name: 'Unlock' }).click()
+    await page.locator('[name="slug"]').fill(`${live}-moved`)
+    await expect(root).not.toHaveAttribute('data-same')
+    await expect.poll(() => root.evaluate(() => window.location.pathname)).toBe(`/${live}-moved`)
+    await expect(titles.first()).toHaveText('The third')
+
     const guest = await browser.newContext()
-    expect((await guest.request.get(`/${live}`)).status()).toBe(404)
+    for (const slug of [live, `${live}-moved`])
+      expect((await guest.request.get(`/${slug}`)).status()).toBe(404)
     await guest.close()
   })
 
