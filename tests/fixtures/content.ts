@@ -23,6 +23,8 @@ type Words = {
     | 'roles'
     | 'lists'
     | 'entries'
+    | 'description'
+    | 'passage'
     | 'story'
     | 'pictures'
     | 'smallPictures'
@@ -60,6 +62,8 @@ export const content: Record<Language, Words> = {
       roles: 'Roles',
       lists: 'Lists',
       entries: 'Entries',
+      description: 'Description',
+      passage: 'Passage',
       story: 'Story',
       pictures: 'Pictures',
       smallPictures: 'Small pictures',
@@ -105,6 +109,8 @@ export const content: Record<Language, Words> = {
       roles: 'Rollen',
       lists: 'Listen',
       entries: 'Einträge',
+      description: 'Beschreibung',
+      passage: 'Abschnitt',
       story: 'Geschichte',
       pictures: 'Bilder',
       smallPictures: 'Kleine Bilder',
@@ -150,6 +156,8 @@ export const content: Record<Language, Words> = {
       roles: '角色',
       lists: '清單',
       entries: '紀錄',
+      description: '說明',
+      passage: '段落',
       story: '故事',
       pictures: '圖片',
       smallPictures: '小圖片',

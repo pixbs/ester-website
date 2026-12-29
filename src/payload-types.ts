@@ -269,6 +269,8 @@ export interface Page {
         | RolesBlock
         | ListsBlock
         | EntriesBlock
+        | DescriptionBlock
+        | PassageBlock
         | StoryBlock
         | PicturesBlock
         | SmallPicturesBlock
@@ -561,6 +563,62 @@ export interface EntriesBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'entries';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DescriptionBlock".
+ */
+export interface DescriptionBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  /**
+   * The first sentence, shown large.
+   */
+  lead?: string | null;
+  text?: string | null;
+  parts?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A last word on data or sources, shown small.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'description';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PassageBlock".
+ */
+export interface PassageBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  text?: string | null;
+  picture: number | Media;
+  whole?: boolean | null;
+  /**
+   * A detail for the phone, where a whole screen is too small to read.
+   */
+  phonePicture?: (number | null) | Media;
+  side: 'left' | 'right';
+  /**
+   * The colour, from dark to pale: 1 blue, 2 sky, 3 light sky, 4 pale sky.
+   */
+  tone: '1' | '2' | '3' | '4';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'passage';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1227,6 +1285,8 @@ export interface PagesSelect<T extends boolean = true> {
         roles?: T | RolesBlockSelect<T>;
         lists?: T | ListsBlockSelect<T>;
         entries?: T | EntriesBlockSelect<T>;
+        description?: T | DescriptionBlockSelect<T>;
+        passage?: T | PassageBlockSelect<T>;
         story?: T | StoryBlockSelect<T>;
         pictures?: T | PicturesBlockSelect<T>;
         smallPictures?: T | SmallPicturesBlockSelect<T>;
@@ -1392,6 +1452,42 @@ export interface EntriesBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DescriptionBlock_select".
+ */
+export interface DescriptionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  lead?: T;
+  text?: T;
+  parts?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PassageBlock_select".
+ */
+export interface PassageBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  text?: T;
+  picture?: T;
+  whole?: T;
+  phonePicture?: T;
+  side?: T;
+  tone?: T;
   id?: T;
   blockName?: T;
 }

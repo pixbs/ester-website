@@ -7,12 +7,14 @@ import { Areas } from '@/blocks/areas/config'
 import { Call } from '@/blocks/call/config'
 import { Cases } from '@/blocks/cases/config'
 import { Closing } from '@/blocks/closing/config'
+import { Description } from '@/blocks/description/config'
 import { Entries } from '@/blocks/entries/config'
 import { Fact } from '@/blocks/fact/config'
 import { Form } from '@/blocks/form/config'
 import { Hero } from '@/blocks/hero/config'
 import { Lists } from '@/blocks/lists/config'
 import { Next } from '@/blocks/next/config'
+import { Passage } from '@/blocks/passage/config'
 import { Pictures } from '@/blocks/pictures/config'
 import { Roles } from '@/blocks/roles/config'
 import { SmallPictures } from '@/blocks/smallPictures/config'
@@ -85,6 +87,8 @@ export const Pages: CollectionConfig = {
         Roles,
         Lists,
         Entries,
+        Description,
+        Passage,
         Story,
         Pictures,
         SmallPictures,
