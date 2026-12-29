@@ -27,7 +27,7 @@ export function Closing({ section, first }: { section: ClosingBlock; first?: boo
       }
     >
       <h2 className="display">
-        {heading.split(' ').map((word, at) => (
+        {heading?.split(' ').map((word, at) => (
           <span key={at} style={{ '--i': at } as CSSProperties}>
             {at > 0 && ' '}
             {word}

@@ -40,7 +40,9 @@ export function toAddress(language: Language, path: string): string {
 export const system = ['api', 'admin', '_next', 'send']
 
 // A link written in the admin stays in the language it is read in, unless it names a language, a file (a dot), the app or another host.
-export function toHref(language: Language, url: string): string {
+// A draft may have none yet.
+export function toHref(language: Language, url: null | string | undefined): string {
+  if (!url) return ''
   const [path, part] = url.split('#')
   const [route, query] = [path.split('?')[0], path.slice(path.split('?')[0].length)]
   if (!url.startsWith('/') || url.startsWith('//') || route.includes('.')) return url

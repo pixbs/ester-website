@@ -1,5 +1,7 @@
 import type { APIRequestContext, Page } from '@playwright/test'
+import type { Block, Field } from 'payload'
 
+import { Pages } from '../../src/collections/Pages'
 import de from '../../src/i18n/de'
 import en from '../../src/i18n/en'
 import { login } from './login'
@@ -55,7 +57,8 @@ const remove = async (api: APIRequestContext) => {
   }
 }
 
-const heading = (page: Page) => page.getByRole('heading', { level: 1 })
+const heading = (page: Page, inPanel = false) =>
+  (inPanel ? page.frameLocator('#live-preview-iframe') : page).getByRole('heading', { level: 1 })
 
 // The line that says drafts are shown, in the words of a language.
 const line = (page: Page, words = en) => page.getByText(words.draft.text)
@@ -189,5 +192,140 @@ test.describe('A draft', () => {
 
     await Promise.all([guest.close(), fresh.close()])
     await remove(api)
+  })
+})
+
+const live = 'live-preview'
+
+// A block as the admin adds it, with nothing written and one empty row in each list.
+const rows = (fields: Field[]): object =>
+  Object.fromEntries(
+    fields.flatMap((field) => (field.type === 'array' ? [[field.name, [rows(field.fields)]]] : [])),
+  )
+
+test.describe('The panel beside the fields', () => {
+  const clear = async (api: APIRequestContext) => {
+    const found = await api.get(`/api/pages?where[slug][equals]=${live}&depth=0&draft=true`)
+    for (const { id } of (await found.json()).docs) await api.delete(`/api/pages/${id}`)
+  }
+  const panel = (page: Page) => page.frameLocator('#live-preview-iframe')
+  // The panel opens as it was left, so it is opened once.
+  const open = async (page: Page) => {
+    const toggler = page.locator('#live-preview-toggler')
+    await expect(toggler).toBeVisible()
+    if ((await toggler.getAttribute('aria-label')) === 'Live Preview') await toggler.click()
+    await expect(heading(page, true)).toBeVisible()
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await login(page)
+    await clear(page.request)
+  })
+  test.afterEach(({ page }) => clear(page.request))
+
+  test('follows what is written, added and moved, and none of it is public', async ({
+    browser,
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    const { id } = await write(page.request, 'post', '/pages?locale=en&draft=true', {
+      title: 'Seen beside the fields',
+      slug: live,
+      sections: [
+        { blockType: 'title', heading: 'The first' },
+        { blockType: 'topics', heading: 'The second', items: [{ title: 'One', text: 'Two' }] },
+        { blockType: 'rail', heading: 'The third', items: [{ title: 'One' }, { title: 'Two' }] },
+      ],
+    })
+    await page.goto(`/admin/collections/pages/${id}?locale=en`)
+    await open(page)
+    const inside = panel(page)
+    const titles = inside.locator('main').getByRole('heading', { level: 2 })
+    await expect(inside.locator('.draft')).toHaveCount(0)
+
+    // The page changes where it stands: it is not loaded again, and what has arrived does not arrive again.
+    const root = inside.locator('html')
+    await root.evaluate((html) => {
+      html.dataset.same = ''
+      window.scrollTo({ top: 200, behavior: 'instant' })
+    })
+    await page.locator('[name="sections.1.heading"]').fill('Written anew')
+    await expect(titles.first()).toHaveText('Written anew')
+    await expect(root).toHaveAttribute('data-same')
+    expect(await root.evaluate(() => window.scrollY)).toBe(200)
+
+    await page.getByRole('button', { name: 'Add Section' }).click()
+    await page.getByRole('button', { name: 'Answers', exact: true }).dblclick()
+    await expect(inside.locator('.answers')).toHaveCount(1)
+    await page.locator('#sections-row-1 .array-actions__button').first().click()
+    await page.getByRole('menuitem', { name: 'Move Down' }).click()
+    await expect(titles).toHaveText(['The third', 'Written anew'])
+    // Each stands at once, and the arrows of a carousel that has moved still work.
+    const arriving = await inside
+      .locator('main')
+      .evaluate(
+        (main) =>
+          main
+            .getAnimations({ subtree: true })
+            .filter((one) => one instanceof CSSAnimation && one.timeline === document.timeline)
+            .length,
+      )
+    expect(arriving).toBe(0)
+    await inside.getByRole('button', { name: en.slides.on }).click()
+    await expect(inside.locator('.pager p')).toHaveText('2 / 2')
+    await expect(root).toHaveAttribute('data-same')
+
+    const guest = await browser.newContext()
+    expect((await guest.request.get(`/${live}`)).status()).toBe(404)
+    await guest.close()
+  })
+
+  test('shows the page in the language of the admin, once there is something to show', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    const { id } = await write(page.request, 'post', '/pages?locale=de&draft=true', { slug: live })
+    const edit = async (locale: string) => {
+      await page.goto(`/admin/collections/pages/${id}?locale=${locale}`)
+      await expect(page.locator('#field-title')).toBeVisible()
+    }
+    // Without a title in this language or in English there is no page, and no panel to open.
+    await edit('de')
+    await expect(page.locator('#live-preview-toggler')).toHaveCount(0)
+    await page.locator('#field-title').fill('Auf Deutsch')
+    await open(page)
+    await expect(heading(page, true)).toHaveText('Auf Deutsch')
+    await edit('en')
+    await expect(page.locator('#live-preview-toggler')).toHaveCount(0)
+    await page.locator('#field-title').fill('In English')
+    await open(page)
+    await expect(heading(page, true)).toHaveText('In English')
+
+    for (const [locale, tag, title] of [
+      ['de', 'de', 'Auf Deutsch'],
+      ['zh', 'zh-Hant', 'In English'],
+    ]) {
+      await edit(locale)
+      await expect(panel(page).locator('html')).toHaveAttribute('lang', tag)
+      await expect(heading(page, true)).toHaveText(title)
+    }
+  })
+
+  test('shows a page whose blocks are still empty', async ({ page }) => {
+    const { blocks } = Pages.fields.find(
+      (field) => 'name' in field && field.name === 'sections',
+    ) as { blocks: Block[] }
+    const sections = blocks.flatMap(({ fields, slug }) => [
+      { blockType: slug },
+      { blockType: slug, ...rows(fields) },
+    ])
+    await write(page.request, 'post', '/pages?locale=en&draft=true', {
+      title: 'Nothing written yet',
+      slug: live,
+      sections,
+    })
+    const response = await page.goto(`/api/preview?locale=en&slug=${live}`)
+    expect(response?.status()).toBe(200)
+    await expect(page.locator('main > *')).not.toHaveCount(0)
   })
 })

@@ -17,7 +17,7 @@ export function Fact({ section, first }: { section: FactBlock; first?: boolean }
         picture={section.picture}
       />
       <div className="fact__field">
-        <Figure>{section.figure}</Figure>
+        {section.figure && <Figure>{section.figure}</Figure>}
         <p className="lead">{section.text}</p>
       </div>
     </section>

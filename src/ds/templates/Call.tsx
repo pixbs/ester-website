@@ -8,7 +8,9 @@ export function Call({ language, section }: { language: Language; section: CallB
   return (
     <section className="block call">
       <h2 className="title">{section.heading}</h2>
-      <ButtonLink href={toHref(language, section.button.url)}>{section.button.label}</ButtonLink>
+      {section.button.label && (
+        <ButtonLink href={toHref(language, section.button.url)}>{section.button.label}</ButtonLink>
+      )}
     </section>
   )
 }
