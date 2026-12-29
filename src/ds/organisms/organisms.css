@@ -523,6 +523,7 @@
 .slides {
   display: flex;
   overflow: auto hidden;
+  outline-offset: calc(var(--border-focus) * -1);
   scroll-snap-type: x mandatory;
 }
 
@@ -530,10 +531,6 @@
   flex: none;
   width: var(--w, 100%);
   scroll-snap-align: start;
-}
-
-.slides:focus-visible {
-  outline-offset: calc(var(--border-focus) * -1);
 }
 
 /* Without a script, and on paper, arrows do nothing, and the bar shows that the row scrolls. */

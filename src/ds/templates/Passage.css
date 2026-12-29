@@ -18,9 +18,8 @@
 }
 
 .passage__text {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  display: grid;
+  align-content: end;
   gap: var(--s-3);
   padding: var(--s-4);
 }

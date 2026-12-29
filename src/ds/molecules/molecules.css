@@ -50,7 +50,6 @@
 .link-on svg {
   flex: none;
   width: var(--arrow);
-  height: var(--arrow);
   fill: none;
   stroke: currentColor;
   stroke-width: var(--stroke);
@@ -474,7 +473,10 @@
   height: var(--control);
   background: var(--ink);
   color: var(--paper);
-  transition: var(--d-2);
+  outline-color: var(--ink);
+  transition:
+    background-color var(--d-2) ease,
+    color var(--d-2) ease;
 }
 
 .arrow > svg {
@@ -484,10 +486,6 @@
 .arrow:hover {
   background: var(--accent);
   color: var(--ink);
-}
-
-.arrow:focus-visible {
-  outline-color: var(--ink);
 }
 
 .arrow[aria-disabled] {
