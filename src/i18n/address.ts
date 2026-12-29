@@ -51,6 +51,13 @@ export function toHref(language: Language, url: string): string {
   return toAddress(first, `/${rest.join('/')}`) + query + hash
 }
 
+// Whether a link leads to another host, asked on the server, which alone knows where the site answers.
+export function leavesSite(url: string): boolean {
+  const here = origin()
+  const { host, protocol } = URL.canParse(url, here) ? new URL(url, here) : here
+  return /^https?:$/.test(protocol) && host !== here.host
+}
+
 // Inside the app every language has its own segment: /en/imprint, /de/imprint.
 export function toRoute(language: Language, path: string): string {
   return `/${language}${path === '/' ? '' : path}`

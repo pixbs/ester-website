@@ -33,8 +33,8 @@ export const url = ({
   admin: { description },
 })
 
-export const button = ({ required = false } = {}): Field => ({
-  name: 'button',
+export const button = ({ name = 'button', required = false } = {}): Field => ({
+  name,
   type: 'group',
   fields: [{ type: 'row', fields: [{ name: 'label', type: 'text', required }, url({ required })] }],
 })
@@ -59,3 +59,24 @@ export const percent = (name: string, label: string, defaultValue: number): Fiel
   max: 100,
   defaultValue,
 })
+
+// A photo fills its frame; a screenshot is shown whole, and a phone may show a detail of it in its place.
+export const shown: Field[] = [
+  picture({ required: true }),
+  { name: 'whole', type: 'checkbox', label: 'A screenshot: shown whole, never cut' },
+  {
+    ...picture({ name: 'phonePicture' }),
+    admin: {
+      condition: (_, siblings) => Boolean(siblings?.whole),
+      description: 'A detail for the phone, where a whole screen is too small to read.',
+    },
+  },
+]
+
+// A picture with a caption, or with a title and a text, and a link to more of it.
+export const plate: Field[] = [
+  ...shown,
+  { name: 'title', type: 'text' },
+  { name: 'text', type: 'textarea', admin: { description: 'Without a title it is a caption.' } },
+  button({ name: 'link' }),
+]
