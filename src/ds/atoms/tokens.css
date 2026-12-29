@@ -141,6 +141,8 @@
   --h-flush: 38.2vw;
   --h-small: 16.7vw;
   --h-next: 50vw;
+  --h-rail: 43vw;
+  --w-rail: 76.4vw;
   --title-top: 4.4rem;
   /* A picture is taller than its frame by what it drifts. */
   --picture-over: 112%;
@@ -243,6 +245,8 @@
     --h-area: 38.2vw;
     --h-small: 23.6vw;
     --h-next: 89vw;
+    --h-rail: 61.8vw;
+    --w-rail: 80.5vw;
     --closing: 72vw;
     --fact-lift: -34vw;
     --fact-room: 40vw;
@@ -270,6 +274,7 @@
     --h-group: 112vw;
     --h-pair: 61.8vw;
     --h-small: 43vw;
+    --h-rail: 80.5vw;
     --closing: 98vw;
     --closing-picture: 150vw;
   }

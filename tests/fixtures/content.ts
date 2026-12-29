@@ -28,6 +28,7 @@ type Words = {
     | 'story'
     | 'pictures'
     | 'smallPictures'
+    | 'rail'
     | 'form'
     | 'next'
     | 'call',
@@ -67,6 +68,7 @@ export const content: Record<Language, Words> = {
       story: 'Story',
       pictures: 'Pictures',
       smallPictures: 'Small pictures',
+      rail: 'Rail',
       form: 'Form',
       next: 'Next',
       call: 'Call',
@@ -114,6 +116,7 @@ export const content: Record<Language, Words> = {
       story: 'Geschichte',
       pictures: 'Bilder',
       smallPictures: 'Kleine Bilder',
+      rail: 'Schiene',
       form: 'Formular',
       next: 'Weiter',
       call: 'Aufruf',
@@ -161,6 +164,7 @@ export const content: Record<Language, Words> = {
       story: '故事',
       pictures: '圖片',
       smallPictures: '小圖片',
+      rail: '軌道',
       form: '表單',
       next: '下一頁',
       call: '呼籲',

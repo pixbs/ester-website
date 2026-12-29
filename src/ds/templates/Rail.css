@@ -1,0 +1,70 @@
+.rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  padding: var(--s-7) 0;
+  background: var(--paper);
+}
+
+.rail__head {
+  padding: 0 var(--edge);
+}
+
+.rail > .slides {
+  grid-area: 2 / 1 / auto / -1;
+  gap: var(--s-4);
+  padding: 0 var(--edge);
+  scroll-padding: 0 var(--edge);
+
+  /* Room for the focus of a link in the last line. */
+  padding-bottom: var(--s-1);
+  margin-bottom: calc(var(--s-1) * -1);
+}
+
+.rail > .slides:not(:only-child) {
+  margin-top: var(--s-5);
+}
+
+.rail > .pager {
+  grid-area: 1 / 2;
+  padding-right: var(--edge);
+}
+
+.rail li {
+  width: var(--w-rail);
+}
+
+.rail :is(.picture, .screenshot) {
+  height: var(--h-rail);
+}
+
+@media (width <= 600px) {
+  .rail {
+    padding: var(--s-6) 0;
+  }
+
+  .rail > .slides {
+    gap: var(--s-2);
+  }
+
+  .rail > .slides:not(:only-child) {
+    margin-top: 0;
+  }
+
+  .rail > .rail__head + .slides {
+    margin-top: var(--s-4);
+  }
+
+  .rail > .pager {
+    grid-area: 3 / 1 / auto / -1;
+    align-self: auto;
+    padding: 0 var(--edge);
+    margin-top: var(--s-4);
+  }
+}
+
+@media print {
+  .rail li {
+    width: 100%;
+  }
+}
