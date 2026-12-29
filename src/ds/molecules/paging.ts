@@ -1,6 +1,7 @@
 // Lets a pager move the row of slides before it. A finger and the arrow keys, which the browser snaps by itself, scroll
-// the row too, so once it rests the pager shows what the row shows.
-export const page = (pager: Element) => {
+// the row too, so once it rests the pager shows what the row shows. It is written into the page as text, so it uses
+// nothing from outside itself.
+const page = (pager: HTMLElement) => {
   const row = pager.previousElementSibling as HTMLElement
   const slides = row.children
   const [count, back, on] = pager.children as HTMLCollectionOf<HTMLElement>
@@ -22,7 +23,6 @@ export const page = (pager: Element) => {
       if (link.tabIndex && link.matches(':focus')) row.focus({ preventScroll: true })
     }
   }
-  const follow = () => show(Math.round(row.scrollLeft / step()))
   const move = (by: number) => {
     show(at + by)
     row.scrollLeft = at * step()
@@ -31,8 +31,10 @@ export const page = (pager: Element) => {
   on.onclick = () => move(1)
   row.onscroll = () => {
     clearTimeout(rest)
-    rest = setTimeout(follow, 100)
+    rest = setTimeout(() => show(Math.round(row.scrollLeft / step())), 100)
   }
-  // The browser may bring a page back with its rows scrolled.
-  follow()
+  show(0)
 }
+
+// Only a page with a row of slides carries this script, and it runs as soon as the row is there.
+export const paging = `(${page})(document.currentScript.parentElement)`
