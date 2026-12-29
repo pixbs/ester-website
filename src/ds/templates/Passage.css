@@ -12,8 +12,9 @@
   min-height: var(--h-2);
 }
 
+/* In the last column, which on a tablet is the only one. */
 .passage[data-side='right'] > figure {
-  grid-area: 1 / 2;
+  grid-area: 1 / -2;
 }
 
 .passage__text {
@@ -33,8 +34,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .passage[data-side] > figure {
-    grid-area: auto;
+  .passage > figure {
     min-height: var(--h-5);
   }
 

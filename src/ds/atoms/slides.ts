@@ -19,13 +19,13 @@ export const page = (pager: Element) => {
     // the focus is never where nobody looks.
     for (const link of row.querySelectorAll('a')) {
       link.tabIndex = slides[at].contains(link) ? 0 : -1
-      if (link.tabIndex && link === document.activeElement) row.focus({ preventScroll: true })
+      if (link.tabIndex && link.matches(':focus')) row.focus({ preventScroll: true })
     }
   }
   const follow = () => show(Math.round(row.scrollLeft / step()))
   const move = (by: number) => {
     show(at + by)
-    row.scrollTo({ left: at * step() })
+    row.scrollLeft = at * step()
   }
   back.onclick = () => move(-1)
   on.onclick = () => move(1)
