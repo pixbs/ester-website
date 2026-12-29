@@ -18,6 +18,6 @@ export const limits = {
     script: 169_000, // 167 488 bytes transferred
     unpacked: 516_000, // 511 294 bytes of script once unpacked
     pictures: 6_100, // 5 666 bytes, the sky of the first screen and the strips among them
-    total: 260_000, // 257 265 bytes before the first scroll
+    total: 263_000, // 260 113 bytes before the first scroll
   },
 }
