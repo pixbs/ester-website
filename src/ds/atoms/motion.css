@@ -102,6 +102,11 @@
       settle calc(var(--d-4) + var(--d-5)) var(--ease-arrive) calc(var(--i, 0) * var(--step-2)) both;
   }
 
+  /* A screenshot opens without the zoom, which would cut its edges. */
+  [data-motion] [data-in='whole'] > span {
+    animation: open var(--d-4) var(--ease-open) calc(var(--i, 0) * var(--step-2)) both;
+  }
+
   [data-motion] [data-in='card'] {
     animation: side var(--d-3) var(--ease-open) var(--step-3) both;
   }
@@ -137,6 +142,7 @@
     animation-name: lift;
   }
 
+  [data-motion] [data-first][data-in='whole'] > span,
   [data-motion] [data-first][data-in='card'],
   [data-motion] [data-first][data-in='tiles'] > * {
     animation-name: none;

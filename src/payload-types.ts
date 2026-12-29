@@ -270,6 +270,8 @@ export interface Page {
         | ListsBlock
         | EntriesBlock
         | StoryBlock
+        | PicturesBlock
+        | SmallPicturesBlock
         | FactBlock
         | AnswersBlock
         | TextBlock
@@ -586,6 +588,81 @@ export interface StoryBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'story';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PicturesBlock".
+ */
+export interface PicturesBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  /**
+   * For pictures without words.
+   */
+  flush?: boolean | null;
+  items: {
+    picture: number | Media;
+    whole?: boolean | null;
+    /**
+     * A detail for the phone, where a whole screen is too small to read.
+     */
+    phonePicture?: (number | null) | Media;
+    title?: string | null;
+    /**
+     * Without a title it is a caption.
+     */
+    text?: string | null;
+    link?: {
+      label?: string | null;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'pictures';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SmallPicturesBlock".
+ */
+export interface SmallPicturesBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  text?: string | null;
+  items: {
+    picture: number | Media;
+    whole?: boolean | null;
+    /**
+     * A detail for the phone, where a whole screen is too small to read.
+     */
+    phonePicture?: (number | null) | Media;
+    title?: string | null;
+    /**
+     * Without a title it is a caption.
+     */
+    text?: string | null;
+    link?: {
+      label?: string | null;
+      /**
+       * A page of this site starts with /.
+       */
+      url?: string | null;
+    };
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'smallPictures';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1151,6 +1228,8 @@ export interface PagesSelect<T extends boolean = true> {
         lists?: T | ListsBlockSelect<T>;
         entries?: T | EntriesBlockSelect<T>;
         story?: T | StoryBlockSelect<T>;
+        pictures?: T | PicturesBlockSelect<T>;
+        smallPictures?: T | SmallPicturesBlockSelect<T>;
         fact?: T | FactBlockSelect<T>;
         answers?: T | AnswersBlockSelect<T>;
         text?: T | TextBlockSelect<T>;
@@ -1327,6 +1406,60 @@ export interface StoryBlockSelect<T extends boolean = true> {
   picture?: T;
   second?: T;
   caption?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PicturesBlock_select".
+ */
+export interface PicturesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  flush?: T;
+  items?:
+    | T
+    | {
+        picture?: T;
+        whole?: T;
+        phonePicture?: T;
+        title?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SmallPicturesBlock_select".
+ */
+export interface SmallPicturesBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  text?: T;
+  items?:
+    | T
+    | {
+        picture?: T;
+        whole?: T;
+        phonePicture?: T;
+        title?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              url?: T;
+            };
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }

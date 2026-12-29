@@ -87,6 +87,23 @@
   text-wrap: balance;
 }
 
+/* A picture and its words, whose height the template sets. */
+.plate__words {
+  padding-top: var(--s-1);
+}
+
+.plate__words[data-titled] {
+  padding-top: var(--s-3);
+}
+
+.plate__words > p {
+  max-width: var(--w-text);
+}
+
+.plate__words[data-titled] > .link {
+  margin-top: var(--s-1);
+}
+
 /* A card lies over the picture it belongs to. */
 .card {
   position: relative;
@@ -506,6 +523,7 @@
   .step,
   .tile,
   .area,
+  .plate,
   .card,
   .credits__row {
     break-inside: avoid;
@@ -513,7 +531,8 @@
 
   .step[data-highlight],
   .tile,
-  .area {
+  .area,
+  .screenshot {
     print-color-adjust: exact;
   }
 

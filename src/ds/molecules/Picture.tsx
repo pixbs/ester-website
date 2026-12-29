@@ -17,11 +17,12 @@ export const uploaded = (upload: Upload) =>
     ? { alt: upload.alt ?? '', height: upload.height, src: upload.url, width: upload.width }
     : null
 
-// The width a picture is drawn at in each frame from the narrowest window, as a tall frame shows part of a wide one.
-export const sizesIn = (frames: Frame[], ratio: number) =>
+// The width a picture is drawn at in each frame from the narrowest window, as a tall frame shows part of a wide one,
+// unless the picture is shown whole.
+export const sizesIn = (frames: Frame[], ratio: number, whole = false) =>
   frames
     .map(({ below, width, height }) => {
-      const drawn = `${Math.ceil(Math.max(width, height * ratio))}vw`
+      const drawn = `${Math.ceil((whole ? Math.min : Math.max)(width, height * ratio))}vw`
       return below ? `(width <= ${below}px) ${width ? drawn : '0px'}` : drawn
     })
     .join(', ')
