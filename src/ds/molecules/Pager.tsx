@@ -22,10 +22,8 @@ export function Pager(props: { count: number; words: Dictionary['slides'] }) {
   return (
     <Paging>
       <p aria-live="polite" className="role">{`1 / ${count}`}</p>
-      <div className="pager__arrows">
-        <Arrow back label={words.back} />
-        <Arrow label={words.on} />
-      </div>
+      <Arrow back label={words.back} />
+      <Arrow label={words.on} />
     </Paging>
   )
 }

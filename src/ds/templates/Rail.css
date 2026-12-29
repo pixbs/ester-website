@@ -1,24 +1,19 @@
 .rail {
+  --h: var(--h-2);
+
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  padding: var(--s-7) 0;
   background: var(--paper);
 }
 
-.rail__head {
-  padding: 0 var(--edge);
-}
-
+/* From edge to edge of the window, with room for the focus of a link in the last line. */
 .rail > .slides {
   grid-area: 2 / 1 / auto / -1;
   gap: var(--s-4);
-  padding: 0 var(--edge);
+  padding: 0 var(--edge) var(--s-1);
+  margin: 0 calc(var(--edge) * -1) calc(var(--s-1) * -1);
   scroll-padding: 0 var(--edge);
-
-  /* Room for the focus of a link in the last line. */
-  padding-bottom: var(--s-1);
-  margin-bottom: calc(var(--s-1) * -1);
 }
 
 .rail > .slides:not(:only-child) {
@@ -27,18 +22,17 @@
 
 .rail > .pager {
   grid-area: 1 / 2;
-  padding-right: var(--edge);
 }
 
 .rail li {
   width: var(--w-rail);
 }
 
-.rail :is(.picture, .screenshot) {
-  height: var(--h-rail);
-}
-
 @media (width <= 600px) {
+  .rail {
+    --h: var(--w-rail);
+  }
+
   .rail > .slides {
     gap: var(--s-2);
   }
@@ -49,8 +43,6 @@
 
   .rail > .pager {
     grid-area: 3 / 1 / auto / -1;
-    align-self: auto;
-    padding: 0 var(--edge);
     margin-top: var(--s-5);
   }
 }

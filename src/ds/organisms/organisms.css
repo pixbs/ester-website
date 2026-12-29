@@ -88,16 +88,16 @@
 }
 
 /* A picture and its words, whose height the template sets. */
+.plate > figure {
+  height: var(--h);
+}
+
 .plate__words {
   padding-top: var(--s-1);
 }
 
 .plate__words[data-titled] {
   padding-top: var(--s-3);
-}
-
-.plate__words > p {
-  max-width: var(--w-text);
 }
 
 .plate__words[data-titled] > .link {
@@ -524,7 +524,6 @@
   display: flex;
   overflow: auto hidden;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
 }
 
 .slides > * {
@@ -536,22 +535,10 @@
   outline-offset: calc(var(--border-focus) * -1);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .slides {
-    scroll-behavior: smooth;
-  }
-
-  /* A slide comes in by moving, so only the first one arrives as other parts do. */
-  .slides > :not(:first-child) [data-in],
-  .slides > :not(:first-child) [data-in] > span {
-    animation: none !important;
-  }
-}
-
 /* Without a script the bar shows that the row scrolls. */
-@media (scripting: none) {
+@media (scripting: enabled) {
   .slides {
-    scrollbar-width: auto;
+    scrollbar-width: none;
   }
 }
 
@@ -590,8 +577,7 @@
 /* Paper cannot scroll, so the slides stand below each other. */
 @media print {
   .slides {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    flex-flow: column;
     overflow: visible;
   }
 }

@@ -7,7 +7,7 @@ import { Words } from '../molecules/Words'
 import { Plate } from '../organisms/Plate'
 import { Slides } from '../organisms/Slides'
 
-// As --w-rail and --h-rail at each width.
+// Widths are --w-rail at each width, heights --h-2 and on a phone --w-rail.
 const FRAMES: Frame[] = [
   { below: 600, width: 80.5, height: 80.5 },
   { below: 860, width: 80.5, height: 61.8 },
@@ -25,12 +25,8 @@ export function Rail(props: {
   const { anchor, heading, items } = section
   const lead = first && items.find((one) => uploaded(one.picture))
   return (
-    <section className="block rail" id={anchor ?? undefined}>
-      {heading && (
-        <div className="rail__head">
-          <Words>{heading}</Words>
-        </div>
-      )}
+    <section className="block rail" data-pad id={anchor ?? undefined}>
+      {heading && <Words>{heading}</Words>}
       <Slides count={items.length} label={heading} words={words}>
         {items.map((one, at) => (
           <li key={one.id ?? at}>

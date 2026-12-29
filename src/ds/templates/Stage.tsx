@@ -32,7 +32,7 @@ export function Stage(props: {
             <Picture first={one === lead} frames={FRAMES} picture={one.picture} />
             <div className="stage__card stack" data-gap="2">
               <h2 className="title">{one.title}</h2>
-              <Paragraphs text={one.text} />
+              <Paragraphs className="measure" text={one.text} />
               {one.link?.label && one.link.url && (
                 <LinkOn label={one.link.label} language={language} url={one.link.url} />
               )}

@@ -15,7 +15,7 @@ export function Description({ section }: { section: DescriptionBlock }) {
         {(lead || text) && (
           <div className="stack" data-in="rise">
             {lead && <p className="lead">{lead}</p>}
-            <Paragraphs text={text} />
+            <Paragraphs className="measure" text={text} />
           </div>
         )}
         {parts && parts.length > 0 && (
@@ -29,13 +29,13 @@ export function Description({ section }: { section: DescriptionBlock }) {
                 style={{ '--i': at % 2 } as CSSProperties}
               >
                 <h3 className="name">{part.title}</h3>
-                <Paragraphs text={part.text} />
+                <Paragraphs className="measure" text={part.text} />
               </li>
             ))}
           </ul>
         )}
         {note && (
-          <p className="note" data-in="rise">
+          <p className="measure note" data-in="rise">
             {note}
           </p>
         )}

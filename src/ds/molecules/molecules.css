@@ -455,18 +455,16 @@
   }
 }
 
-/* Which slide of a row shows, and the arrows to the next ones. */
+/* Which slide of a row shows, and the arrows to the next ones. Without a script, and on paper, they do nothing. */
 .pager {
-  display: flex;
+  display: none;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3);
-  white-space: nowrap;
+  gap: var(--s-1);
 }
 
-.pager__arrows {
-  display: flex;
-  gap: var(--s-1);
+.pager > p {
+  flex: 1;
+  padding-right: var(--s-2);
 }
 
 .arrow {
@@ -494,15 +492,14 @@
   outline-color: var(--ink);
 }
 
-.arrow[aria-disabled='true'] {
+.arrow[aria-disabled] {
   background: var(--sky-1);
   color: var(--sky-4);
   cursor: default;
 }
 
-/* Without a script, and on paper, the arrows do nothing. */
-@media print, (scripting: none) {
+@media screen and (scripting: enabled) {
   .pager {
-    display: none;
+    display: flex;
   }
 }

@@ -36,7 +36,7 @@ export function Plate(props: {
           style={{ '--i': order + 1 } as CSSProperties}
         >
           {title && <h3 className="name">{title}</h3>}
-          <Paragraphs className={title ? undefined : 'note'} text={text} />
+          <Paragraphs className={title ? 'measure' : 'measure note'} text={text} />
           {link?.label && link.url && (
             <LinkOn label={link.label} language={language} note={!title} url={link.url} />
           )}

@@ -23,7 +23,7 @@ export function Passage({ section, first }: { section: PassageBlock; first?: boo
         {heading && <Words className="title">{heading}</Words>}
         {text && (
           <div className="stack" data-in="rise">
-            <Paragraphs text={text} />
+            <Paragraphs className="measure" text={text} />
           </div>
         )}
       </div>

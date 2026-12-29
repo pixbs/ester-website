@@ -32,10 +32,6 @@
   text-wrap: balance;
 }
 
-.description__text p:not(.lead) {
-  max-width: var(--w-text);
-}
-
 @media (width <= 860px) {
   .description {
     grid-template-columns: minmax(0, 1fr);

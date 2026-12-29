@@ -28,10 +28,6 @@
   grid-column: 1 / -1;
 }
 
-.passage__text p {
-  max-width: var(--w-text);
-}
-
 @media (width <= 860px) {
   .passage[data-side] {
     grid-template-columns: minmax(0, 1fr);
