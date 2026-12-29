@@ -43,7 +43,7 @@
   }
 
   .passage__text {
-    padding: var(--s-4) var(--edge) var(--s-5);
+    padding: var(--s-5) var(--edge) var(--s-6);
   }
 }
 

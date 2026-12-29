@@ -144,9 +144,12 @@
   cursor: progress;
 }
 
+/* Only a word longer than its whole line is divided. */
 .word {
   display: inline-block;
   overflow: clip;
+  overflow-wrap: break-word;
+  hyphens: auto;
   padding: var(--word-top) var(--word-side) var(--word-foot);
   margin: calc(var(--word-top) * -1) calc(var(--word-side) * -1) calc(var(--word-foot) * -1);
 }
