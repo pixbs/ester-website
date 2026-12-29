@@ -1,5 +1,6 @@
-// Lets a pager and the arrow keys move the row of slides before it. A finger scrolls the row too, so once it rests the
-// pager shows what the row shows. It is written into the page as text, so it uses nothing from outside itself.
+// Moves the row of slides before a pager. Where the row is scrolled to is the only truth about which slide shows, so a
+// finger, the keyboard and the arrows never disagree. It is written into the page as text, so it uses nothing from
+// outside itself.
 const page = (pager: HTMLElement) => {
   const row = pager.previousElementSibling as HTMLElement
   const slides = row.children
@@ -7,9 +8,11 @@ const page = (pager: HTMLElement) => {
   // Close enough to the way from slide to slide, as the row comes to rest at the nearest one.
   const step = () => row.scrollWidth / slides.length
   let at = -1
-  let rest: ReturnType<typeof setTimeout>
+  // The slide the row is still gliding to, so a second quick press counts from there.
+  let goal = -1
   const show = (next: number) => {
-    if (next === at || !slides[next]) return
+    if (next === goal) goal = -1
+    if (next === at) return
     at = next
     count.textContent = `${at + 1} / ${slides.length}`
     // Off, an arrow still holds the focus: whoever reaches the end with the keyboard is not thrown out of the row.
@@ -23,8 +26,10 @@ const page = (pager: HTMLElement) => {
     }
   }
   const move = (by: number) => {
-    show(at + by)
-    row.scrollLeft = at * step()
+    const next = (goal < 0 ? at : goal) + by
+    if (!slides[next]) return
+    goal = next
+    row.scrollTo({ left: next * step() })
   }
   back.onclick = () => move(-1)
   on.onclick = () => move(1)
@@ -34,9 +39,9 @@ const page = (pager: HTMLElement) => {
     event.preventDefault()
     move(by)
   }
-  row.onscroll = () => {
-    clearTimeout(rest)
-    rest = setTimeout(() => show(Math.round(row.scrollLeft / step())), 100)
+  row.onscroll = () => show(Math.round(row.scrollLeft / step()))
+  row.onscrollend = () => {
+    goal = -1
   }
   show(0)
 }
