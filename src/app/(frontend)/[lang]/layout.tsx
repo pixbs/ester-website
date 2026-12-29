@@ -9,11 +9,11 @@ import { theme } from '@/ds/atoms/browser'
 import { Motion } from '@/ds/atoms/Motion'
 import { Privacy } from '@/ds/molecules/Privacy'
 import { Paper } from '@/ds/atoms/Paper'
-import { Draft } from '@/ds/templates/Draft'
 import { hasLanguage, languages, origin, tags, toAddress } from '@/i18n/address'
 import { Speak } from '@/i18n/Spoken'
 import { wordsOf } from '@/i18n/words'
 
+import { Editing } from './editing'
 import { Failsafe } from './failsafe'
 
 export const metadata: Metadata = { metadataBase: origin() }
@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
       <body>
         <Speak words={{ error: dictionary.error, lost: dictionary.lost }}>{children}</Speak>
         {/* Only a render in draft mode for someone signed in has it, never a page made ahead. */}
-        {editor && <Draft words={dictionary.draft} />}
+        {editor && <Editing words={dictionary.draft} />}
         <Failsafe>
           <Consent
             crumb={site?.mascot.crumb}

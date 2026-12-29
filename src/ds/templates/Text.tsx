@@ -74,8 +74,9 @@ const converters =
     },
   })
 
-const partsOf = (body: TextBlock['body']) =>
-  body.root.children.filter(
+// A draft may have no text yet.
+const partsOf = (body: null | TextBlock['body']) =>
+  (body?.root.children ?? []).filter(
     (node) => node.type === 'heading' && (node as unknown as SerializedHeadingNode).tag === 'h2',
   )
 
@@ -127,7 +128,13 @@ export function Text(props: {
       )}
       <div className="text__body">
         {heading && <Words>{heading}</Words>}
-        <RichText className="prose" converters={converters(language, words, partId)} data={body} />
+        {body && (
+          <RichText
+            className="prose"
+            converters={converters(language, words, partId)}
+            data={body}
+          />
+        )}
       </div>
     </section>
   )

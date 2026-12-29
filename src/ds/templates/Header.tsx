@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { HOME, type Language, languages, names, tags, toAddress, toHref } from '@/i18n/address'
+import { HOME, type Language, languages, names, tags, toAddress } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 
 // The name, the ways into the site, and the languages. On a small window the last two open from a button.
@@ -64,7 +64,7 @@ export function Header(props: {
           {menu.length > 0 && (
             <nav aria-label={words.main}>
               {menu.map(({ id, label, url }) => (
-                <a className="link" href={toHref(language, url)} key={id}>
+                <a className="link" href={url} key={id}>
                   {label}
                 </a>
               ))}

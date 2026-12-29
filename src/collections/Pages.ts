@@ -45,6 +45,8 @@ const reserved: string[] = [...languages, ...system]
 // Where someone signed in sees the latest draft of a page, as the admin copies it and an agent hands it on.
 const preview = new URL('/api/preview', origin()).href
 
+const draftOf = (slug: string, locale: string) => `?${new URLSearchParams({ locale, slug })}`
+
 export const Pages: CollectionConfig = {
   slug: 'pages',
   access: {
@@ -59,9 +61,31 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     preview: (doc, { locale }) =>
-      typeof doc.slug === 'string'
-        ? `${preview}?${new URLSearchParams({ locale, slug: doc.slug })}`
-        : null,
+      typeof doc.slug === 'string' ? preview + draftOf(doc.slug, locale) : null,
+    livePreview: {
+      // The panel is offered once there is a page to show, with a slug and a title here or in English, even an emptied one,
+      // and a relative address keeps it on the admin's own origin.
+      url: async ({ data, locale, req }) => {
+        if (!data.slug) return null
+        const written =
+          data.title ??
+          (
+            await req.payload.findByID({
+              id: data.id,
+              collection: 'pages',
+              depth: 0,
+              disableErrors: true,
+              draft: true,
+              fallbackLocale: false,
+              locale: languages[0],
+              overrideAccess: false,
+              select: { title: true },
+              user: req.user,
+            })
+          )?.title
+        return typeof written === 'string' ? `/api/preview${draftOf(data.slug, locale.code)}` : null
+      },
+    },
   },
   authorship: false,
   llmInstructions: forAgents(
@@ -148,5 +172,6 @@ export const Pages: CollectionConfig = {
     afterDelete: [revalidateDelete],
     beforeOperation: [noteDraft],
   },
-  versions: { drafts: { autosave: true }, maxPerDoc: 100 },
+  // The panel follows each save, so a pause of 375 ms saves, as Payload's docs set it for a live preview, and not 800.
+  versions: { drafts: { autosave: { interval: 375 } }, maxPerDoc: 100 },
 }

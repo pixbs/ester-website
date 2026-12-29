@@ -20,7 +20,7 @@ export function Hero(props: { language: Language; section: HeroBlock; first?: bo
   const { heading, text, note, button, picture, subject } = section
   const image = uploaded(picture)
   const sky = uploaded(section.sky)
-  const lines = heading.split('\n')
+  const lines = (heading ?? '').split('\n')
   const ratio = image ? image.height / image.width : 1
   let word = 0
   return (

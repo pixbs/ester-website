@@ -19,6 +19,9 @@ importers:
       '@payloadcms/email-resend':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(payload@4.0.0-beta.10(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))
+      '@payloadcms/live-preview-react':
+        specifier: 4.0.0-beta.10
+        version: 4.0.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@payloadcms/next':
         specifier: 4.0.0-beta.10
         version: 4.0.0-beta.10(@types/react@19.3.0)(graphql@16.15.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
@@ -1422,6 +1425,15 @@ packages:
     peerDependencies:
       graphql: ^16.8.1
       payload: 4.0.0-beta.10
+
+  '@payloadcms/live-preview-react@4.0.0-beta.10':
+    resolution: {integrity: sha512-MUwlDFc+6bOuTstbMyCVlk39NaC70EmO+r+F+/9wov8czJSMWPAym56q/LYE18M2iWEwFIpBvqcHms6R6Ah2TA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.3.1
+      react-dom: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.3.1
+
+  '@payloadcms/live-preview@4.0.0-beta.10':
+    resolution: {integrity: sha512-106nWbsdTKTnngaZWaWLf9rfKorw+ox/eJSJvNtxKNWDHS/p3rgoWuoS3Nh9Ue0IzLOAt7UZg5GvHoA6T+R1KA==}
 
   '@payloadcms/next@4.0.0-beta.10':
     resolution: {integrity: sha512-qkKdWQhu7edhlaHiDd/zOmYP9DVcL4UP7vkf8xVf+BAxTlcnCwpWSBcn8i8dsuXplEE2+ewjPFqQGC45PFlpHw==}
@@ -5788,6 +5800,14 @@ snapshots:
       tsx: 4.23.15
     transitivePeerDependencies:
       - typescript
+
+  '@payloadcms/live-preview-react@4.0.0-beta.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@payloadcms/live-preview': 4.0.0-beta.10
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+
+  '@payloadcms/live-preview@4.0.0-beta.10': {}
 
   '@payloadcms/next@4.0.0-beta.10(@types/react@19.3.0)(graphql@16.15.0)(monaco-editor@0.57.0)(next@16.4.6(@babel/core@7.29.13(supports-color@7.2.0))(@playwright/test@1.63.0)(@types/node@24.12.3)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@4.0.0-beta.10(graphql@16.15.0)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:

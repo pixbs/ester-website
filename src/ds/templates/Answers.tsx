@@ -11,7 +11,7 @@ export function Answers({ section }: { section: AnswersBlock }) {
     <section className="block answers" data-pad id={section.anchor ?? undefined}>
       {section.items.map(({ id, heading, large, text }) => (
         <div className="answers__row" key={id}>
-          <Words>{heading}</Words>
+          {heading && <Words>{heading}</Words>}
           <div className="stack" data-in="rise" style={{ '--i': 1 } as CSSProperties}>
             <Paragraphs className={large ? 'lead' : undefined} text={text} />
           </div>

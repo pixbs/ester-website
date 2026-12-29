@@ -17,6 +17,7 @@ import {
   openGraphLocales,
   tags,
   toAddress,
+  toHref,
 } from '@/i18n/address'
 
 import { asScript, structuredData } from './structured'
@@ -128,10 +129,10 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: asScript(data) }} type="application/ld+json" />
-      {/* The header runs in the browser, so it gets its own words and not the whole dictionary. */}
+      {/* The header runs in the browser, so it gets only its own words, and its links ready made. */}
       <Header
         language={language}
-        menu={site.menu}
+        menu={site.menu.map((item) => ({ ...item, url: toHref(language, item.url) }))}
         name={site.name}
         slug={slug}
         words={{ languages: t.languages, main: t.main, menu: t.menu, skip: t.skip }}

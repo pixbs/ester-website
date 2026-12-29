@@ -29,6 +29,13 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    livePreview: {
+      breakpoints: [
+        { name: 'phone', label: 'Phone', width: 390, height: 844 },
+        { name: 'tablet', label: 'Tablet', width: 768, height: 1024 },
+        { name: 'wide', label: 'Wide window', width: 1440, height: 900 },
+      ],
+    },
   },
   collections: [Pages, Media, Users, Senders],
   editor: lexicalEditor(),
