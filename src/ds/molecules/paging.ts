@@ -1,6 +1,5 @@
-// Lets a pager move the row of slides before it. A finger and the arrow keys, which the browser snaps by itself, scroll
-// the row too, so once it rests the pager shows what the row shows. It is written into the page as text, so it uses
-// nothing from outside itself.
+// Lets a pager and the arrow keys move the row of slides before it. A finger scrolls the row too, so once it rests the
+// pager shows what the row shows. It is written into the page as text, so it uses nothing from outside itself.
 const page = (pager: HTMLElement) => {
   const row = pager.previousElementSibling as HTMLElement
   const slides = row.children
@@ -29,6 +28,12 @@ const page = (pager: HTMLElement) => {
   }
   back.onclick = () => move(-1)
   on.onclick = () => move(1)
+  row.onkeydown = (event) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key]
+    if (!by || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    move(by)
+  }
   row.onscroll = () => {
     clearTimeout(rest)
     rest = setTimeout(() => show(Math.round(row.scrollLeft / step())), 100)
