@@ -5,9 +5,11 @@
   align-items: start;
 }
 
-.description > .head {
-  position: sticky;
-  top: min(var(--s-6), 20vh);
+@media screen and (width > 860px) {
+  .description > .head {
+    position: sticky;
+    top: min(var(--s-6), 20vh);
+  }
 }
 
 .description__text {
@@ -38,10 +40,6 @@
     row-gap: var(--s-5);
   }
 
-  .description > .head {
-    position: static;
-  }
-
   .description__text {
     grid-column: 1;
   }
@@ -54,11 +52,5 @@
 
   .description__text > ul {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media print {
-  .description > .head {
-    position: static;
   }
 }

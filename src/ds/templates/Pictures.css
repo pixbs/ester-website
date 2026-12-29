@@ -60,6 +60,7 @@
     --row: minmax(var(--h-small), 1fr);
 
     grid-template-rows: var(--row) auto var(--between) var(--row) auto;
+    grid-auto-flow: column;
     row-gap: 0;
   }
 
@@ -68,25 +69,17 @@
   }
 
   .pictures__row[data-count='3'] figure {
-    grid-area: var(--at, 1) / 2;
+    grid-row: 1;
     height: auto;
   }
 
-  .pictures__row[data-count='3'] .plate__words {
-    grid-area: calc(var(--at, 1) + 1) / 2;
-  }
-
-  .pictures__row[data-count='3'] > :last-child {
-    --at: 4;
-  }
-
   .pictures__row[data-count='3'] > :first-child > figure {
-    grid-area: 1 / 1 / 5;
+    grid-row: 1 / 5;
     min-height: var(--h);
   }
 
-  .pictures__row[data-count='3'] > :first-child > .plate__words {
-    grid-area: 5 / 1;
+  .pictures__row[data-count='3'] > :last-child > figure {
+    grid-row: 4;
   }
 }
 
@@ -99,11 +92,5 @@
   .pictures__row[data-count='2']:not([data-turned]) > :last-child,
   .pictures__row[data-turned] > :first-child {
     --h: var(--tall);
-  }
-}
-
-@media print {
-  .pictures__row {
-    break-inside: avoid;
   }
 }

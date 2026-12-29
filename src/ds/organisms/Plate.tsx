@@ -14,24 +14,25 @@ type Plated = Showing & {
 }
 
 // A picture and the words that belong to it: with a title a step of a story, without one a caption. The template that
-// holds it sets the height of the picture.
+// holds it sets the height of the picture, and may let it stand still where it does not arrive by itself.
 export function Plate(props: {
   frames: Frame[]
   language: Language
   plate: Plated
   first?: boolean
   order?: number
+  still?: boolean
 }) {
-  const { frames, language, plate, first, order = 0 } = props
+  const { frames, language, plate, first, order = 0, still } = props
   const { title, text, link } = plate
   return (
     <div className="plate">
-      <Shown first={first} frames={frames} of={plate} order={order} />
+      <Shown first={first} frames={frames} of={plate} order={order} still={still} />
       {(title || text?.trim() || (link?.label && link.url)) && (
         <div
           className="plate__words stack"
           data-gap="1"
-          data-in="rise"
+          data-in={still ? undefined : 'rise'}
           data-titled={title ? true : undefined}
           style={{ '--i': order + 1 } as CSSProperties}
         >

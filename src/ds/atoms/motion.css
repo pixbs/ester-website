@@ -88,11 +88,6 @@
     scroll-behavior: smooth;
   }
 
-  /* A slide comes in by moving, so only the first one arrives as other parts do. */
-  .slides > li + li :is([data-in], [data-in] > span) {
-    animation: none !important;
-  }
-
   [data-motion] [data-in='words'] .word > span {
     animation: up var(--d-4) var(--ease-arrive) calc(var(--i, 0) * var(--step-1)) both;
   }

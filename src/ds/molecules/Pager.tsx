@@ -1,7 +1,5 @@
 import type { Dictionary } from '@/i18n/en'
 
-import { Paging } from './Paging'
-
 function Arrow(props: { label: string; back?: boolean }) {
   return (
     <button aria-disabled={props.back} aria-label={props.label} className="arrow" type="button">
@@ -16,14 +14,14 @@ function Arrow(props: { label: string; back?: boolean }) {
   )
 }
 
-// Which slide shows, and the ways to the one before and after, as they stand at the first slide.
+// Which slide shows, and the ways to the one before and after, as they stand at the first slide; slides.ts moves them.
 export function Pager(props: { count: number; words: Dictionary['slides'] }) {
   const { count, words } = props
   return (
-    <Paging>
+    <div className="pager">
       <p aria-live="polite" className="role">{`1 / ${count}`}</p>
       <Arrow back label={words.back} />
       <Arrow label={words.on} />
-    </Paging>
+    </div>
   )
 }

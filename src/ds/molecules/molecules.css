@@ -455,7 +455,7 @@
   }
 }
 
-/* Which slide of a row shows, and the arrows to the next ones. Without a script, and on paper, they do nothing. */
+/* Which slide of a row shows, and the arrows to the next ones; organisms.css shows them where they work. */
 .pager {
   display: none;
   align-items: center;
@@ -474,9 +474,7 @@
   height: var(--control);
   background: var(--ink);
   color: var(--paper);
-  transition:
-    background-color var(--d-2) ease,
-    color var(--d-2) ease;
+  transition: var(--d-2);
 }
 
 .arrow > svg {
@@ -496,10 +494,4 @@
   background: var(--sky-1);
   color: var(--sky-4);
   cursor: default;
-}
-
-@media screen and (scripting: enabled) {
-  .pager {
-    display: flex;
-  }
 }

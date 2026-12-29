@@ -29,7 +29,7 @@ export function Stage(props: {
       <Slides count={items.length} words={words}>
         {items.map((one, at) => (
           <li key={one.id ?? at}>
-            <Picture first={one === lead} frames={FRAMES} picture={one.picture} />
+            <Picture first={one === lead} frames={FRAMES} picture={one.picture} still={at > 0} />
             <div className="stage__card stack" data-gap="2">
               <h2 className="title">{one.title}</h2>
               <Paragraphs className="measure" text={one.text} />

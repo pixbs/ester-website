@@ -528,6 +528,7 @@
 
 .slides > * {
   flex: none;
+  width: var(--w, 100%);
   scroll-snap-align: start;
 }
 
@@ -535,10 +536,18 @@
   outline-offset: calc(var(--border-focus) * -1);
 }
 
-/* Without a script the bar shows that the row scrolls. */
-@media (scripting: enabled) {
+/* Without a script, and on paper, arrows do nothing, and the bar shows that the row scrolls. */
+@media screen and (scripting: enabled) {
   .slides {
     scrollbar-width: none;
+  }
+
+  .slides:not(:only-child) {
+    --foot: calc(2 * var(--s-4) + var(--control));
+  }
+
+  .pager {
+    display: flex;
   }
 }
 
@@ -546,6 +555,8 @@
   .step,
   .tile,
   .area,
+  .passage,
+  .pictures__row,
   .plate,
   .card,
   .credits__row {
@@ -577,6 +588,8 @@
 /* Paper cannot scroll, so the slides stand below each other. */
 @media print {
   .slides {
+    --w: 100%;
+
     flex-flow: column;
     overflow: visible;
   }

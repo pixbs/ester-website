@@ -2,9 +2,13 @@
 
 import { useEffect } from 'react'
 
-// Marks each part as it comes near the window, so that its arrival in motion.css runs once.
+import { page } from './slides'
+
+// Sets the rows of slides going, and marks each part as it comes near the window, so that its arrival in motion.css runs
+// once.
 export function Motion() {
   useEffect(() => {
+    document.querySelectorAll('.pager').forEach(page)
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const near = new IntersectionObserver(
       (entries) => {

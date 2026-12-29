@@ -30,7 +30,13 @@ export function Rail(props: {
       <Slides count={items.length} label={heading} words={words}>
         {items.map((one, at) => (
           <li key={one.id ?? at}>
-            <Plate first={one === lead} frames={FRAMES} language={language} plate={one} />
+            <Plate
+              first={one === lead}
+              frames={FRAMES}
+              language={language}
+              plate={one}
+              still={at > 0}
+            />
           </li>
         ))}
       </Slides>

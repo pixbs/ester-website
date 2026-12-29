@@ -1,12 +1,9 @@
 .stage {
-  --pad: var(--s-4);
-
   background: var(--paper);
 }
 
 .stage li {
   display: grid;
-  width: 100%;
 }
 
 .stage .picture {
@@ -17,7 +14,7 @@
 .stage__card,
 .stage > .pager {
   width: var(--h-3);
-  padding: var(--pad);
+  padding: var(--s-4);
   margin-left: var(--edge);
   background: var(--paper);
 }
@@ -26,6 +23,7 @@
   position: relative;
   grid-area: 1 / 1;
   align-self: end;
+  padding-bottom: var(--foot, var(--s-4));
 }
 
 /* The pager lies in the foot of the card and stays there while the slides move. */
@@ -36,10 +34,6 @@
 }
 
 @media (width <= 600px) {
-  .stage {
-    --pad: var(--s-3);
-  }
-
   .stage li {
     display: block;
   }
@@ -52,11 +46,5 @@
   .stage > .pager {
     width: calc(100% - var(--s-6));
     margin-left: 0;
-  }
-}
-
-@media screen and (scripting: enabled) {
-  .stage > .slides:not(:only-child) .stage__card {
-    padding-bottom: calc(2 * var(--pad) + var(--control));
   }
 }
