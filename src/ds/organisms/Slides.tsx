@@ -41,10 +41,15 @@ export function Slides(props: {
   }
   // The browser may bring a page back with its rows scrolled.
   useEffect(follow, [])
-  // Only the slide that shows is on the way of the Tab key, so the focus never goes where nobody looks.
+  // Only the slide that shows is on the way of the Tab key, and a link that moves away hands its focus to the row, so
+  // the focus is never where nobody looks.
   useEffect(() => {
-    for (const [place, slide] of [...(ref.current?.children ?? [])].entries())
-      for (const link of slide.querySelectorAll('a')) link.tabIndex = place === at ? 0 : -1
+    const row = ref.current
+    for (const [place, slide] of [...(row?.children ?? [])].entries())
+      for (const link of slide.querySelectorAll('a')) {
+        link.tabIndex = place === at ? 0 : -1
+        if (place !== at && link === document.activeElement) row?.focus({ preventScroll: true })
+      }
   }, [at])
   const press = (event: KeyboardEvent) => {
     const by = steps[event.key]

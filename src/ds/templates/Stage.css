@@ -7,11 +7,11 @@
 .stage li {
   display: grid;
   width: 100%;
-  min-height: var(--h-1);
 }
 
 .stage .picture {
   grid-area: 1 / 1;
+  min-height: var(--h-1);
 }
 
 .stage__card {
@@ -44,11 +44,6 @@
 
   .stage li {
     grid-template-rows: auto 1fr;
-    min-height: 0;
-  }
-
-  .stage .picture {
-    height: var(--h-1);
   }
 
   .stage__card {

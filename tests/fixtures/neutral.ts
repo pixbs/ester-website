@@ -519,6 +519,11 @@ export async function fill(payload: Payload) {
     slug: 'english-alone',
     description: 'A page written in English alone.',
     _status: 'published',
+    sections: ['rail', 'stage'].map((blockType) => ({
+      blockType,
+      anchor: blockType,
+      items: [{ picture, title: content.en.note }],
+    })),
   })
   const home = await create(
     'pages',

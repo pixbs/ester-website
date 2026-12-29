@@ -74,6 +74,19 @@ for (const anchor of ['rail', 'stage'] as const) {
     await page.keyboard.press('Tab')
     await expect(link(1)).toBeFocused()
     await expect(link(1)).toBeInViewport({ ratio: 1 })
+
+    await page.keyboard.press('ArrowRight')
+    await expect(count).toHaveText('3 / 3')
+    await expect(row).toBeFocused()
+  })
+
+  test(`shows neither arrows nor a count for one slide alone in the ${anchor}`, async ({
+    page,
+  }) => {
+    await page.goto('/english-alone')
+    const { slide } = parts(page, anchor)
+    await expect(slide(0)).toBeVisible()
+    await expect(page.locator(`#${anchor} .pager`)).toHaveCount(0)
   })
 }
 
