@@ -10,6 +10,7 @@ import { Areas } from './Areas'
 import { Call } from './Call'
 import { Cases } from './Cases'
 import { Closing } from './Closing'
+import { Description } from './Description'
 import { Entries } from './Entries'
 import { Fact } from './Fact'
 import { Form } from './Form'
@@ -81,6 +82,8 @@ export function Section(props: {
       return <Lists section={section} />
     case 'entries':
       return <Entries section={section} />
+    case 'description':
+      return <Description section={section} />
     case 'story':
       return <Story first={first} section={section} />
     case 'pictures':

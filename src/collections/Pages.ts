@@ -7,6 +7,7 @@ import { Areas } from '@/blocks/areas/config'
 import { Call } from '@/blocks/call/config'
 import { Cases } from '@/blocks/cases/config'
 import { Closing } from '@/blocks/closing/config'
+import { Description } from '@/blocks/description/config'
 import { Entries } from '@/blocks/entries/config'
 import { Fact } from '@/blocks/fact/config'
 import { Form } from '@/blocks/form/config'
@@ -85,6 +86,7 @@ export const Pages: CollectionConfig = {
         Roles,
         Lists,
         Entries,
+        Description,
         Story,
         Pictures,
         SmallPictures,

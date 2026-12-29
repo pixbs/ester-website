@@ -269,6 +269,7 @@ export interface Page {
         | RolesBlock
         | ListsBlock
         | EntriesBlock
+        | DescriptionBlock
         | StoryBlock
         | PicturesBlock
         | SmallPicturesBlock
@@ -561,6 +562,36 @@ export interface EntriesBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'entries';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DescriptionBlock".
+ */
+export interface DescriptionBlock {
+  heading?: string | null;
+  /**
+   * Its name in a link: “work” is reached by /#work.
+   */
+  anchor?: string | null;
+  /**
+   * The first sentence, shown large.
+   */
+  lead?: string | null;
+  text?: string | null;
+  parts?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A last word on data or sources, shown small.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'description';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1227,6 +1258,7 @@ export interface PagesSelect<T extends boolean = true> {
         roles?: T | RolesBlockSelect<T>;
         lists?: T | ListsBlockSelect<T>;
         entries?: T | EntriesBlockSelect<T>;
+        description?: T | DescriptionBlockSelect<T>;
         story?: T | StoryBlockSelect<T>;
         pictures?: T | PicturesBlockSelect<T>;
         smallPictures?: T | SmallPicturesBlockSelect<T>;
@@ -1392,6 +1424,26 @@ export interface EntriesBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DescriptionBlock_select".
+ */
+export interface DescriptionBlockSelect<T extends boolean = true> {
+  heading?: T;
+  anchor?: T;
+  lead?: T;
+  text?: T;
+  parts?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  note?: T;
   id?: T;
   blockName?: T;
 }
